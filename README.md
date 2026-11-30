@@ -8,8 +8,8 @@ Start cross-repo Codex chats here. Keep implementation, CI, and repo-specific in
 
 | Module | Default checkout relative to Nexus | Owns |
 | --- | --- | --- |
-| Motion Studio | `../motion-studio` | Motion preparation, retargeting, dataset export |
-| Mimic Portal | `../mimicportal` | RL training, evaluation, ONNX export |
+| Motion Studio | `../motion_studio` | Motion preparation, retargeting, dataset export |
+| Mimic Portal | `../mimic_portal` | RL training, evaluation, ONNX export |
 | RL Deploy | `../dobot-ws/rl_deploy` | Policy loading, simulation validation, diagnostics, robot runtime |
 
 [**Menagerie Lite**](https://github.com/Dynamicx-Loop/menagerie_lite) (`../menagerie_lite`) is the shared MuJoCo robot model catalog, including Lumo. It is a reference dependency alongside the three stages, not a fourth stage. Record the exact model and revision when a workflow uses it.
@@ -20,11 +20,18 @@ Start cross-repo Codex chats here. Keep implementation, CI, and repo-specific in
 2. Run `./scripts/status.sh` to check the four checkout paths, commit IDs, and whether any checkout has local changes. Override paths with `DXL_MOTION_STUDIO`, `DXL_MIMIC_PORTAL`, `DXL_RL_DEPLOY`, and `DXL_MENAGERIE_LITE` (use absolute paths).
 3. For a cross-repo CLI chat from this directory, use:
    ```sh
-   codex --add-dir ../motion-studio --add-dir ../mimicportal --add-dir ../dobot-ws/rl_deploy --add-dir ../menagerie_lite
+   codex --add-dir ../motion_studio --add-dir ../mimic_portal --add-dir ../dobot-ws/rl_deploy --add-dir ../menagerie_lite
    ```
    For a single-repo change, start a chat in that repo or grant access only to the checkout you need.
 
 Start with the [shared wiki](docs/wiki.md) for cross-repo decisions and links to the [pipeline handoffs and validation guide](docs/pipeline.md). This starter does not run training, launch simulation, or deploy to hardware.
+
+### Antigravity
+
+1. Open this folder as an Antigravity project for cross-repo planning and coordination.
+2. In DLN's Antigravity **Project Settings**, enable **Non-Workspace File Access** (or grant permission to the parent `dynamix_loop/` directory) so `./scripts/status.sh` and cross-repo sessions can inspect sibling checkouts.
+3. General engineering skills (`mattpocock/skills`) are installed globally as an Antigravity plugin (`~/.gemini/config/plugins/mattpocock-skills/`), so both DLN and separate module Antigravity projects inherit them automatically. Stable DynamiX-specific cross-repo skills go in [`.agents/skills/`](.agents/skills/README.md).
+4. See [`GLOSSARY.md`](GLOSSARY.md), [`docs/agents/`](docs/agents/repos.md), [`docs/adr/`](docs/adr/README.md), and [`docs/runs/`](docs/runs/README.md) for the Home Repo index, issue-tracking conventions, ADRs, and simulation run-record templates.
 
 The organization pattern is adapted from [Matt Pocock’s Home Repo pattern](https://www.youtube.com/watch?v=hWe-j78vNpc).
 

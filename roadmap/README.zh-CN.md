@@ -37,8 +37,8 @@
 |---|---|---|---|
 | 知识沉淀 | 知识库 | DynamiX Loop 的人形机器人控制知识库。 | 🚧 **建设中** |
 | 运动控制基础设施 | 数据生成 · `generate` | 生成用于策略训练的运动数据。 | [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo) |
-| 运动控制基础设施 | 运动重定向 | **Motion Studio** 是计划采用的主要运动重定向工具，**hhtools** 是当前的备选方案。 | [DynamiX Loop Motion Studio](https://github.com/Dynamicx-Loop/motion-studio) · [hhtools](https://github.com/Roboparty/human-humanoid-tools) |
-| 运动控制基础设施 | 行为基础策略 · **MimicPortal** | DynamiX Loop 的运动跟踪策略开发仓库。 | [Dynamicx-Loop/mimicportal](https://github.com/Dynamicx-Loop/mimicportal) · [上游仓库](https://github.com/Roboparty/PartyMimic) |
+| 运动控制基础设施 | 运动重定向 | **Motion Studio** 是计划采用的主要运动重定向工具，**hhtools** 是当前的备选方案。 | [DynamiX Loop Motion Studio](https://github.com/Dynamicx-Loop/motion_studio) · [hhtools](https://github.com/Roboparty/human-humanoid-tools) |
+| 运动控制基础设施 | 行为基础策略 · **MimicPortal** | DynamiX Loop 的运动跟踪策略开发仓库。 | [Dynamicx-Loop/mimic_portal](https://github.com/Dynamicx-Loop/mimic_portal) · [上游仓库](https://github.com/Roboparty/PartyMimic) |
 | 运动控制基础设施 | 无监督学习 · `UFO` | **使用中。** 通过 FB 和 TeCH 学习可复用的人形机器人行为。 | [UFO](https://github.com/Roboparty/UFO) |
 | 运动控制基础设施 | 动作扩散 · `PredActor` | 使用扩散模型生成运动与动作的上游参考。 | [参考分支](https://github.com/Roboparty/PredActor) · [MasterYip 上游仓库](https://github.com/MasterYip/PredActor) |
 | 运动控制基础设施 | 无机器人采集 · `Ego Humanoid` | 无需机器人即可采集人体运动。 | [DynamiX Loop 路线图](#路线图) |
@@ -150,7 +150,7 @@
 
 感谢 **RoboParty Lab**。[Party OS](https://github.com/Roboparty/Party_OS) 为本项目提供了路线图结构和[视觉参考](https://github.com/Roboparty/Party_OS/blob/main/assets/party-os-roadmap-en.png)，也是项目和数据集目录的起点。参见[原始路线图](https://github.com/Roboparty/Party_OS#roadmap)及其[绘图脚本](https://github.com/Roboparty/Party_OS/blob/main/scripts/build_roadmap.py)。
 
-- **运动控制：**[MimicPortal](https://github.com/Dynamicx-Loop/mimicportal) 以 [PartyMimic](https://github.com/Roboparty/PartyMimic) 为起点，同时参考了 [MimicLite](https://github.com/Roboparty/MimicLite)、[UFO](https://github.com/Roboparty/UFO)、[hhtools](https://github.com/Roboparty/human-humanoid-tools) 和 [PredActor](https://github.com/MasterYip/PredActor)。
+- **运动控制：**[MimicPortal](https://github.com/Dynamicx-Loop/mimic_portal) 以 [PartyMimic](https://github.com/Roboparty/PartyMimic) 为起点，同时参考了 [MimicLite](https://github.com/Roboparty/MimicLite)、[UFO](https://github.com/Roboparty/UFO)、[hhtools](https://github.com/Roboparty/human-humanoid-tools) 和 [PredActor](https://github.com/MasterYip/PredActor)。
 - **交互与世界模型：**[I-BFM](https://github.com/Roboparty/I-BFM-Code)、[P-BFM](https://github.com/Roboparty/P-BFM)、[INTACT-JEPA](https://github.com/zju3dv/INTACT-JEPA) 和 [SADL](https://github.com/zju3dv/SADL) 为技术栈提供参考。项目表区分了 RoboParty 的分支与原始上游仓库。
 - **数据集：**感谢目录所链接的原作者和维护者。请遵循各版本的引用要求及使用条款。关于对 Party OS 的改编，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
 

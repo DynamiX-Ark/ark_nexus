@@ -7,3 +7,21 @@ For cross-repo tasks, identify the affected handoff, agree on compatibility, and
 When using Menagerie Lite, record the model path, variant, and commit. Check each consumer’s joint ordering and actuator conventions before treating models as interchangeable. Keep the models in their own repo.
 
 Do not add datasets, model weights, credentials, or raw logs to Git. Do not initiate hardware runs, push, or publish unless separately authorized. Prefer simulation for integration checks and label what was actually validated.
+
+## Agent skills
+
+### Repo index
+
+Cross-repo checkout paths, remotes, and ownership boundaries. See `docs/agents/repos.md`.
+
+### Issue tracker
+
+GitHub Issues on `Dynamicx-Loop/dynamix_loop_nexus` (via `gh` CLI) for cross-repo coordination. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Canonical five-role triage label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout (`GLOSSARY.md` + `docs/adr/`), plus `docs/runs/` for simulation validation records. See `docs/agents/domain.md`.

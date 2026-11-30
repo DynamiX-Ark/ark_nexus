@@ -7,6 +7,13 @@ This is the starting point for decisions that affect more than one motion-contro
 - [Roadmap](../roadmap/README.md): the original bilingual DynamiX Loop documentation.
 - [Agent guide](../AGENTS.md): how to work across checkouts without moving implementation into DLN.
 - [Pipeline handoffs and sim-to-sim validation](pipeline.md): what to record at each boundary and how to compare the current and proposed deployment stacks.
+- [Glossary](../GLOSSARY.md): canonical DynamiX Loop terms and pipeline boundaries.
+- [Repo index](agents/repos.md): sibling checkouts, override env vars, remotes, and cross-repo checklist.
+- [Agent domain rules](agents/domain.md): how skills consume `GLOSSARY.md`, `docs/adr/`, and cross-repo context.
+- [Issue tracker](agents/issue-tracker.md) & [triage labels](agents/triage-labels.md): GitHub Issues workflow and label mapping for cross-repo coordination.
+- [Architecture Decision Records](adr/README.md): settled cross-repo decisions (`docs/adr/`).
+- [Validation run records](runs/README.md): simulation parity and end-to-end provenance logs (`docs/runs/`).
+- [DLN shared skills](../.agents/skills/README.md): where stable DynamiX-specific skills live and how module projects share them.
 
 Menagerie Lite is the shared model reference. Which model variants each pipeline stage uses, and how they map to other robot descriptions, are still open decisions.
 

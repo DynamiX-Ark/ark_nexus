@@ -1,0 +1,37 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+
+# Local scratch and logs
+.scratch/
+*.tmp
+*.log
+logs/
+
+# Datasets, robot recordings, and model weights (never commit to DLN)
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.npy
+*.h5
+*.pkl
+*.bag
+*.mcap
+*.bvh
+*.fbx
+*.tar.gz
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local tool caches
+__pycache__/
+.venv/
+node_modules/
