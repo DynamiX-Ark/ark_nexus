@@ -1,0 +1,16 @@
+{
+  "types": {
+    "title": "text",
+    "type": "text",
+    "status": "text",
+    "confidence": "text",
+    "evidence_tier": "text",
+    "created": "date",
+    "updated": "date",
+    "last_verified": "date",
+    "supersedes": "multitext",
+    "superseded_by": "text",
+    "sources": "multitext",
+    "related_adrs": "multitext"
+  }
+}

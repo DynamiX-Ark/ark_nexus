@@ -1,0 +1,10 @@
+# DLN Centroid Wiki Operation Log
+
+Chronological, append-only ledger of wiki operations. Use `grep "^## \[" docs/wiki/log.md | tail -5` to inspect recent activity.
+
+## [2026-12-07] bootstrap | Initial DLN Centroid Learning Node Compilation
+
+- **Skill / Mode**: `sync-repo` + org-wide baseline seed across `dynamix_loop_nexus@a607131`, `menagerie_lite@1ff2506`, `motion_studio@83fbe0f`, and `mimic_portal@5dfda1d` (`rl_deploy` checkout unattached locally).
+- **Raw receipt**: `docs/wiki/raw/repos/2026-12-07-org-baseline.md`
+- **Pages created**: `overview.md`, `index.md`, `SCHEMA.md`, `sources/org-baseline-2026-12-07.md`, 5 `projects/` hubs, 2 `embodiments/` truth tables, 1 `concepts/` page, 1 `comparisons/` benchmark synthesis, 1 `datasets/` synthesis, and 2 `handoffs/` contracts (12 compiled pages total).
+- **Key finding flagged**: Cross-repo Lumo actuator mismatch between `menagerie_lite/lumo/lumo.xml` uniform `kp=500` servos and `mimic_portal/src/mimicportal/lumo/lumo_constants.py` BeyondMimic armature-scaled implicit PD + `condim=3` foot contact overrides.

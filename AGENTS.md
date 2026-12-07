@@ -8,7 +8,7 @@ When using Menagerie Lite, record the model path, variant, and commit. Check eac
 
 Do not add datasets, model weights, credentials, or raw logs to Git. Do not initiate hardware runs, push, or publish unless separately authorized. Prefer simulation for integration checks and label what was actually validated.
 
-## Agent skills
+## Agent conventions
 
 ### Repo index
 

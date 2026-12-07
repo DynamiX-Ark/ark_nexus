@@ -1,0 +1,289 @@
+{
+  "nodes": [
+    {
+      "id": "grp-entry",
+      "type": "group",
+      "label": "Entry & Broader Organization Tracks",
+      "x": -40,
+      "y": -420,
+      "width": 1120,
+      "height": 220,
+      "color": "5"
+    },
+    {
+      "id": "grp-methods",
+      "type": "group",
+      "label": "Methods, Datasets & Benchmarks",
+      "x": 1140,
+      "y": -420,
+      "width": 1080,
+      "height": 220,
+      "color": "6"
+    },
+    {
+      "id": "grp-pipeline",
+      "type": "group",
+      "label": "Core Motion-Control Pipeline (Stage 1 -> Stage 2 -> Stage 3)",
+      "x": -40,
+      "y": -120,
+      "width": 2260,
+      "height": 240,
+      "color": "4"
+    },
+    {
+      "id": "grp-embodiments",
+      "type": "group",
+      "label": "Embodiments & Shared Model Catalog",
+      "x": 320,
+      "y": 200,
+      "width": 1320,
+      "height": 240,
+      "color": "2"
+    },
+    {
+      "id": "node-overview",
+      "type": "file",
+      "file": "overview.md",
+      "x": 0,
+      "y": -370,
+      "width": 320,
+      "height": 140
+    },
+    {
+      "id": "node-tracks",
+      "type": "file",
+      "file": "projects/humanoid-research-tracks.md",
+      "x": 360,
+      "y": -370,
+      "width": 360,
+      "height": 140
+    },
+    {
+      "id": "node-guide",
+      "type": "file",
+      "file": "GUIDE.md",
+      "x": 760,
+      "y": -370,
+      "width": 280,
+      "height": 140
+    },
+    {
+      "id": "node-retargeting",
+      "type": "file",
+      "file": "concepts/motion-retargeting-methods.md",
+      "x": 1180,
+      "y": -370,
+      "width": 320,
+      "height": 140
+    },
+    {
+      "id": "node-datasets",
+      "type": "file",
+      "file": "datasets/humanoid-motion-and-manipulation-corpora.md",
+      "x": 1540,
+      "y": -370,
+      "width": 320,
+      "height": 140
+    },
+    {
+      "id": "node-benchmark",
+      "type": "file",
+      "file": "comparisons/supermimic-vs-partymimic-vs-dobotmimic.md",
+      "x": 1900,
+      "y": -370,
+      "width": 280,
+      "height": 140
+    },
+    {
+      "id": "node-motion-studio",
+      "type": "file",
+      "file": "projects/motion-studio.md",
+      "x": 0,
+      "y": -60,
+      "width": 360,
+      "height": 150
+    },
+    {
+      "id": "node-handoff-1",
+      "type": "file",
+      "file": "handoffs/motion-studio-to-mimic-portal.md",
+      "x": 420,
+      "y": -60,
+      "width": 380,
+      "height": 150
+    },
+    {
+      "id": "node-mimic-portal",
+      "type": "file",
+      "file": "projects/mimic-portal.md",
+      "x": 860,
+      "y": -60,
+      "width": 360,
+      "height": 150
+    },
+    {
+      "id": "node-handoff-2",
+      "type": "file",
+      "file": "handoffs/mimic-portal-to-rl-deploy.md",
+      "x": 1280,
+      "y": -60,
+      "width": 380,
+      "height": 150
+    },
+    {
+      "id": "node-rl-deploy",
+      "type": "file",
+      "file": "projects/simulation-and-deployment.md",
+      "x": 1720,
+      "y": -60,
+      "width": 440,
+      "height": 150
+    },
+    {
+      "id": "node-menagerie",
+      "type": "file",
+      "file": "projects/menagerie-lite.md",
+      "x": 360,
+      "y": 260,
+      "width": 360,
+      "height": 150
+    },
+    {
+      "id": "node-lumo",
+      "type": "file",
+      "file": "embodiments/lumo-29dof.md",
+      "x": 800,
+      "y": 260,
+      "width": 380,
+      "height": 150
+    },
+    {
+      "id": "node-g1-rp1",
+      "type": "file",
+      "file": "embodiments/unitree-g1-and-rp1.md",
+      "x": 1240,
+      "y": 260,
+      "width": 360,
+      "height": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "fromNode": "node-motion-studio",
+      "fromSide": "right",
+      "toNode": "node-handoff-1",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "retargeted motions"
+    },
+    {
+      "id": "edge-2",
+      "fromNode": "node-handoff-1",
+      "fromSide": "right",
+      "toNode": "node-mimic-portal",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "50 Hz MotionArrays"
+    },
+    {
+      "id": "edge-3",
+      "fromNode": "node-mimic-portal",
+      "fromSide": "right",
+      "toNode": "node-handoff-2",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "ONNX + YAML"
+    },
+    {
+      "id": "edge-4",
+      "fromNode": "node-handoff-2",
+      "fromSide": "right",
+      "toNode": "node-rl-deploy",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "sim-to-sim parity"
+    },
+    {
+      "id": "edge-5",
+      "fromNode": "node-menagerie",
+      "fromSide": "right",
+      "toNode": "node-lumo",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "owns MJCF/URDF"
+    },
+    {
+      "id": "edge-6",
+      "fromNode": "node-menagerie",
+      "fromSide": "bottom",
+      "toNode": "node-g1-rp1",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "label": "G1 & D435i"
+    },
+    {
+      "id": "edge-7",
+      "fromNode": "node-lumo",
+      "fromSide": "top",
+      "toNode": "node-mimic-portal",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "label": "lumo_mjlab.xml + PD"
+    },
+    {
+      "id": "edge-8",
+      "fromNode": "node-lumo",
+      "fromSide": "top",
+      "toNode": "node-handoff-1",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "label": "joint order"
+    },
+    {
+      "id": "edge-9",
+      "fromNode": "node-lumo",
+      "fromSide": "top",
+      "toNode": "node-handoff-2",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "label": "kp/kd & scale"
+    },
+    {
+      "id": "edge-10",
+      "fromNode": "node-retargeting",
+      "fromSide": "bottom",
+      "toNode": "node-motion-studio",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "UMR / PyRoki / hhtools"
+    },
+    {
+      "id": "edge-11",
+      "fromNode": "node-datasets",
+      "fromSide": "bottom",
+      "toNode": "node-mimic-portal",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "11.2k train / 110 test"
+    },
+    {
+      "id": "edge-12",
+      "fromNode": "node-benchmark",
+      "fromSide": "bottom",
+      "toNode": "node-mimic-portal",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "137 models / 126 ablations"
+    },
+    {
+      "id": "edge-13",
+      "fromNode": "node-tracks",
+      "fromSide": "bottom",
+      "toNode": "node-mimic-portal",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "Kimodo / UFO / BFM / JEPA"
+    }
+  ]
+}

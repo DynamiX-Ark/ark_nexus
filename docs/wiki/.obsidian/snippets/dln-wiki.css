@@ -1,0 +1,22 @@
+/* Readable engineering layout for DLN Centroid Humanoid Wiki in Obsidian */
+
+.markdown-rendered table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.markdown-rendered th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.callout[data-callout="warning"] {
+  --callout-color: 234, 179, 8;
+  border-left-width: 4px;
+}
+
+.metadata-container {
+  margin-bottom: 1.25rem;
+}

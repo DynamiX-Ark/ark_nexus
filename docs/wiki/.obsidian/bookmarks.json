@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "ctime": 1796627600000,
+      "path": "overview.md",
+      "title": "Centroid Overview"
+    },
+    {
+      "type": "file",
+      "ctime": 1796627600001,
+      "path": "index.md",
+      "title": "Master Index"
+    },
+    {
+      "type": "file",
+      "ctime": 1796627600002,
+      "path": "GUIDE.md",
+      "title": "5 Everyday Prompts & Guide"
+    },
+    {
+      "type": "file",
+      "ctime": 1796627600003,
+      "path": "dashboard.base",
+      "title": "Wiki Dashboard (Bases)"
+    },
+    {
+      "type": "file",
+      "ctime": 1796627600004,
+      "path": "architecture.canvas",
+      "title": "Humanoid Stack Map (Canvas)"
+    },
+    {
+      "type": "file",
+      "ctime": 1796627600005,
+      "path": "log.md",
+      "title": "Operation Log"
+    }
+  ]
+}

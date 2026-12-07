@@ -35,3 +35,18 @@ logs/
 __pycache__/
 .venv/
 node_modules/
+
+# Centroid LLM Wiki local-only dropzones and binary outputs
+docs/wiki/raw/.local/
+docs/wiki/raw/**/*.pdf
+docs/wiki/outputs/*.pdf
+docs/wiki/.obsidian/*
+!docs/wiki/.obsidian/app.json
+!docs/wiki/.obsidian/appearance.json
+!docs/wiki/.obsidian/bookmarks.json
+!docs/wiki/.obsidian/core-plugins.json
+!docs/wiki/.obsidian/graph.json
+!docs/wiki/.obsidian/types.json
+!docs/wiki/.obsidian/snippets/
+docs/wiki/.obsidian/snippets/*
+!docs/wiki/.obsidian/snippets/dln-wiki.css

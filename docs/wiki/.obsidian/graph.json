@@ -1,0 +1,51 @@
+{
+  "collapse-filter": false,
+  "search": "-path:raw -path:outputs",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:projects",
+      "color": { "a": 1, "rgb": 4291306 }
+    },
+    {
+      "query": "path:embodiments",
+      "color": { "a": 1, "rgb": 14836781 }
+    },
+    {
+      "query": "path:concepts",
+      "color": { "a": 1, "rgb": 10315249 }
+    },
+    {
+      "query": "path:comparisons",
+      "color": { "a": 1, "rgb": 15241786 }
+    },
+    {
+      "query": "path:datasets",
+      "color": { "a": 1, "rgb": 3383431 }
+    },
+    {
+      "query": "path:handoffs",
+      "color": { "a": 1, "rgb": 14635327 }
+    },
+    {
+      "query": "path:sources",
+      "color": { "a": 1, "rgb": 8421504 }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.15,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.45,
+  "repelStrength": 12,
+  "linkStrength": 1,
+  "linkDistance": 220,
+  "scale": 1,
+  "close": false
+}

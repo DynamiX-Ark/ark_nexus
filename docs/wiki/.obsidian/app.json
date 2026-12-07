@@ -1,0 +1,9 @@
+{
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "raw/.local/assets",
+  "propertiesInDocument": "visible",
+  "readableLineLength": true,
+  "strictLineBreaks": false
+}

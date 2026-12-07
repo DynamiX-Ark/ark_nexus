@@ -1,0 +1,72 @@
+filters:
+  and:
+    - '!file.inFolder("raw")'
+    - '!file.inFolder("outputs")'
+    - 'file.ext == "md"'
+    - 'type != null'
+
+properties:
+  title:
+    displayName: Title
+  type:
+    displayName: Type
+  evidence_tier:
+    displayName: Evidence
+  confidence:
+    displayName: Confidence
+  status:
+    displayName: Status
+  last_verified:
+    displayName: Verified
+  updated:
+    displayName: Updated
+
+views:
+  - type: table
+    name: "All Wiki Pages"
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - evidence_tier
+      - confidence
+      - status
+      - last_verified
+      - updated
+  - type: table
+    name: "By Evidence Tier"
+    groupBy:
+      property: evidence_tier
+      direction: DESC
+    order:
+      - file.name
+      - type
+      - confidence
+      - status
+      - last_verified
+  - type: cards
+    name: "Core Stack Cards"
+    filters:
+      or:
+        - 'type == "project"'
+        - 'type == "embodiment"'
+        - 'type == "handoff"'
+    order:
+      - file.name
+      - type
+      - evidence_tier
+      - status
+  - type: table
+    name: "Triage & Stale Watch"
+    filters:
+      or:
+        - 'status == "draft"'
+        - 'status == "stale"'
+        - 'confidence == "low"'
+    order:
+      - file.name
+      - type
+      - status
+      - confidence
+      - last_verified
