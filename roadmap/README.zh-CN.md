@@ -1,12 +1,12 @@
-# DynamiX Loop
+# DynamiX Ark
 
 [![English](https://img.shields.io/badge/Language-English-blue)](README.md) [![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-blue)](README.zh-CN.md)
 
-[项目网站 · English / 简体中文](https://dynamicx-loop.github.io/dynamix_loop_nexus/)
+[项目网站 · English / 简体中文](https://dynamix-ark.github.io/ark_nexus/)
 
 面向 Lumo 的人形机器人控制技术栈，涵盖运动数据、可复用控制策略、感知、物体交互、全身操作和智能体技能。
 
-[GitHub 组织](https://github.com/Dynamicx-Loop)
+[GitHub 组织](https://github.com/DynamiX-Ark)
 
 运动控制技术栈涵盖运动捕捉与生成、运动重定向、行为基础策略和部署。
 
@@ -23,9 +23,9 @@
 
 ## 路线图
 
-[英文路线图](assets/dynamix-loop-roadmap.png) · **简体中文路线图**
+[英文路线图](assets/dynamix-ark-roadmap.png) · **简体中文路线图**
 
-![DynamiX Loop 人形机器人运动控制路线图](assets/dynamix-loop-roadmap-zh.png)
+![DynamiX Ark 人形机器人运动控制路线图](assets/dynamix-ark-roadmap-zh.png)
 
 **近期重点：**搭建部署基础设施，支持仿真到仿真（sim-to-sim）、仿真到实机（sim-to-real）和实机到仿真（real-to-sim）。路线图展示各项能力之间的递进关系，不设固定日期。
 
@@ -35,13 +35,13 @@
 
 | 体系层 | 模块 | 说明 | 仓库 |
 |---|---|---|---|
-| 知识沉淀 | 知识库 | DynamiX Loop 的人形机器人控制知识库。 | 🚧 **建设中** |
+| 知识沉淀 | 知识库 | DynamiX Ark 的人形机器人控制知识库。 | 🚧 **建设中** |
 | 运动控制基础设施 | 数据生成 · `generate` | 生成用于策略训练的运动数据。 | [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo) |
-| 运动控制基础设施 | 运动重定向 | **Motion Studio** 是计划采用的主要运动重定向工具，**hhtools** 是当前的备选方案。 | [DynamiX Loop Motion Studio](https://github.com/Dynamicx-Loop/motion_studio) · [hhtools](https://github.com/Roboparty/human-humanoid-tools) |
-| 运动控制基础设施 | 行为基础策略 · **MimicPortal** | DynamiX Loop 的运动跟踪策略开发仓库。 | [Dynamicx-Loop/mimic_portal](https://github.com/Dynamicx-Loop/mimic_portal) · [上游仓库](https://github.com/Roboparty/PartyMimic) |
+| 运动控制基础设施 | 运动重定向 | **Motion Studio** 是计划采用的主要运动重定向工具，**hhtools** 是当前的备选方案。 | [DynamiX Ark Motion Studio](https://github.com/DynamiX-Ark/motion-studio) · [hhtools](https://github.com/Roboparty/human-humanoid-tools) |
+| 运动控制基础设施 | 行为基础策略 · **MimicPortal** | DynamiX Ark 的运动跟踪策略开发仓库。 | [DynamiX-Ark/mimic_portal](https://github.com/DynamiX-Ark/mimic_portal) · [上游仓库](https://github.com/Roboparty/PartyMimic) |
 | 运动控制基础设施 | 无监督学习 · `UFO` | **使用中。** 通过 FB 和 TeCH 学习可复用的人形机器人行为。 | [UFO](https://github.com/Roboparty/UFO) |
 | 运动控制基础设施 | 动作扩散 · `PredActor` | 使用扩散模型生成运动与动作的上游参考。 | [参考分支](https://github.com/Roboparty/PredActor) · [MasterYip 上游仓库](https://github.com/MasterYip/PredActor) |
-| 运动控制基础设施 | 无机器人采集 · `Ego Humanoid` | 无需机器人即可采集人体运动。 | [DynamiX Loop 路线图](#路线图) |
+| 运动控制基础设施 | 无机器人采集 · `Ego Humanoid` | 无需机器人即可采集人体运动。 | [DynamiX Ark 路线图](#路线图) |
 | 运动控制基础设施 | 部署 · **近期重点** | 将策略迁移到不同仿真器及机器人实机，并利用实机数据改进仿真。**仿真到仿真 · 仿真到实机 · 实机到仿真。** | 团队工作方向，暂无指定仓库 |
 | 交互与感知基础设施 | 交互 BFM · `I-BFM` | **使用中。** 学习与物体交互的全身技能。 | [I-BFM](https://github.com/Roboparty/I-BFM-Code) · [部署示例](https://github.com/Roboparty/I-BFM-Code/tree/main/deploy/g1_carry_box_166m) |
 | 交互与感知基础设施 | 感知 BFM · `P-BFM` | **使用中。** 学习适应地形的移动与运动跟踪。 | [P-BFM](https://github.com/Roboparty/P-BFM) |
@@ -63,7 +63,7 @@
 
 [hhtools 重定向模式](https://github.com/Roboparty/human-humanoid-tools/blob/main/docs/datasets.md)：**mimic** 用于平地运动跟踪，**intermimic** 用于物体交互，**meshmimic** 用于地形运动，**R2R** 用于机器人之间的迁移。“—”表示此处未记录团队用途。
 
-| 数据集 | 内容 | hhtools 模式 | 论文 | 下载 | DynamiX Loop 用途 |
+| 数据集 | 内容 | hhtools 模式 | 论文 | 下载 | DynamiX Ark 用途 |
 |---|---|---|---|---|---|
 | AMASS | 汇总多个光学动作捕捉数据集，采用 SMPL-X 表示。 | mimic | [📄&nbsp;arXiv](https://arxiv.org/abs/1904.03278) | [🌐&nbsp;site](https://amass.is.tue.mpg.de/) | — |
 | LAFAN1 | BVH 动捕数据，涵盖移动、舞蹈、跌倒和恢复等动作。 | mimic | [📄&nbsp;arXiv](https://arxiv.org/abs/2102.04942) | [💻&nbsp;GitHub](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | MimicPortal |
@@ -150,10 +150,10 @@
 
 感谢 **RoboParty Lab**。[Party OS](https://github.com/Roboparty/Party_OS) 为本项目提供了路线图结构和[视觉参考](https://github.com/Roboparty/Party_OS/blob/main/assets/party-os-roadmap-en.png)，也是项目和数据集目录的起点。参见[原始路线图](https://github.com/Roboparty/Party_OS#roadmap)及其[绘图脚本](https://github.com/Roboparty/Party_OS/blob/main/scripts/build_roadmap.py)。
 
-- **运动控制：**[MimicPortal](https://github.com/Dynamicx-Loop/mimic_portal) 以 [PartyMimic](https://github.com/Roboparty/PartyMimic) 为起点，同时参考了 [MimicLite](https://github.com/Roboparty/MimicLite)、[UFO](https://github.com/Roboparty/UFO)、[hhtools](https://github.com/Roboparty/human-humanoid-tools) 和 [PredActor](https://github.com/MasterYip/PredActor)。
+- **运动控制：**[MimicPortal](https://github.com/DynamiX-Ark/mimic_portal) 以 [PartyMimic](https://github.com/Roboparty/PartyMimic) 为起点，同时参考了 [MimicLite](https://github.com/Roboparty/MimicLite)、[UFO](https://github.com/Roboparty/UFO)、[hhtools](https://github.com/Roboparty/human-humanoid-tools) 和 [PredActor](https://github.com/MasterYip/PredActor)。
 - **交互与世界模型：**[I-BFM](https://github.com/Roboparty/I-BFM-Code)、[P-BFM](https://github.com/Roboparty/P-BFM)、[INTACT-JEPA](https://github.com/zju3dv/INTACT-JEPA) 和 [SADL](https://github.com/zju3dv/SADL) 为技术栈提供参考。项目表区分了 RoboParty 的分支与原始上游仓库。
 - **数据集：**感谢目录所链接的原作者和维护者。请遵循各版本的引用要求及使用条款。关于对 Party OS 的改编，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 ## 许可证
 
-此处未对 DynamiX Loop 的独立材料声明统一许可证。源自 Party OS 的材料请参见[第三方声明](THIRD_PARTY_NOTICES.md)和[上游 GPL-3.0 许可证原文](licenses/Party-OS-GPL-3.0.txt)。上游 [Party OS 仓库](https://github.com/Roboparty/Party_OS/blob/main/LICENSE)采用 GPL-3.0；各项目、机器人资产、数据集及模型权重分别适用各自条款。发布或复用前，请核实每项材料及其分发要求。
+此处未对 DynamiX Ark 的独立材料声明统一许可证。源自 Party OS 的材料请参见[第三方声明](THIRD_PARTY_NOTICES.md)和[上游 GPL-3.0 许可证原文](licenses/Party-OS-GPL-3.0.txt)。上游 [Party OS 仓库](https://github.com/Roboparty/Party_OS/blob/main/LICENSE)采用 GPL-3.0；各项目、机器人资产、数据集及模型权重分别适用各自条款。发布或复用前，请核实每项材料及其分发要求。

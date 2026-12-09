@@ -24,8 +24,8 @@ show() {
     [ -z "$changes" ] || state='local changes'
     printf '%s: %s @ %s [%s]\n' "$label" "$branch" "$head" "$state"
 }
-show 'Motion Studio' "${DXL_MOTION_STUDIO:-$base/../motion_studio}"
-show 'Mimic Portal' "${DXL_MIMIC_PORTAL:-$base/../mimic_portal}"
-show 'RL Deploy' "${DXL_RL_DEPLOY:-$base/../dobot-ws/rl_deploy}"
-show 'Menagerie Lite' "${DXL_MENAGERIE_LITE:-$base/../menagerie_lite}"
+show 'Motion Studio' "${ARK_MOTION_STUDIO:-${DXL_MOTION_STUDIO:-$base/../motion_studio}}"
+show 'Mimic Portal' "${ARK_MIMIC_PORTAL:-${DXL_MIMIC_PORTAL:-$base/../mimic_portal}}"
+show 'RL Deploy' "${ARK_RL_DEPLOY:-${DXL_RL_DEPLOY:-$base/../dobot-ws/rl_deploy}}"
+show 'Menagerie Lite' "${ARK_MENAGERIE_LITE:-${DXL_MENAGERIE_LITE:-$base/../menagerie_lite}}"
 exit "$rc"

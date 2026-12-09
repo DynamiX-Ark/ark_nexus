@@ -28,7 +28,7 @@ relations:
 
 # Pillar 1: Embodiment Dynamics & Actuator Modeling
 
-Both external lab practice (`literature-claim`: *"Hardware Embodiment > Retarget Continuity > RL Algorithm"*) and DynamiX Loop's own ablation findings converge on the same engineering rule: **policy learning cannot compensate for mis-modeled robot inertia, inconsistent PD bandwidth, or mismatched contact definitions**. This pillar anchors humanoid control in exact floating-base rigid-body and actuator physics verified on [Dobot Lumo](../embodiments/lumo-29dof.md) and [Unitree G1](../embodiments/unitree-g1-and-rp1.md).
+Both external lab practice (`literature-claim`: *"Hardware Embodiment > Retarget Continuity > RL Algorithm"*) and DynamiX Ark's own ablation findings converge on the same engineering rule: **policy learning cannot compensate for mis-modeled robot inertia, inconsistent PD bandwidth, or mismatched contact definitions**. This pillar anchors humanoid control in exact floating-base rigid-body and actuator physics verified on [Dobot Lumo](../embodiments/lumo-29dof.md) and [Unitree G1](../embodiments/unitree-g1-and-rp1.md).
 
 ---
 
@@ -52,7 +52,7 @@ Because contact forces must obey unilateral normal force ($f_{c,z} \ge 0$) and C
 Early dynamic platforms such as ETH ANYmal used **Series Elastic Actuators (`SEA`)**, introducing compliant spring dynamics that forced dedicated actuator modeling and multi-stage `Teacher-Student` training. The shift to **Quasi-Direct Drive (`QDD`)** low-ratio planetary gearmotors (MIT Cheetah 2, Wensing et al. 2017) provides high torque transparency and impact mitigation, making 1-stage RL and joint-torque contact estimation viable (`DreamWaQ` discussion in [Pillar 4](rl-locomotion-and-imitation.md)).
 
 ### Reflected Multi-Stage Gearbox Inertia (`menagerie_lite/scripts/lumo_actuator_model.py`)
-Even with QDD/planetary drives, motor rotor inertia reflects by the square of total reduction ratio $N = g_1 g_2$. In DLN, two-stage gearbox reflected inertia is computed explicitly from CAD/measured part inertias:
+Even with QDD/planetary drives, motor rotor inertia reflects by the square of total reduction ratio $N = g_1 g_2$. In Ark Nexus, two-stage gearbox reflected inertia is computed explicitly from CAD/measured part inertias:
 
 $$J_{\text{arm}} = J_r\,(g_1 g_2)^2 + J_1\,g_2^2 + J_2$$
 

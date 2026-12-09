@@ -1,5 +1,5 @@
 ---
-title: "Humanoid Control Know-How (DynamiX Loop Guide)"
+title: "Humanoid Control Know-How (DynamiX Ark Guide)"
 type: concept
 status: active
 confidence: high
@@ -35,12 +35,12 @@ relations:
     - "../projects/mimic-portal.md"
 ---
 
-# Humanoid Control Know-How (DynamiX Loop Guide)
+# Humanoid Control Know-How (DynamiX Ark Guide)
 
-This guide is **DynamiX Loop's living engineering handbook** for humanoid motion control—synthesized in Karpathy LLM Wiki style across **six modular pillars** and a **decision atlas**. It unifies first-principles physics, classical optimal control, model-free RL, retargeting, differentiable world models (`BPTT`), Behavior Foundation Models (`BFMs`), and deployment parity, grounded directly in our verified repositories ([Menagerie Lite](../projects/menagerie-lite.md), [Motion Studio](../projects/motion-studio.md), [MimicPortal](../projects/mimic-portal.md), and [RL Deploy](../projects/simulation-and-deployment.md)) and informed by external community synthesis such as [RoboParty Lab's Know-How (2026)](../sources/roboparty-motion-control-know-how-2026.md).
+This guide is **DynamiX Ark's living engineering handbook** for humanoid motion control—synthesized in Karpathy LLM Wiki style across **six modular pillars** and a **decision atlas**. It unifies first-principles physics, classical optimal control, model-free RL, retargeting, differentiable world models (`BPTT`), Behavior Foundation Models (`BFMs`), and deployment parity, grounded directly in our verified repositories ([Menagerie Lite](../projects/menagerie-lite.md), [Motion Studio](../projects/motion-studio.md), [MimicPortal](../projects/mimic-portal.md), and [RL Deploy](../projects/simulation-and-deployment.md)) and informed by external community synthesis such as [RoboParty Lab's Know-How (2026)](../sources/roboparty-motion-control-know-how-2026.md).
 
 > [!NOTE] Living Knowledge Base (`evidence_tier` discipline)
-> Subsections verified directly against our local codebases and 137-model Lumo benchmark carry `code-inspected` or `sim-validated` provenance. Literature methods and external empirical benchmarks are explicitly labeled `literature-claim`. As the team adds personal notes, ablations, and `rl_deploy` / hardware findings via `dln-wiki`, each pillar evolves cumulatively.
+> Subsections verified directly against our local codebases and 137-model Lumo benchmark carry `code-inspected` or `sim-validated` provenance. Literature methods and external empirical benchmarks are explicitly labeled `literature-claim`. As the team adds personal notes, ablations, and `rl_deploy` / hardware findings via `ark-wiki`, each pillar evolves cumulatively.
 
 ---
 
@@ -50,11 +50,11 @@ This guide is **DynamiX Loop's living engineering handbook** for humanoid motion
 | --- | --- | --- | --- |
 | **1. [Embodiment Dynamics & Actuator Modeling](embodiment-dynamics-and-actuator-modeling.md)** | Floating-base physics, reflected rotor/gear inertia, BeyondMimic PD, model derivation | `code-inspected` | Control performance starts at the actuator: reflected inertia $J_{\text{arm}}$ governs principled $k_p, k_d, \alpha$ and explains gallery vs. runtime PD divergence on [Dobot Lumo](../embodiments/lumo-29dof.md). |
 | **2. [Model-Based Humanoid Control & Estimation](model-based-humanoid-control.md)** | `OCP` (`DDP/iLQR` vs `NLP/SQP/QP`), `LIP+ZMP`, `SLIP+VMC`, `WBD+WBC`, `SRBD+MPC`, `CD+NMPC`, `KF/EKF` | `literature-claim` | Classical control provides the physical vocabulary—friction cones, centroidal momentum, estimation duality—even where online solver ROI pushed the field toward learning. |
-| **3. [Motion Retargeting & Corpus Curation](motion-retargeting-methods.md)** | `SMPL/H/X`, `PHC`, `GMR`, `OmniRetarget`, DLN `UMR`/`PyRoki`/`hhtools`, `154k -> 11.2k` filtering | `code-inspected` | Velocity/acceleration continuity (`Hardware > Retarget Continuity > RL Algorithm`) and strict discontinuity filtering beat blind smoothing. |
+| **3. [Motion Retargeting & Corpus Curation](motion-retargeting-methods.md)** | `SMPL/H/X`, `PHC`, `GMR`, `OmniRetarget`, Ark Nexus `UMR`/`PyRoki`/`hhtools`, `154k -> 11.2k` filtering | `code-inspected` | Velocity/acceleration continuity (`Hardware > Retarget Continuity > RL Algorithm`) and strict discontinuity filtering beat blind smoothing. |
 | **4. [Model-Free RL Locomotion & Imitation](rl-locomotion-and-imitation.md)** | `PPO-Clip`, `Teacher-Student/DAgger`, `DreamWaQ`, `PIE`, `Attention Foothold`, `DeepMimic`, `AMP` | `literature-claim` | One-stage blind/perceptive RL hinges on implicit state estimation (`v_com`) and QDD actuation; `DeepMimic` & `AMP` expose sample efficiency and multi-motion gradient conflicts. |
 | **5. [World Models (BPTT) & BFMs](world-models-bptt-and-bfm.md)** | `SuperMimic`/`DobotMimic` (`SHAC`/`BPTT`), `Multi-Teacher BFM`, `SONIC`, `FB/BFM-Zero`, `UFO`/`P-BFM`/`I-BFM` | `sim-validated` | Differentiable world models + `BPTT` cut Lumo link RMSE to `64.4 mm` (`-45.5%` vs SuperMimic); `SONIC` scales `DeepMimic` (`48×4096`), while `FB` trades aerial agility for compliance. |
 | **6. [Sim2Real, Latency & Deployment](sim2real-and-deployment-engineering.md)** | Integrator/contact gaps, `--act_lag 1,4`, ONNX `DeployBlink`/`DeploySparse5`, 3-gate parity | `code-inspected` | Bundle raw frame transforms inside ONNX, train with deployment-matched command lag, and pass deployment-only parity before touching hardware. |
-| **Atlas: [Architectures & Paradigms](../comparisons/humanoid-control-architectures-and-paradigms.md)** | 5 system roadmaps (`Nav-Plan-Control`, `Teleop->VLA`, `Upper/Lower`, **DLN Decoupled Stack**, `Wheeled`) + matrices | `literature-claim` | Decoupling `Human-Data VLM/Gen -> Retarget -> Blind BFM/BPTT` exploits human Mocap scale faster than end-to-end humanoid teleoperation. |
+| **Atlas: [Architectures & Paradigms](../comparisons/humanoid-control-architectures-and-paradigms.md)** | 5 system roadmaps (`Nav-Plan-Control`, `Teleop->VLA`, `Upper/Lower`, **Ark Nexus Decoupled Stack**, `Wheeled`) + matrices | `literature-claim` | Decoupling `Human-Data VLM/Gen -> Retarget -> Blind BFM/BPTT` exploits human Mocap scale faster than end-to-end humanoid teleoperation. |
 
 Also browse the visual learning map in [Humanoid Control Map (Canvas)](../humanoid-control-know-how.canvas).
 
@@ -80,7 +80,7 @@ $$\min_{u_{0:T-1}} \sum_{t=0}^{T-1} \ell(x_t, u_t) + \ell_T(x_T) \qquad \text{s.
 
 ---
 
-## Two DLN-Native Fast-Track Onboarding Paths
+## Two Ark-Native Fast-Track Onboarding Paths
 
 ### Path A — Embodiment Physics, Actuators & Classical Intuition
 1. Read **Pillar 1** ([Embodiment Dynamics](embodiment-dynamics-and-actuator-modeling.md)) and run `menagerie_lite/scripts/lumo_actuator_model.py` to inspect how reflected armature inertia $J_{\text{arm}}$, MuJoCo `mj_fullM`, and `10 Hz` implicit PD parameters are derived for [Lumo 29-DoF](../embodiments/lumo-29dof.md).
@@ -89,7 +89,7 @@ $$\min_{u_{0:T-1}} \sum_{t=0}^{T-1} \ell(x_t, u_t) + \ell_T(x_T) \qquad \text{s.
 
 ### Path B — Whole-Body Retargeting, Learning & Deployment
 1. Read **First Principles** above plus **Pillar 4** ([RL Locomotion & Imitation](rl-locomotion-and-imitation.md)) to grasp `PPO-Clip`, privileged `Teacher-Student/DAgger`, `DreamWaQ` (`v_com` estimation), `DeepMimic`, and `AMP`.
-2. Trace DLN's Stage 1 -> Stage 2 -> Stage 3 pipeline hands-on:
+2. Trace Ark Nexus's Stage 1 -> Stage 2 -> Stage 3 pipeline hands-on:
    - **Stage 1**: Inspect [Motion Studio](../projects/motion-studio.md) (`UMR`, `ProtoMotions + PyRoki`, `hhtools`) and **Pillar 3** ([Retargeting Methods](motion-retargeting-methods.md)).
    - **Stage 2**: Read **Pillar 5** ([World Models & BFMs](world-models-bptt-and-bfm.md)) and [SuperMimic vs PartyMimic vs DobotMimic](../comparisons/supermimic-vs-partymimic-vs-dobotmimic.md), then run `mimic_portal` (`scripts/train.sh`, `--robot lumo`) using [Humanoid Corpora](../datasets/humanoid-motion-and-manipulation-corpora.md). Compare against community stacks (`Roboparty/roboto_origin`, `HybridRobotics/whole_body_tracking`, `fan-ziqi/robot_lab`).
    - **Stage 3**: Read **Pillar 6** ([Sim2Real & Deployment](sim2real-and-deployment-engineering.md)) and [Mimic Portal -> RL Deploy](../handoffs/mimic-portal-to-rl-deploy.md) to verify `DeployBlink`/`DeploySparse5` ONNX parity in simulation before any authorized hardware test.
@@ -98,6 +98,6 @@ $$\min_{u_{0:T-1}} \sum_{t=0}^{T-1} \ell(x_t, u_t) + \ell_T(x_T) \qquad \text{s.
 
 ## Living Knowledge Base — How We Keep Grinding
 
-1. **Add personal hypotheses or lab notes**: Drop notes in `docs/wiki/raw/sessions/` (or `.scratch/wiki-private/` if confidential) and run `dln-wiki` `crystallize` to weave durable lessons into the matching pillar.
-2. **Preserve contradictory findings**: Never overwrite external `literature-claim` benchmarks with DLN `sim-validated` numbers (or vice versa)—record mismatches explicitly with `> [!WARNING]` blocks and `contradicts` graph edges.
+1. **Add personal hypotheses or lab notes**: Drop notes in `docs/wiki/raw/sessions/` (or `.scratch/wiki-private/` if confidential) and run `ark-wiki` `crystallize` to weave durable lessons into the matching pillar.
+2. **Preserve contradictory findings**: Never overwrite external `literature-claim` benchmarks with Ark Nexus `sim-validated` numbers (or vice versa)—record mismatches explicitly with `> [!WARNING]` blocks and `contradicts` graph edges.
 3. **Sync hardware & `rl_deploy` evidence**: When `../dobot-ws/rl_deploy` attaches and `docs/runs/` parity or hardware logs land, update Pillars 1, 5, and 6 via `sync-repo` and `promote`.

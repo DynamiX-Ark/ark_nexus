@@ -25,9 +25,9 @@ relations:
 
 # Project: Menagerie Lite
 
-## Role in DynamiX Loop
+## Role in DynamiX Ark
 
-**Menagerie Lite** (`../menagerie_lite`) is DynamiX Loop's shared MuJoCo robot and sensor model catalog—a reference dependency alongside the three pipeline stages rather than a pipeline stage itself (see [GLOSSARY.md](../../../GLOSSARY.md)). It pins **MuJoCo `3.11.0`** and **Python `>=3.12`** via `uv` (`uv sync --locked --extra dev`).
+**Menagerie Lite** (`../menagerie_lite`) is DynamiX Ark's shared MuJoCo robot and sensor model catalog—a reference dependency alongside the three pipeline stages rather than a pipeline stage itself (see [GLOSSARY.md](../../../GLOSSARY.md)). It pins **MuJoCo `3.11.0`** and **Python `>=3.12`** via `uv` (`uv sync --locked --extra dev`).
 
 ## Owned Components & Entrypoints
 

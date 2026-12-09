@@ -1,5 +1,5 @@
 ---
-title: "Project: Broader DynamiX Loop Humanoid Research Tracks"
+title: "Project: Broader DynamiX Ark Humanoid Research Tracks"
 type: project
 status: active
 confidence: medium
@@ -10,7 +10,7 @@ last_verified: 2026-12-07
 supersedes: []
 superseded_by: null
 repo_refs:
-  dynamix_loop_nexus: "a607131"
+  ark_nexus: "a607131"
 sources:
   - "../sources/org-baseline-2026-12-07.md"
 related_adrs: []
@@ -23,15 +23,15 @@ relations:
     - "../datasets/humanoid-motion-and-manipulation-corpora.md"
 ---
 
-# Project: Broader DynamiX Loop Humanoid Research Tracks
+# Project: Broader DynamiX Ark Humanoid Research Tracks
 
-## Role in DynamiX Loop
+## Role in DynamiX Ark
 
-Beyond the 3-stage core motion-control pipeline ([Motion Studio](motion-studio.md) -> [MimicPortal](mimic-portal.md) -> [RL Deploy](simulation-and-deployment.md)) and [Menagerie Lite](menagerie-lite.md), DLN coordinates five organization-wide research and capability tracks documented in [roadmap/README.md](../../../roadmap/README.md) and [site/index.html](../../../site/index.html).
+Beyond the 3-stage core motion-control pipeline ([Motion Studio](motion-studio.md) -> [MimicPortal](mimic-portal.md) -> [RL Deploy](simulation-and-deployment.md)) and [Menagerie Lite](menagerie-lite.md), Ark Nexus coordinates five organization-wide research and capability tracks documented in [roadmap/README.md](../../../roadmap/README.md) and [site/index.html](../../../site/index.html).
 
 ## Organization Capability Tracks
 
-| Track | Modules / References | Status in DLN | Role & Upstream References |
+| Track | Modules / References | Status in Ark Nexus | Role & Upstream References |
 | --- | --- | --- | --- |
 | **Motion Generation** | NVIDIA `Kimodo`, `MotionBricks`, `PredActor`, `Ego Humanoid` | Referenced / evaluating | Generate reference motions from text prompts (`Kimodo`) or keyframes in Newton simulation (`MotionBricks`) to feed whole-body tracking policies; `PredActor` (`MasterYip/PredActor`) explores action/motion diffusion; `Ego Humanoid` targets robot-free human capture (e.g., `GVHMR`). |
 | **Skill Primitives & Composition** | `UFO` (FB & TeCH), `GPC`, `SMP` | **`UFO` In Use**; `GPC`/`SMP` investigating | `UFO` (`Roboparty/UFO`) learns unsupervised reusable humanoid behaviors using Forward-Backward (FB) representations and TeCH; `GPC` composes motor primitives and `SMP` shapes motion during training. |

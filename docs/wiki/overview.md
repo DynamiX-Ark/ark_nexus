@@ -1,10 +1,10 @@
-# DynamiX Loop Centroid Overview
+# DynamiX Ark Centroid Overview
 
-This overview is the high-level architectural synthesis of the DynamiX Loop humanoid control organization, compiled in `dynamix_loop_nexus` (DLN) from the active codebases and roadmap tracks (seeded from [the 2026-12-07 organization baseline](sources/org-baseline-2026-12-07.md)). For page-by-page navigation, start at [index.md](index.md).
+This overview is the high-level architectural synthesis of the DynamiX Ark humanoid control organization, compiled in `ark_nexus` (Ark Nexus) from the active codebases and roadmap tracks (seeded from [the 2026-12-07 organization baseline](sources/org-baseline-2026-12-07.md)). For page-by-page navigation, start at [index.md](index.md).
 
 ## End-to-End Humanoid Stack
 
-DynamiX Loop targets whole-body humanoid motion control, interaction, and embodied intelligence—centered on the 29-DoF **Dobot Lumo** platform alongside **Unitree G1** and **RoboParty RP1** reference embodiments:
+DynamiX Ark targets whole-body humanoid motion control, interaction, and embodied intelligence—centered on the 29-DoF **Dobot Lumo** platform alongside **Unitree G1** and **RoboParty RP1** reference embodiments:
 
 ```text
 [Motion Generation & Capture]     Kimodo · MotionBricks · Ego Humanoid / GVHMR
@@ -34,9 +34,9 @@ DynamiX Loop targets whole-body humanoid motion control, interaction, and embodi
 
 ## Humanoid Control Know-How (Six-Pillar Handbook)
 
-For first-principles theory, classical-to-BFM algorithm tradeoffs, and DLN's own measured engineering recipes (`J_arm` PD derivation, `SHAC/BPTT` 126-ablation recipes, ONNX parity), start at:
+For first-principles theory, classical-to-BFM algorithm tradeoffs, and Ark Nexus's own measured engineering recipes (`J_arm` PD derivation, `SHAC/BPTT` 126-ablation recipes, ONNX parity), start at:
 
-- [Humanoid Control Know-How (Hub)](concepts/humanoid-control-know-how.md) — Six-pillar guide and two DLN onboarding paths.
+- [Humanoid Control Know-How (Hub)](concepts/humanoid-control-know-how.md) — Six-pillar guide and two Ark Nexus onboarding paths.
 - [Humanoid Control Architectures & Paradigms (Decision Atlas)](comparisons/humanoid-control-architectures-and-paradigms.md) — System roadmaps and controller comparison matrices.
 - [Humanoid Control Map (Obsidian Canvas)](humanoid-control-know-how.canvas) — Visual progression from Lumo actuator physics to BPTT, BFMs, and Sim2Real deployment.
 

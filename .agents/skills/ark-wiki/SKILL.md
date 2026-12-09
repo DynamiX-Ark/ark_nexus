@@ -1,16 +1,16 @@
 ---
-name: dln-wiki
+name: ark-wiki
 description: >-
-  Compile, query, maintain, and verify the DynamiX Loop Nexus (DLN) Centroid Humanoid LLM Wiki
+  Compile, query, maintain, and verify the Ark Nexus Centroid Humanoid LLM Wiki
   under docs/wiki/. Use when answering cross-repo humanoid questions from the wiki, ingesting
   papers/notes/articles into docs/wiki/raw/, syncing sibling codebases (menagerie_lite,
   motion_studio, mimic_portal, rl_deploy) into the wiki, crystallizing completed session findings,
   running wiki_lint.py (--check-repos / --impact), or promoting settled handoffs to ADRs.
 ---
 
-# DLN Centroid Humanoid Wiki (`dln-wiki`)
+# Ark Nexus Centroid Humanoid Wiki (`ark-wiki`)
 
-Operate [docs/wiki/SCHEMA.md](../../../docs/wiki/SCHEMA.md) as the knowledge compiler for the entire DynamiX Loop humanoid organization. Before editing any page, read [docs/wiki/SCHEMA.md](../../../docs/wiki/SCHEMA.md), [GLOSSARY.md](../../../GLOSSARY.md), and [docs/wiki/index.md](../../../docs/wiki/index.md).
+Operate [docs/wiki/SCHEMA.md](../../../docs/wiki/SCHEMA.md) as the knowledge compiler for the entire DynamiX Ark humanoid organization. Before editing any page, read [docs/wiki/SCHEMA.md](../../../docs/wiki/SCHEMA.md), [GLOSSARY.md](../../../GLOSSARY.md), and [docs/wiki/index.md](../../../docs/wiki/index.md).
 
 ## Shared Guardrails
 
@@ -27,7 +27,7 @@ Operate [docs/wiki/SCHEMA.md](../../../docs/wiki/SCHEMA.md) as the knowledge com
 1. Read [docs/wiki/index.md](../../../docs/wiki/index.md) (and [docs/wiki/overview.md](../../../docs/wiki/overview.md) for cross-track questions) first.
 2. Optionally inspect typed graph edges around a topic:
    ```bash
-   python3 .agents/skills/dln-wiki/scripts/wiki_lint.py --impact docs/wiki/<category>/<page>.md
+   python3 .agents/skills/ark-wiki/scripts/wiki_lint.py --impact docs/wiki/<category>/<page>.md
    ```
 3. Read only the relevant compiled pages. Only inspect sibling codebases if `wiki_lint.py --check-repos` flags commit drift or deeper line-level code verification is needed.
 4. Answer using canonical `GLOSSARY.md` terms, clickable `file://` links, and explicit `evidence_tier` labels.
@@ -37,7 +37,7 @@ Operate [docs/wiki/SCHEMA.md](../../../docs/wiki/SCHEMA.md) as the knowledge com
 
 1. Place or read the raw input in `docs/wiki/raw/{articles,papers}/YYYY-MM-DD-<slug>.md` (or read a temporary local PDF from `docs/wiki/raw/.local/`). If the user asks to ingest unprocessed inbox files, run:
    ```bash
-   python3 .agents/skills/dln-wiki/scripts/wiki_lint.py --unprocessed
+   python3 .agents/skills/ark-wiki/scripts/wiki_lint.py --unprocessed
    ```
    Sanitize any secrets, non-GitHub SSH URLs, or machine-local user paths before writing to tracked `raw/`.
 2. Create an episodic card in `docs/wiki/sources/<slug>.md` (`type: source`). Keep `sources/` cards **strictly factual** (what the paper, article, or commit actually states or measures); put cross-source interpretation and synthesis into `concepts/`, `comparisons/`, or `handoffs/` to prevent summary-of-summary drift. For interactive single-source ingests with ambiguous scope, share 3–5 takeaways with the user first.
@@ -59,7 +59,7 @@ Operate [docs/wiki/SCHEMA.md](../../../docs/wiki/SCHEMA.md) as the knowledge com
 
 ### 4. `crystallize` — Completed Session / Experiment -> Wiki
 
-1. At the end of a cross-repo debugging thread, ablation study, or architecture investigation in DLN or any spoke repo, distill *(Question -> Findings -> Repo/Commit Evidence -> Reusable Lessons)* into `docs/wiki/raw/sessions/YYYY-MM-DD-<slug>.md`.
+1. At the end of a cross-repo debugging thread, ablation study, or architecture investigation in Ark Nexus or any spoke repo, distill *(Question -> Findings -> Repo/Commit Evidence -> Reusable Lessons)* into `docs/wiki/raw/sessions/YYYY-MM-DD-<slug>.md`.
 2. Create `docs/wiki/sources/session-YYYY-MM-DD-<slug>.md` and merge durable lessons into the relevant semantic pages (reinforcing `confidence` or updating `handoffs/`).
 3. Update `docs/wiki/index.md`, append `## [YYYY-MM-DD] crystallize | <Title>` to `docs/wiki/log.md`, and run `wiki_lint.py`.
 
@@ -67,10 +67,10 @@ Operate [docs/wiki/SCHEMA.md](../../../docs/wiki/SCHEMA.md) as the knowledge com
 
 1. Run the structural, link, orphan, privacy, and commit-drift linter:
    ```bash
-   python3 .agents/skills/dln-wiki/scripts/wiki_lint.py --check-repos --report docs/wiki/outputs/lint-$(date +%F).md
+   python3 .agents/skills/ark-wiki/scripts/wiki_lint.py --check-repos --report docs/wiki/outputs/lint-$(date +%F).md
    ```
 2. Fix any broken links, unindexed pages, missing reciprocal `supersedes` links, or privacy flags.
-3. Perform a semantic pass: check `GLOSSARY.md` term alignment, conflicts with `docs/adr/`, pages flagged stale by `--check-repos`, and open gaps worth filing as DLN GitHub issues.
+3. Perform a semantic pass: check `GLOSSARY.md` term alignment, conflicts with `docs/adr/`, pages flagged stale by `--check-repos`, and open gaps worth filing as Ark Nexus GitHub issues.
 4. Append `## [YYYY-MM-DD] lint | <Summary>` to `docs/wiki/log.md`.
 
 ### 6. `promote` — Semantic Wiki -> Normative ADR / Glossary

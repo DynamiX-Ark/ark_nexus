@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADRs)
 
-Cross-repo decisions that affect more than one DynamiX Loop repository are recorded here, matching the guidance in [the shared wiki](../wiki.md): record what changed, why, which repository owns the change, and the test or PR that verifies it.
+Cross-repo decisions that affect more than one DynamiX Ark repository are recorded here, matching the guidance in [the shared wiki](../wiki.md): record what changed, why, which repository owns the change, and the test or PR that verifies it.
 
 ## Naming and conventions
 

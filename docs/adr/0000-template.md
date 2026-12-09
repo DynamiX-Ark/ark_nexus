@@ -2,7 +2,7 @@
 
 - **Status**: Proposed | Accepted | Superseded
 - **Date**: YYYY-MM-DD
-- **Related Issue / Discussion**: `<Nexus issue URL or #number>`
+- **Related Issue / Discussion**: `<Ark Nexus issue URL or #number>`
 
 ## Affected Repos & Ownership
 
@@ -12,7 +12,7 @@
 | Mimic Portal | | |
 | RL Deploy | | |
 | Menagerie Lite | | |
-| DLN | | |
+| Ark Nexus | | |
 
 ## Context
 

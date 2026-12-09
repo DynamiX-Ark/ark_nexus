@@ -1,12 +1,12 @@
-# DynamiX Loop
+# DynamiX Ark
 
 [![English](https://img.shields.io/badge/Language-English-blue)](README.md) [![简体中文](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-blue)](README.zh-CN.md)
 
-[Project website · English / 简体中文](https://dynamicx-loop.github.io/dynamix_loop_nexus/)
+[Project website · English / 简体中文](https://dynamix-ark.github.io/ark_nexus/)
 
 A humanoid control stack for Lumo, covering motion data, reusable policies, perception, object interaction, whole-body manipulation, and agent-driven skills.
 
-[GitHub organization](https://github.com/Dynamicx-Loop)
+[GitHub organization](https://github.com/DynamiX-Ark)
 
 The motion control stack covers motion capture and generation, retargeting, behavioral foundation policies, and deployment.
 
@@ -23,9 +23,9 @@ The motion control stack covers motion capture and generation, retargeting, beha
 
 ## Roadmap
 
-**English** · [简体中文](assets/dynamix-loop-roadmap-zh.png)
+**English** · [简体中文](assets/dynamix-ark-roadmap-zh.png)
 
-![DynamiX Loop humanoid control roadmap](assets/dynamix-loop-roadmap.png)
+![DynamiX Ark humanoid control roadmap](assets/dynamix-ark-roadmap.png)
 
 **Immediate priority:** build the deployment foundation for sim-to-sim, sim-to-real, and real-to-sim. The diagram shows how capabilities build on one another, without assigning dates.
 
@@ -35,13 +35,13 @@ The motion control stack covers motion capture and generation, retargeting, beha
 
 | Layer | Module | Description | Repository |
 |---|---|---|---|
-| Know-how | Knowledge base | DynamiX Loop’s humanoid control knowledge base. | 🚧 **Under construction** |
+| Know-how | Knowledge base | DynamiX Ark’s humanoid control knowledge base. | 🚧 **Under construction** |
 | Motion Control Infra | Data generation · `generate` | Generate motion data for policy training. | [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo) |
-| Motion Control Infra | Retargeting | **Motion Studio** is our planned primary retargeting workbench. **hhtools** is the current alternative. | [DynamiX Loop Motion Studio](https://github.com/Dynamicx-Loop/motion_studio) · [hhtools](https://github.com/Roboparty/human-humanoid-tools) |
-| Motion Control Infra | Behavioral Foundation Policy · **MimicPortal** | DynamiX Loop’s motion-tracking development repository. | [Dynamicx-Loop/mimic_portal](https://github.com/Dynamicx-Loop/mimic_portal) · [Upstream source](https://github.com/Roboparty/PartyMimic) |
+| Motion Control Infra | Retargeting | **Motion Studio** is our planned primary retargeting workbench. **hhtools** is the current alternative. | [DynamiX Ark Motion Studio](https://github.com/DynamiX-Ark/motion-studio) · [hhtools](https://github.com/Roboparty/human-humanoid-tools) |
+| Motion Control Infra | Behavioral Foundation Policy · **MimicPortal** | DynamiX Ark’s motion-tracking development repository. | [DynamiX-Ark/mimic_portal](https://github.com/DynamiX-Ark/mimic_portal) · [Upstream source](https://github.com/Roboparty/PartyMimic) |
 | Motion Control Infra | Unsupervised learning · `UFO` | **In use.** Learn reusable humanoid behaviors with FB and TeCH. | [UFO](https://github.com/Roboparty/UFO) |
 | Motion Control Infra | Action diffusion · `PredActor` | Upstream reference for generating motion and actions with diffusion. | [Reference fork](https://github.com/Roboparty/PredActor) · [MasterYip upstream](https://github.com/MasterYip/PredActor) |
-| Motion Control Infra | Robot-free capture · `Ego Humanoid` | Capture human motion without a robot. | [DynamiX Loop roadmap](#roadmap) |
+| Motion Control Infra | Robot-free capture · `Ego Humanoid` | Capture human motion without a robot. | [DynamiX Ark roadmap](#roadmap) |
 | Motion Control Infra | Deployment · **Immediate priority** | Transfer policies across simulators and to robots, and use hardware data to improve simulation. **Sim-to-sim · sim-to-real · real-to-sim.** | Team workstream; no repository specified |
 | Interaction & Perception Infra | Interaction BFM · `I-BFM` | **In use.** Learn whole-body skills for interacting with objects. | [I-BFM](https://github.com/Roboparty/I-BFM-Code) · [deployment example](https://github.com/Roboparty/I-BFM-Code/tree/main/deploy/g1_carry_box_166m) |
 | Interaction & Perception Infra | Perceptive BFM · `P-BFM` | **In use.** Learn terrain-adaptive locomotion and motion tracking. | [P-BFM](https://github.com/Roboparty/P-BFM) |
@@ -63,7 +63,7 @@ This catalog collects datasets for motion control, manipulation, and agent resea
 
 [hhtools retargeting modes](https://github.com/Roboparty/human-humanoid-tools/blob/main/docs/datasets.md): **mimic** for flat-ground tracking, **intermimic** for object interaction, **meshmimic** for terrain, and **R2R** for transfer between robots. A dash means team usage is not recorded here.
 
-| Dataset | Content | hhtools mode | Paper | Download | DynamiX Loop usage |
+| Dataset | Content | hhtools mode | Paper | Download | DynamiX Ark usage |
 |---|---|---|---|---|---|
 | AMASS | Combined optical capture collections represented in SMPL-X. | mimic | [📄&nbsp;arXiv](https://arxiv.org/abs/1904.03278) | [🌐&nbsp;site](https://amass.is.tue.mpg.de/) | — |
 | LAFAN1 | BVH capture of movement including locomotion, dance, falls and recovery. | mimic | [📄&nbsp;arXiv](https://arxiv.org/abs/2102.04942) | [💻&nbsp;GitHub](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | MimicPortal |
@@ -150,10 +150,10 @@ The categories follow the Agentic Humanoid branch of the roadmap.
 
 Thanks to **RoboParty Lab**. [Party OS](https://github.com/Roboparty/Party_OS) provided the roadmap structure, [visual reference](https://github.com/Roboparty/Party_OS/blob/main/assets/party-os-roadmap-en.png), and starting point for the project and dataset catalogs. See the [original roadmap](https://github.com/Roboparty/Party_OS#roadmap) and its [diagram generator](https://github.com/Roboparty/Party_OS/blob/main/scripts/build_roadmap.py).
 
-- **Motion control:** [PartyMimic](https://github.com/Roboparty/PartyMimic) is the starting point for [MimicPortal](https://github.com/Dynamicx-Loop/mimic_portal). We also reference [MimicLite](https://github.com/Roboparty/MimicLite), [UFO](https://github.com/Roboparty/UFO), [hhtools](https://github.com/Roboparty/human-humanoid-tools), and [PredActor](https://github.com/MasterYip/PredActor).
+- **Motion control:** [PartyMimic](https://github.com/Roboparty/PartyMimic) is the starting point for [MimicPortal](https://github.com/DynamiX-Ark/mimic_portal). We also reference [MimicLite](https://github.com/Roboparty/MimicLite), [UFO](https://github.com/Roboparty/UFO), [hhtools](https://github.com/Roboparty/human-humanoid-tools), and [PredActor](https://github.com/MasterYip/PredActor).
 - **Interaction and world models:** [I-BFM](https://github.com/Roboparty/I-BFM-Code), [P-BFM](https://github.com/Roboparty/P-BFM), [INTACT-JEPA](https://github.com/zju3dv/INTACT-JEPA), and [SADL](https://github.com/zju3dv/SADL) inform the broader stack. The Projects table distinguishes RoboParty forks from their upstream repositories.
 - **Datasets:** Credit goes to the original authors and maintainers linked in the catalog. Use each release’s citation and terms. See [Third-party notices](THIRD_PARTY_NOTICES.md) for more on the Party OS adaptation.
 
 ## License
 
-No umbrella license for independent DynamiX Loop material is declared here. See [third-party notices](THIRD_PARTY_NOTICES.md) and the [upstream GPL-3.0 text](licenses/Party-OS-GPL-3.0.txt) for Party OS-derived material. The upstream [Party OS repository](https://github.com/Roboparty/Party_OS/blob/main/LICENSE) uses GPL-3.0; individual projects, robot assets, datasets and weights have their own terms. Verify each referenced artifact and any distribution requirements before publishing or reusing it.
+No umbrella license for independent DynamiX Ark material is declared here. See [third-party notices](THIRD_PARTY_NOTICES.md) and the [upstream GPL-3.0 text](licenses/Party-OS-GPL-3.0.txt) for Party OS-derived material. The upstream [Party OS repository](https://github.com/Roboparty/Party_OS/blob/main/LICENSE) uses GPL-3.0; individual projects, robot assets, datasets and weights have their own terms. Verify each referenced artifact and any distribution requirements before publishing or reusing it.

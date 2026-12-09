@@ -26,7 +26,7 @@ relations:
 
 # Embodiment: Unitree G1, RoboParty RP1 & RealSense D435i
 
-Alongside [Dobot Lumo](lumo-29dof.md), DynamiX Loop uses **Unitree G1**, **RoboParty RP1**, and **RealSense D435i** as cross-project reference embodiments and sensor descriptions.
+Alongside [Dobot Lumo](lumo-29dof.md), DynamiX Ark uses **Unitree G1**, **RoboParty RP1**, and **RealSense D435i** as cross-project reference embodiments and sensor descriptions.
 
 ## Model Variants & Provenance
 

@@ -8,7 +8,7 @@ Thumbs.db
 *.log
 logs/
 
-# Datasets, robot recordings, and model weights (never commit to DLN)
+# Datasets, robot recordings, and model weights (never commit to Ark Nexus)
 *.onnx
 *.pt
 *.pth
@@ -51,4 +51,4 @@ docs/wiki/.obsidian/defaults/*
 !docs/wiki/.obsidian/defaults/graph.json
 !docs/wiki/.obsidian/snippets/
 docs/wiki/.obsidian/snippets/*
-!docs/wiki/.obsidian/snippets/dln-wiki.css
+!docs/wiki/.obsidian/snippets/ark-wiki.css

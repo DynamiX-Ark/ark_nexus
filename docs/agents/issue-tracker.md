@@ -2,10 +2,10 @@
 
 Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
 
-## Cross-repo coordination (DLN)
+## Cross-repo coordination (Ark Nexus)
 
-- Coordinating issues and cross-repo specs live in `Dynamicx-Loop/dynamix_loop_nexus`.
-- Module-specific implementation issues and PRs live in each owning repository (`motion_studio`, `mimic_portal`, `rl_deploy`, `menagerie_lite`) and link back to the Nexus issue.
+- Coordinating issues and cross-repo specs live in `DynamiX-Ark/ark_nexus`.
+- Module-specific implementation issues and PRs live in each owning repository (`motion_studio`, `mimic_portal`, `rl_deploy`, `menagerie_lite`) and link back to the Ark Nexus issue.
 - Use `.scratch/` (gitignored) for local throwaway drafts or scratch notes before publishing to GitHub.
 
 ## Conventions
@@ -22,7 +22,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 
 Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
 
-File issues only into the intended DynamiX Loop repo. In a fork, `gh` can default to the upstream parent, so before the first `gh issue create` of a session, check the target with `gh repo view --json nameWithOwner` and confirm it with the user if it is not the expected repo.
+File issues only into the intended DynamiX Ark repo. In a fork, `gh` can default to the upstream parent, so before the first `gh issue create` of a session, check the target with `gh repo view --json nameWithOwner` and confirm it with the user if it is not the expected repo.
 
 ## Pull requests as a triage surface
 

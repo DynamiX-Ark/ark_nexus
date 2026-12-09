@@ -11,7 +11,7 @@ supersedes: []
 superseded_by: null
 repo_refs:
   mimic_portal: "5dfda1d"
-  dynamix_loop_nexus: "a607131"
+  ark_nexus: "a607131"
 sources:
   - "../sources/org-baseline-2026-12-07.md"
 related_adrs: []
@@ -25,7 +25,7 @@ relations:
 
 # Datasets: Humanoid Motion, Manipulation & Agent Corpora
 
-DynamiX Loop maintains both a **curated Lumo training/evaluation funnel** inside [MimicPortal](../projects/mimic-portal.md) and a broader **48-dataset organization catalog** in [roadmap/README.md](../../../roadmap/README.md#datasets).
+DynamiX Ark maintains both a **curated Lumo training/evaluation funnel** inside [MimicPortal](../projects/mimic-portal.md) and a broader **48-dataset organization catalog** in [roadmap/README.md](../../../roadmap/README.md#datasets).
 
 ## MimicPortal Lumo 29-DoF Motion Corpus
 
@@ -55,5 +55,5 @@ All trajectories are unified onto the 29-DoF [Dobot Lumo](../embodiments/lumo-29
 
 ## Provenance & Git Rules
 
-- **Never commit datasets or binary motion archives** (`.npz`, `.npy`, `.bvh`, `.fbx`, `.h5`, `.pkl`) into DLN (`dynamix_loop_nexus/.gitignore`).
+- **Never commit datasets or binary motion archives** (`.npz`, `.npy`, `.bvh`, `.fbx`, `.h5`, `.pkl`) into Ark Nexus (`ark_nexus/.gitignore`).
 - Always verify upstream licenses and record dataset version, retargeting configuration, and train/test splits alongside run records ([docs/runs/](../../runs/README.md)).

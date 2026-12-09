@@ -1,35 +1,35 @@
-# DLN Shared Skills
+# Ark Nexus Shared Skills
 
-This directory holds **DynamiX Loop–specific** cross-repo skills (each as `<skill-name>/SKILL.md`).
+This directory holds **DynamiX Ark–specific** cross-repo skills (each as `<skill-name>/SKILL.md`).
 
 Per [the shared wiki](../../docs/wiki.md), add a shared skill here only once a workflow has been repeated enough to know which steps are stable.
 
-## Available DLN skills
+## Available Ark Nexus skills
 
-- [`dln-wiki`](dln-wiki/SKILL.md): Query, ingest papers/articles, sync sibling repos (`menagerie_lite`, `motion_studio`, `mimic_portal`, `rl_deploy`), crystallize completed session findings, run deterministic lint/impact checks (`wiki_lint.py`), and promote settled handoffs into ADRs inside the Centroid Humanoid Wiki (`docs/wiki/`).
+- [`ark-wiki`](ark-wiki/SKILL.md): Query, ingest papers/articles, sync sibling repos (`menagerie_lite`, `motion_studio`, `mimic_portal`, `rl_deploy`), crystallize completed session findings, run deterministic lint/impact checks (`wiki_lint.py`), and promote settled handoffs into ADRs inside the Centroid Humanoid Wiki (`docs/wiki/`).
 
 ## General engineering workflows (Antigravity native stack)
 
 General engineering and planning workflows use Antigravity's native built-in commands (`/grill-me`, `/plan`, `/goal`, `/boost`, `/teamwork`, `/compact`, `/learn`) and Orchestrator models rather than third-party global skill packs. Add custom skills here (or package them as a local plugin under `~/.gemini/config/plugins/`) only once a DynamiX-specific workflow has been repeated enough to know its stable steps.
 
-## Sharing DLN-local skills with separate module Antigravity projects
+## Sharing Ark Nexus-local skills with separate module Antigravity projects
 
-Antigravity discovers workspace skills by walking up from a project's working directory to its own `.git` root, so separate projects opened inside sibling module repos do not automatically scan `dynamix_loop_nexus/.agents/skills/`. Once you add DynamiX-specific skills here, expose them to module projects in either of two ways:
+Antigravity discovers workspace skills by walking up from a project's working directory to its own `.git` root, so separate projects opened inside sibling module repos do not automatically scan `ark_nexus/.agents/skills/`. Once you add DynamiX Ark–specific skills here, expose them to module projects in either of two ways:
 
 1. **Machine-global (`~/.gemini/config/skills.json`)** — zero changes to module repos, applies on your machine:
    ```json
    {
      "entries": [
-       { "path": "~/workspace/dynamix_loop/dynamix_loop_nexus/.agents/skills" }
+       { "path": "~/workspace/dynamix_ark/ark_nexus/.agents/skills" }
      ]
    }
    ```
-2. **Per-module `.agents/skills.json`** — versioned in each module repo, scoped only to DynamiX repos (requires standard sibling checkout layout):
+2. **Per-module `.agents/skills.json`** — versioned in each module repo, scoped only to DynamiX Ark repos (requires standard sibling checkout layout):
    - In `motion_studio`, `mimic_portal`, or `menagerie_lite`:
      ```json
      {
        "entries": [
-         { "path": "../dynamix_loop_nexus/.agents/skills" }
+         { "path": "../ark_nexus/.agents/skills" }
        ]
      }
      ```
@@ -37,7 +37,7 @@ Antigravity discovers workspace skills by walking up from a project's working di
      ```json
      {
        "entries": [
-         { "path": "../../dynamix_loop_nexus/.agents/skills" }
+         { "path": "../../ark_nexus/.agents/skills" }
        ]
      }
      ```

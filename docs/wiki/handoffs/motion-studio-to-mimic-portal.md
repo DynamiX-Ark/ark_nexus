@@ -52,4 +52,4 @@ Documents the Stage 1 -> Stage 2 boundary between [Motion Studio](../projects/mo
 
 1. Which Motion Studio export format (`.npz` keys, metadata sidecar, units, `src_fps`, `joint_names`, quaternion tag) will become canonical for Lumo training?
 2. Which quality/jump-rejection filters (such as MimicPortal's `~30°` jump removal in [Humanoid Motion Corpora](../datasets/humanoid-motion-and-manipulation-corpora.md)) belong in Stage 1 export vs Stage 2 ingestion?
-3. When verified end-to-end, promote the contract into `docs/adr/` via `dln-wiki` `promote`.
+3. When verified end-to-end, promote the contract into `docs/adr/` via `ark-wiki` `promote`.

@@ -21,7 +21,7 @@ relations:
 
 # Source: RoboParty Lab Humanoid Motion Control Know-How (2026)
 
-Factual summary card for one external technical reference studied while designing DynamiX Loop's own 6-pillar Humanoid Motion Control Know-How. All empirical figures and design claims on this card come from the linked external document (`literature-claim`) unless cross-linked to verified DLN code pages.
+Factual summary card for one external technical reference studied while designing DynamiX Ark's own 6-pillar Humanoid Motion Control Know-How. All empirical figures and design claims on this card come from the linked external document (`literature-claim`) unless cross-linked to verified Ark Nexus code pages.
 
 ## Provenance
 
@@ -42,12 +42,12 @@ Factual summary card for one external technical reference studied while designin
 5. **Multi-Action BFM Scaling & Tradeoffs**:
    - Reproduces `SONIC`-style single-stage multi-motion tracking on Unitree G1 (`50 Hz`, plain MLP actor on modified `BeyondMimic`): `0.4M` LAFAN required `8×4096` envs while `10M` LAFAN+AMASS required `48×4096` envs (`6× H20 × 5 days`), ranking importance as `Adaptive Sampling > Num Envs > Network Capacity > Future Frames`.
    - Highlights gradient conflicts in 1-stage multi-action PPO (quasi-static balance vs walking vs high-dynamic kicks) motivating 3-stage `Multi-Teacher + Distillation + Residual RL-Finetune`, while noting that `SONIC` / `DeepMimic` Early Termination yields harsh OOD snapping whereas `FB / FBCPR` (`BFM-Zero`) enforces smooth occupancy continuity at the cost of averaging across `in-the-air` dynamics mutations.
-6. **Note on Coverage Boundaries**: RoboParty's document does not cover differentiable learned world models with BPTT/SHAC (`SuperMimic` / `DobotMimic`) or reflected multi-stage actuator armature inertia derivation (`J_arm`), both of which are authored from DLN's own verified repos in our compiled wiki.
+6. **Note on Coverage Boundaries**: RoboParty's document does not cover differentiable learned world models with BPTT/SHAC (`SuperMimic` / `DobotMimic`) or reflected multi-stage actuator armature inertia derivation (`J_arm`), both of which are authored from Ark Nexus's own verified repos in our compiled wiki.
 
 ## Wiki Pages Updated
 
 - [Humanoid Control Know-How (Hub)](../concepts/humanoid-control-know-how.md)
-- [Embodiment Dynamics & Actuator Modeling](../concepts/embodiment-dynamics-and-actuator-modeling.md) *(contrasts DLN Lumo findings)*
+- [Embodiment Dynamics & Actuator Modeling](../concepts/embodiment-dynamics-and-actuator-modeling.md) *(contrasts Ark Nexus Lumo findings)*
 - [Model-Based Humanoid Control & Estimation Intuition](../concepts/model-based-humanoid-control.md)
 - [Humanoid Motion Retargeting Methods](../concepts/motion-retargeting-methods.md)
 - [Model-Free RL Locomotion & Imitation](../concepts/rl-locomotion-and-imitation.md)

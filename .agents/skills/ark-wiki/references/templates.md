@@ -1,4 +1,4 @@
-# DLN Wiki Page Templates
+# Ark Nexus Wiki Page Templates
 
 Every compiled page under `docs/wiki/{projects,embodiments,concepts,comparisons,datasets,handoffs,sources}/` uses one of the templates below. Replace placeholders (`<...>`) and ensure every path in `sources`, `related_adrs`, `supersedes`, and `relations` is a valid relative `.md` path.
 
@@ -31,7 +31,7 @@ relations:
 
 # <Project or Research Track Name>
 
-## Role in DynamiX Loop
+## Role in DynamiX Ark
 
 ## Owned Components & Entrypoints
 
@@ -109,7 +109,7 @@ relations:
 
 ## Core Formulation & Intuition
 
-## Where Used in DynamiX Loop
+## Where Used in DynamiX Ark
 
 ## Assumptions, Limitations & Open Questions
 ```

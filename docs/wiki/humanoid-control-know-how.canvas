@@ -21,9 +21,9 @@
       "color": "6"
     },
     {
-      "id": "grp-dln-grounding",
+      "id": "grp-ark-grounding",
       "type": "group",
-      "label": "DynamiX Loop Verified Code, Embodiments & Benchmarks",
+      "label": "DynamiX Ark Verified Code, Embodiments & Benchmarks",
       "x": -40,
       "y": 190,
       "width": 2360,

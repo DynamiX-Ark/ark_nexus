@@ -43,7 +43,7 @@ A controller that looks crisp at `50 Hz` inside `MuJoCo Warp` can still oscillat
 
 ## 2. Deployment-Matched Domain Randomization (`code-inspected` in `mimic_portal/train.py`)
 
-From `mimicportal/train.py` (`5dfda1d`), DLN exposes explicit randomization knobs matched directly to deployment hardware budgets—and ablations warn that **DR and latency must be tested under matching perturbed evaluation protocols**, not only clean zero-delay eval:
+From `mimicportal/train.py` (`5dfda1d`), Ark Nexus exposes explicit randomization knobs matched directly to deployment hardware budgets—and ablations warn that **DR and latency must be tested under matching perturbed evaluation protocols**, not only clean zero-delay eval:
 
 | CLI Flag (`train.py`) | Default Setting | Physical Quantity Perturbed | Engineering Rationale |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ To eliminate Python/C++ preprocessing drift between Stage 2 training and Stage 3
 
 ---
 
-## 4. Five Silent Deployment Bugs & DLN's 3-Gate Validation Ladder
+## 4. Five Silent Deployment Bugs & Ark Nexus's 3-Gate Validation Ladder
 
 ### Five Checks Before Any Rollout
 1. **Quaternion Order**: Confirm **`wxyz`** (`MuJoCo` / `MotionArrays`) vs `xyzw` (`ROS` / `SciPy`) at every boundary.
@@ -79,7 +79,7 @@ To eliminate Python/C++ preprocessing drift between Stage 2 training and Stage 3
 4. **Action Scale & Offset**: Confirm `DEFAULT_JOINT_POS` and `action_scale` match the exported `.yaml` rather than stale `rl_deploy` defaults.
 5. **Model Provenance**: Record exact `menagerie_lite` commit and variant (`lumo_mjlab.xml`, never raw `lumo.xml` gallery gains).
 
-### DLN's Three-Gate Validation Ladder (`GLOSSARY.md` & `docs/runs/`)
+### Ark Nexus's Three-Gate Validation Ladder (`GLOSSARY.md` & `docs/runs/`)
 1. **Gate 1 — Deployment-Only Parity Check (Sim-to-Sim)**: Run old and refactored `rl_deploy` paths using the *same* known-good ONNX bundle, robot config, and test motion; assert agreement within tolerance across input preprocessing, ONNX action output, joint commands, and rollout survival.
 2. **Gate 2 — End-to-End Simulation Check**: Run `Motion Studio -> MimicPortal -> RL Deploy` in MuJoCo simulation and record provenance under `docs/runs/`.
 3. **Gate 3 — Separately Authorized Hardware Run**: Simulation gates NEVER substitute for hardware validation; physical runs require separate authorization and versioned `docs/runs/` logging (including binary checksums outside Git).

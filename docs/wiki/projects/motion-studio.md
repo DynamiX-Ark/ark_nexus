@@ -25,9 +25,9 @@ relations:
 
 # Project: Motion Studio
 
-## Role in DynamiX Loop
+## Role in DynamiX Ark
 
-**Motion Studio** (`../motion_studio`) is **Stage 1** of the DynamiX Loop pipeline: motion preparation, human-to-humanoid retargeting, contact/interaction preservation, visualization, and dataset export into [MimicPortal](mimic-portal.md).
+**Motion Studio** (`../motion_studio`) is **Stage 1** of the DynamiX Ark pipeline: motion preparation, human-to-humanoid retargeting, contact/interaction preservation, visualization, and dataset export into [MimicPortal](mimic-portal.md).
 
 ## Owned Components & Entrypoints
 

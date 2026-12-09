@@ -1,8 +1,8 @@
-# DynamiX Loop Nexus (DLN) agent guide
+# Ark Nexus agent guide
 
 Start with [the shared wiki](docs/wiki.md), then use [the checkout map](README.md) and [the pipeline guide](docs/pipeline.md) for cross-repo work. Before editing a module, locate and read its own applicable agent instructions, verify its Git root, and check its working tree. Preserve existing user changes. Keep implementation and per-module tests in their own repositories.
 
-For cross-repo tasks, identify the affected handoff, agree on compatibility, and report the branches or commit IDs and evidence from each affected module. Do not change another module merely to make the interfaces look alike. Nexus may hold contracts, run records, and shared tooling, not module implementations.
+For cross-repo tasks, identify the affected handoff, agree on compatibility, and report the branches or commit IDs and evidence from each affected module. Do not change another module merely to make the interfaces look alike. Ark Nexus may hold contracts, run records, and shared tooling, not module implementations.
 
 When using Menagerie Lite, record the model path, variant, and commit. Check each consumer’s joint ordering and actuator conventions before treating models as interchangeable. Keep the models in their own repo.
 
@@ -16,7 +16,7 @@ Cross-repo checkout paths, remotes, and ownership boundaries. See `docs/agents/r
 
 ### Issue tracker
 
-GitHub Issues on `Dynamicx-Loop/dynamix_loop_nexus` (via `gh` CLI) for cross-repo coordination. See `docs/agents/issue-tracker.md`.
+GitHub Issues on `DynamiX-Ark/ark_nexus` (via `gh` CLI) for cross-repo coordination. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

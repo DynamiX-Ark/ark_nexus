@@ -109,9 +109,9 @@ Feedback controllers require states not directly measured by encoders or IMUs:
 
 ---
 
-## 6. What Survives into Modern DLN Controllers
+## 6. What Survives into Modern Ark Nexus Controllers
 
-| Classical Principle | Modern Descendant in DLN / Learning-Based Control |
+| Classical Principle | Modern Descendant in Ark Nexus / Learning-Based Control |
 | --- | --- |
 | Foot-odometry + IMU Kalman estimation | Learned state-estimation heads (`DreamWaQ` CENet predicting $v_{\text{com}}$, BeyondMimic history encoders) |
 | Friction cone & unilateral contact constraints | MuJoCo `condim=3` foot overrides ([Lumo 29-DoF](../embodiments/lumo-29dof.md)) and `MimicPortal` `--contact_reward` / `--foot_stance` |

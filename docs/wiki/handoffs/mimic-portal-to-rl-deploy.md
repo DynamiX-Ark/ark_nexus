@@ -49,4 +49,4 @@ From `mimic_portal/tools/export_deploy_onnx.py` (`5dfda1d`), `export_deploy_onnx
 
 1. **Deployment-side vs ONNX-bundled settings**: Verify which normalization, `DEFAULT_JOINT_POS`, `action_scale`, `kp`/`kd`, and history buffer settings are read from the exported `.yaml` vs hardcoded in `rl_deploy`.
 2. **Deployment-only parity tolerances**: Define explicit tolerances (observation delta, ONNX output delta, joint torque/position command delta, rollout survival) on a repeatable Lumo case before evaluating the refactored stack in [docs/runs/](../../runs/README.md).
-3. **Sync `rl_deploy` checkout**: Once `../dobot-ws/rl_deploy` is attached, inspect its actual loader via `dln-wiki` `sync-repo` to verify consumer parity.
+3. **Sync `rl_deploy` checkout**: Once `../dobot-ws/rl_deploy` is attached, inspect its actual loader via `ark-wiki` `sync-repo` to verify consumer parity.

@@ -2,7 +2,7 @@
 <title>人形机器人控制架构</title>
 <defs><marker id="cmd" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#224EDA"/></marker><marker id="fb" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#00766B"/></marker></defs>
 <rect x="0" y="0" width="1800" height="1060" rx="0" fill="#F5F8FF"/>
-<text x="52" y="57" text-anchor="start" fill="#3150A0" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="20" font-weight="700">DYNAMIX LOOP  /  架构视图</text>
+<text x="52" y="57" text-anchor="start" fill="#3150A0" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="20" font-weight="700">DYNAMIX ARK  /  架构视图</text>
 <text x="52" y="117" text-anchor="start" fill="#162747" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="50" font-weight="750">人形机器人控制架构</text>
 <text x="53" y="153" text-anchor="start" fill="#4C5C78" font-family="Helvetica Neue, PingFang SC, Hiragino Sans GB, Arial, sans-serif" font-size="22" font-weight="400">从运动控制到可复用技能与任务智能。</text>
 <rect x="46" y="183" width="620" height="633" rx="20" fill="#FFFFFF" stroke="#D8E3F5" stroke-width="1.2"/>

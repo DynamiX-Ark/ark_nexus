@@ -1,6 +1,6 @@
-# DLN Centroid Humanoid Wiki Schema
+# Ark Nexus Centroid Humanoid Wiki Schema
 
-This file is **Layer 3** of the DynamiX Loop Nexus (DLN) Centroid Learning Node: the compiler specification that governs how LLM agents read, compile, cross-link, verify, and maintain the organization-wide humanoid robotics knowledge base under `docs/wiki/`.
+This file is **Layer 3** of the Ark Nexus Centroid Learning Node: the compiler specification that governs how LLM agents read, compile, cross-link, verify, and maintain the organization-wide humanoid robotics knowledge base under `docs/wiki/`.
 
 It combines **Andrej Karpathy's LLM Wiki pattern** (`raw/` -> compiled `docs/wiki/` -> schema), **Matt Pocock's Home Repo hub-and-spoke layout** (`GLOSSARY.md`, `docs/adr/`, `docs/runs/`, sibling checkouts), and **LLM Wiki v2 lifecycle and typed-graph extensions** (`confidence`, `evidence_tier`, `supersedes`, typed `relations`, session crystallization, and filter-on-ingest privacy guards).
 
@@ -15,7 +15,7 @@ It combines **Andrej Karpathy's LLM Wiki pattern** (`raw/` -> compiled `docs/wik
 | **Tier 4: Normative Governance** | `GLOSSARY.md`, `docs/adr/`, `.agents/skills/` | Canonical terms, settled cross-repo ADRs, and repeatable shared skills | Tracked |
 
 Two control files anchor Tier 3 navigation:
-- `docs/wiki/overview.md`: High-level evolving synthesis of the DynamiX Loop humanoid control stack across all organization tracks.
+- `docs/wiki/overview.md`: High-level evolving synthesis of the DynamiX Ark humanoid control stack across all organization tracks.
 - `docs/wiki/index.md`: Content-oriented catalog of every compiled page, read **first** on every query and updated on every ingest/sync.
 - `docs/wiki/log.md`: Append-only chronological ledger using parseable `## [YYYY-MM-DD] <op> | <Title>` headers.
 - `docs/wiki/outputs/`: Dated lint reports (`lint-YYYY-MM-DD.md`) and generated briefs.
@@ -76,7 +76,7 @@ relations:                    # typed knowledge-graph edges to other docs/wiki/ 
   - `kinematic-only`: Verified kinematically (FK/IK, retargeting correspondence) without dynamic physics rollout.
   - `sim-validated`: Verified via physics simulation rollouts, parity checks, or recorded simulation benchmarks.
   - `hardware-validated`: Verified on physical robot hardware under separately authorized runs.
-- `repo_refs` keys must be drawn from `menagerie_lite`, `motion_studio`, `mimic_portal`, `rl_deploy`, `dynamix_loop_nexus`.
+- `repo_refs` keys must be drawn from `menagerie_lite`, `motion_studio`, `mimic_portal`, `rl_deploy`, `ark_nexus`.
 - `relations` keys may be any subset of `applies_to`, `depends_on`, `uses`, `validates`, `contradicts`, each listing relative `.md` paths inside `docs/wiki/`.
 
 ## Humanoid Physical Grounding Rules
@@ -90,12 +90,12 @@ relations:                    # typed knowledge-graph edges to other docs/wiki/ 
 ## Links, Obsidian & Scale-Up
 
 - **Standard relative Markdown links**: Always use relative Markdown links (`[Lumo 29-DoF](../embodiments/lumo-29dof.md)`) rather than `[[wikilinks]]`. This renders natively on GitHub, Antigravity IDE, VS Code, and Obsidian Graph View/Backlinks (open `docs/wiki/` as an Obsidian vault with *"Use [[Wikilinks]]"* turned **off**, and use Dataview over YAML frontmatter).
-- **Scale-up path (`qmd`)**: For <=150 compiled pages, agents read `docs/wiki/index.md` + `docs/wiki/overview.md` first and walk typed `relations` via `.agents/skills/dln-wiki/scripts/wiki_lint.py --impact`. Above ~150 pages, layer a local hybrid BM25/vector index such as `qmd` (`https://github.com/tobi/qmd`) without changing the Markdown layout.
+- **Scale-up path (`qmd`)**: For <=150 compiled pages, agents read `docs/wiki/index.md` + `docs/wiki/overview.md` first and walk typed `relations` via `.agents/skills/ark-wiki/scripts/wiki_lint.py --impact`. Above ~150 pages, layer a local hybrid BM25/vector index such as `qmd` (`https://github.com/tobi/qmd`) without changing the Markdown layout.
 
 ## Operations & Privacy Guard
 
-All six operations (`query`, `ingest`, `sync-repo`, `crystallize`, `lint`, `promote`) are packaged in [`.agents/skills/dln-wiki/SKILL.md`](../../.agents/skills/dln-wiki/SKILL.md).
+All six operations (`query`, `ingest`, `sync-repo`, `crystallize`, `lint`, `promote`) are packaged in [`.agents/skills/ark-wiki/SKILL.md`](../../.agents/skills/ark-wiki/SKILL.md).
 
-Because `dynamix_loop_nexus` has a public GitHub origin, **filter-on-ingest** is mandatory:
+Because `ark_nexus` has a public GitHub origin, **filter-on-ingest** is mandatory:
 - Never commit API keys, tokens, credentials, private keys, internal non-GitHub SSH hostnames, machine-local `/home/<user>/` paths, datasets, model weights, raw logs, or `.pdf` files into tracked `docs/wiki/`.
 - Keep local PDFs in gitignored `docs/wiki/raw/.local/` and private working notes in gitignored `.scratch/wiki-private/`.

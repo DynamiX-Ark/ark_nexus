@@ -8,13 +8,13 @@ How agents should consume this repo's domain documentation when exploring the co
 - **`GLOSSARY-MAP.md`** at the repo root if it exists: it points at one `GLOSSARY.md` per context. Read each one relevant to the topic.
 - **`docs/wiki/index.md`** (and [`docs/wiki/overview.md`](../wiki/overview.md) for org-wide context): compiled Centroid Humanoid Knowledge Base covering projects, embodiments, retargeting/tracking methods, datasets, and cross-repo handoffs.
 - **`docs/adr/`**: read ADRs that touch the area you're about to work in. In multi-context repos, also check `src/<context>/docs/adr/` for context-scoped decisions.
-- **DLN cross-repo context**: read [wiki.md](../wiki.md), [pipeline.md](../pipeline.md), and [repos.md](repos.md) for pipeline boundaries, open decisions, and sibling checkout locations.
+- **Ark Nexus cross-repo context**: read [wiki.md](../wiki.md), [pipeline.md](../pipeline.md), and [repos.md](repos.md) for pipeline boundaries, open decisions, and sibling checkout locations.
 
 If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. Add or update them lazily when terms or cross-repo decisions actually get resolved.
 
 ## File structure
 
-Single-context repo (used by DLN):
+Single-context repo (used by Ark Nexus):
 
 ```
 /
@@ -56,4 +56,4 @@ If your output contradicts an existing ADR, surface it explicitly rather than si
 
 ## Crystallize cross-repo findings
 
-When an investigation, ablation study, or cross-repo debugging session produces durable insights (new embodiment invariants, verified handoff constraints, or resolved contradictions), crystallize them back into `docs/wiki/` using [`.agents/skills/dln-wiki/SKILL.md`](../../.agents/skills/dln-wiki/SKILL.md) rather than leaving findings buried in session history.
+When an investigation, ablation study, or cross-repo debugging session produces durable insights (new embodiment invariants, verified handoff constraints, or resolved contradictions), crystallize them back into `docs/wiki/` using [`.agents/skills/ark-wiki/SKILL.md`](../../.agents/skills/ark-wiki/SKILL.md) rather than leaving findings buried in session history.

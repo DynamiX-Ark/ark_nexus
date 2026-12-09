@@ -28,9 +28,9 @@ relations:
 
 # Project: MimicPortal
 
-## Role in DynamiX Loop
+## Role in DynamiX Ark
 
-**MimicPortal** (`../mimic_portal`) is **Stage 2** of the DynamiX Loop pipeline: RL / model-based whole-body motion tracking policy training, evaluation, and ONNX policy bundle export targeting **Dobot Lumo**, **Unitree G1**, and **RoboParty RP1**.
+**MimicPortal** (`../mimic_portal`) is **Stage 2** of the DynamiX Ark pipeline: RL / model-based whole-body motion tracking policy training, evaluation, and ONNX policy bundle export targeting **Dobot Lumo**, **Unitree G1**, and **RoboParty RP1**.
 
 It builds on the differentiable world model and backpropagation-through-time (BPTT) recipe introduced by **SuperMimic** via **PartyMimic** (synced at commit `0897936`) and extends it with the **DobotMimic** and **Stable DobotMimic** architectures evaluated across **137 trained models** and **126 paired ablations** on 29-DoF Dobot Lumo (see [SuperMimic vs PartyMimic vs DobotMimic](../comparisons/supermimic-vs-partymimic-vs-dobotmimic.md)).
 

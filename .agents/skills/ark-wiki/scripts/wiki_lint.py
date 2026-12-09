@@ -39,7 +39,7 @@ VALID_REPO_KEYS = {
     "motion_studio",
     "mimic_portal",
     "rl_deploy",
-    "dynamix_loop_nexus",
+    "ark_nexus",
 }
 VALID_RELATION_KEYS = {
     "applies_to",
@@ -103,10 +103,10 @@ PRIVACY_PATTERNS = [
 ]
 
 SIBLING_REPO_DEFAULTS = {
-    "menagerie_lite": ("DXL_MENAGERIE_LITE", "../menagerie_lite"),
-    "motion_studio": ("DXL_MOTION_STUDIO", "../motion_studio"),
-    "mimic_portal": ("DXL_MIMIC_PORTAL", "../mimic_portal"),
-    "rl_deploy": ("DXL_RL_DEPLOY", "../dobot-ws/rl_deploy"),
+    "menagerie_lite": ("ARK_MENAGERIE_LITE", "DXL_MENAGERIE_LITE", "../menagerie_lite"),
+    "motion_studio": ("ARK_MOTION_STUDIO", "DXL_MOTION_STUDIO", "../motion_studio"),
+    "mimic_portal": ("ARK_MIMIC_PORTAL", "DXL_MIMIC_PORTAL", "../mimic_portal"),
+    "rl_deploy": ("ARK_RL_DEPLOY", "DXL_RL_DEPLOY", "../dobot-ws/rl_deploy"),
 }
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -347,12 +347,12 @@ def is_valid_date(val: object) -> bool:
 
 
 def resolve_sibling_repo(repo_key: str, repo_root: Path) -> Path | None:
-    if repo_key == "dynamix_loop_nexus":
+    if repo_key == "ark_nexus":
         return repo_root
     if repo_key not in SIBLING_REPO_DEFAULTS:
         return None
-    env_name, rel_default = SIBLING_REPO_DEFAULTS[repo_key]
-    override = os.environ.get(env_name)
+    env_name, legacy_env, rel_default = SIBLING_REPO_DEFAULTS[repo_key]
+    override = os.environ.get(env_name) or os.environ.get(legacy_env)
     candidate = Path(override) if override else (repo_root / rel_default).resolve()
     return candidate if candidate.exists() else None
 
@@ -760,7 +760,7 @@ def find_unprocessed_raw(wiki_root: Path, compiled_pages: dict[Path, dict]) -> l
 def render_report(wiki_root: Path, res: LintResult, compiled_pages: dict[Path, dict]) -> str:
     today = date.today().isoformat()
     lines = [
-        f"# DLN Centroid Wiki Lint Report ({today})",
+        f"# Ark Nexus Centroid Wiki Lint Report ({today})",
         "",
         f"- **Wiki root**: `docs/wiki/`",
         f"- **Compiled pages checked**: {len(compiled_pages)}",
@@ -781,7 +781,7 @@ def render_report(wiki_root: Path, res: LintResult, compiled_pages: dict[Path, d
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Lint and inspect the DLN Centroid Humanoid LLM Wiki.")
+    parser = argparse.ArgumentParser(description="Lint and inspect the Ark Nexus Centroid Humanoid LLM Wiki.")
     parser.add_argument("--wiki-root", type=Path, default=None, help="Path to docs/wiki (auto-detected by default).")
     parser.add_argument("--check-repos", action="store_true", help="Check repo_refs SHAs against sibling checkouts.")
     parser.add_argument("--unprocessed", action="store_true", help="List raw/ and raw/.local/ inputs not yet cited by any sources/ card.")

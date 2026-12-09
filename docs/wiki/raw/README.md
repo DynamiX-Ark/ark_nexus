@@ -1,6 +1,6 @@
 # Raw Sources (`docs/wiki/raw/`)
 
-Layer 1 of the DLN Centroid Learning Node. Files in `raw/` are **immutable verification baselines**: the LLM reads from them to compile and update `docs/wiki/`, and never edits existing `raw/` files after creation.
+Layer 1 of the Ark Nexus Centroid Learning Node. Files in `raw/` are **immutable verification baselines**: the LLM reads from them to compile and update `docs/wiki/`, and never edits existing `raw/` files after creation.
 
 ## Subdirectories
 

@@ -32,11 +32,11 @@ relations:
 
 # Pillar 5: Differentiable World Models (BPTT) & Behavior Foundation Models
 
-To move from single-clip motion trackers to **generalist whole-body humanoid controllers** ("motion cerebellums" spanning locomotion, dance, flips, falls, and loco-manipulation), four major training lineages have emerged. Literature surveys (`Yuan et al., arXiv:2506.20487`) classify three model-free BFM families (`DeepMimic Scaling`, `Unsupervised FB`, `Intrinsic Reward / RND`); DynamiX Loop's core [MimicPortal](../projects/mimic-portal.md) stack proves a fourth **Differentiable World Model + SHAC/BPTT** lineage in simulation across 137 evaluated Lumo models.
+To move from single-clip motion trackers to **generalist whole-body humanoid controllers** ("motion cerebellums" spanning locomotion, dance, flips, falls, and loco-manipulation), four major training lineages have emerged. Literature surveys (`Yuan et al., arXiv:2506.20487`) classify three model-free BFM families (`DeepMimic Scaling`, `Unsupervised FB`, `Intrinsic Reward / RND`); DynamiX Ark's core [MimicPortal](../projects/mimic-portal.md) stack proves a fourth **Differentiable World Model + SHAC/BPTT** lineage in simulation across 137 evaluated Lumo models.
 
 ---
 
-## 1. Lineage 1 (DLN Active Core): Differentiable World Model + SHAC/BPTT (`sim-validated`)
+## 1. Lineage 1 (Ark Nexus Active Core): Differentiable World Model + SHAC/BPTT (`sim-validated`)
 
 Originating from **SuperMimic** (`Liao et al., arXiv:2610.28480`) and **PartyMimic** (`0897936`) and specialized into **DobotMimic / Stable DobotMimic** in [MimicPortal](../projects/mimic-portal.md), this recipe replaces sample-heavy PPO policy gradients with **first-order analytic backpropagation through time (`BPTT`)** across a learned differentiable world model:
 
@@ -94,9 +94,9 @@ Evaluated on `110` held-out clips (`51`-clip common pass; full breakdown in [Sup
 
 ---
 
-## 4. Lineage 4: Unsupervised Forward-Backward (`FB` / `FBCPR` / `BFM-Zero` & DLN `UFO`, `literature-claim`)
+## 4. Lineage 4: Unsupervised Forward-Backward (`FB` / `FBCPR` / `BFM-Zero` & Ark Nexus `UFO`, `literature-claim`)
 
-- **Principle (`Meta Motivo` -> `BFM-Zero`, *arXiv:2511.04131*; active in DLN as `UFO`)**: Learns two coupled maps without task rewards by sampling latent skills $z$ (mixed uniform + Backward-encoded states):
+- **Principle (`Meta Motivo` -> `BFM-Zero`, *arXiv:2511.04131*; active in Ark Nexus as `UFO`)**: Learns two coupled maps without task rewards by sampling latent skills $z$ (mixed uniform + Backward-encoded states):
   - **Forward map $F(s, a, z)$** predicts discounted future state occupancy under $\pi(s, z)$; **Backward map $B(s')$** embeds target states such that transition occupancy matches $F(s,a,z)^\top B(s')$.
 - **Zero-Shot Multi-Modal Inference + Latent Adaptation**:
   1. **Goal Reaching**: $z = B(s_{\text{goal}})$.
@@ -116,7 +116,7 @@ loss_actor = -torch.sum(forward_net(s, actor(s, z), z) * z, dim=-1).mean()
 
 ---
 
-## 5. Open Engineering Tension in DLN
+## 5. Open Engineering Tension in Ark Nexus
 
 > [!WARNING] Unresolved Tradeoff: Smooth Compliance (`FB`/`UFO`) vs. Agile Precision (`BPTT`/`SONIC`)
-> `FB / FBCPR` policies are naturally compliant and friendly during human interaction because occupancy optimization preserves dynamic continuity—yet **averaging future state occupancies over discontinuous dynamics hurts `in-the-air` ballistic/contact-switching motions**. Conversely, `BPTT` (`SuperMimic`/`DobotMimic`) and `SONIC` achieve `64.4 mm` tracking accuracy and `56/77` flips, but depend on explicit recovery tuning (`Stable DobotMimic`, future-frame context) to stay graceful when pushed OOD. DLN tracks both paths simultaneously across [MimicPortal](../projects/mimic-portal.md) (`BPTT`), `UFO`, `P-BFM`/`I-BFM`, and `INTACT-JEPA` ([Broader Research Tracks](../projects/humanoid-research-tracks.md)).
+> `FB / FBCPR` policies are naturally compliant and friendly during human interaction because occupancy optimization preserves dynamic continuity—yet **averaging future state occupancies over discontinuous dynamics hurts `in-the-air` ballistic/contact-switching motions**. Conversely, `BPTT` (`SuperMimic`/`DobotMimic`) and `SONIC` achieve `64.4 mm` tracking accuracy and `56/77` flips, but depend on explicit recovery tuning (`Stable DobotMimic`, future-frame context) to stay graceful when pushed OOD. Ark Nexus tracks both paths simultaneously across [MimicPortal](../projects/mimic-portal.md) (`BPTT`), `UFO`, `P-BFM`/`I-BFM`, and `INTACT-JEPA` ([Broader Research Tracks](../projects/humanoid-research-tracks.md)).

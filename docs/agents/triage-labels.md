@@ -1,6 +1,6 @@
 # Triage Labels
 
-This repo uses five canonical triage labels on GitHub Issues (`Dynamicx-Loop/dynamix_loop_nexus`).
+This repo uses five canonical triage labels on GitHub Issues (`DynamiX-Ark/ark_nexus`).
 
 | Label | Meaning |
 | --- | --- |
@@ -12,4 +12,4 @@ This repo uses five canonical triage labels on GitHub Issues (`Dynamicx-Loop/dyn
 
 When triaging issues, apply the corresponding label from this table.
 
-> **Note:** Verify or create these labels on `Dynamicx-Loop/dynamix_loop_nexus` (`gh label list` / `gh label create <name>`) once authorized before applying them via `gh`.
+> **Note:** Verify or create these labels on `DynamiX-Ark/ark_nexus` (`gh label list` / `gh label create <name>`) once authorized before applying them via `gh`.

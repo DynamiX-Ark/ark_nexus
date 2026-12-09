@@ -30,7 +30,7 @@ relations:
 
 # Pillar 3: Humanoid Motion Retargeting & Corpus Curation
 
-Human-to-humanoid retargeting in [Motion Studio](../projects/motion-studio.md) bridges human motion capture / video reconstruction (`SMPL`, `SMPL-H`, `SMPL-X`, `SOMA`, `BVH`, `HiPHI`) to robot joint trajectories consumed by [MimicPortal](../projects/mimic-portal.md). As both external experience and DLN ablations confirm, **trajectory smoothness (`pos + vel + acc`) and dataset hygiene directly determine downstream tracking precision and reward sensitivity**.
+Human-to-humanoid retargeting in [Motion Studio](../projects/motion-studio.md) bridges human motion capture / video reconstruction (`SMPL`, `SMPL-H`, `SMPL-X`, `SOMA`, `BVH`, `HiPHI`) to robot joint trajectories consumed by [MimicPortal](../projects/mimic-portal.md). As both external experience and Ark Nexus ablations confirm, **trajectory smoothness (`pos + vel + acc`) and dataset hygiene directly determine downstream tracking precision and reward sensitivity**.
 
 ---
 
@@ -39,16 +39,16 @@ Human-to-humanoid retargeting in [Motion Studio](../projects/motion-studio.md) b
 Parametric human body models standardize pose $\theta$ and body shape $\beta$: **`SMPL`** (`24×3` body pose + `~10`-dim $\beta$), **`SMPL-H`** (`52×3` adding 14 joints/hand), and **`SMPL-X`** (`55×3` adding `MANO` hands + `FLAME` face). A typical pipeline executes five steps:
 
 1. **Extract Parameters**: Load root pose/translation, body pose $\theta$, and shape $\beta$ (`hiphi2smplx` converts HiPHI/Wendy BVH into SMPL-X in Motion Studio).
-2. **Coordinate Unification**: Convert world vertical axis (`Y-up` in graphics/SMPL datasets -> `Z-up` in robotics/MuJoCo) and align the human pelvis origin (`wxyz` root orientation in DLN).
+2. **Coordinate Unification**: Convert world vertical axis (`Y-up` in graphics/SMPL datasets -> `Z-up` in robotics/MuJoCo) and align the human pelvis origin (`wxyz` root orientation in Ark Nexus).
 3. **Functional Correspondence Map**: Pair functional body segments (`pelvis`, `torso`, `hips/knees/ankles`, `shoulders/elbows/wrists`) rather than forcing 1:1 joint-count equality; regularize extra robot DoFs.
 4. **Shape ($\beta$) Calibration Before Pose Solving**: Match limb proportions first—either by optimizing $\beta$ on canonical poses (`PHC`: T-pose keypoint alignment) or applying height/segment ratios (`GMR`: global + per-link scaling).
 5. **Per-Frame / Multi-Frame Pose Fitting**: Solve joint angles $q_t$ and root states satisfying joint limits, orientation targets, and contact constraints (`z_foot` floor clamping).
 
 ---
 
-## 2. Active DLN Solvers & Literature Tradeoff Matrix
+## 2. Active Ark Nexus Solvers & Literature Tradeoff Matrix
 
-| Method / Solver | Mechanism & Formulation | DLN Status (`code-inspected` vs `literature-claim`) | Strengths & Engineering Tradeoffs |
+| Method / Solver | Mechanism & Formulation | Ark Nexus Status (`code-inspected` vs `literature-claim`) | Strengths & Engineering Tradeoffs |
 | --- | --- | --- | --- |
 | **`UMR`** (`externals/UMR`, `d1cdaed`, `cao_unified_2026`) | Learned point-cloud surface correspondence (`S3`) + constrained surface matching | **Active in Motion Studio** (`code-inspected`, 4 technical studies) | Handles mismatched topologies via surface anchors; requires explicit **fixed-head objective vs torso-frame** decisions and **wrist/palm housing calibration** (see §3 below). |
 | **`ProtoMotions + PyRoki`** (`f69fdca` / `388e43e`) | Kinematic trajectory optimization (`JAX`/Levenberg-Marquardt) over G1 keypoints/URDF | **Pinned in `manifest.json`** (`code-inspected`, source-documented only; no `motion_studio` adapter or local checkout) | Clean multi-cost trajectory interface; note `unitree_g1_29dof_box_feet.xml` in `menagerie_lite` is a ProtoMotions simulation asset. |
@@ -73,7 +73,7 @@ Parametric human body models standardize pose $\theta$ and body shape $\beta$: *
 
 ---
 
-## 3. DLN Deep Study Findings on Lumo (`code-inspected` in `motion_studio/references/`)
+## 3. Ark Nexus Deep Study Findings on Lumo (`code-inspected` in `motion_studio/references/`)
 
 Four internal technical studies (`umr-paper-study-v1.md`, `umr-smplx-soma-weights.md`, `umr-fixed-head-and-dex3-hands.md`, `umr-wrist-hand-static-correction.md`) establish concrete embodiment pitfalls for [Dobot Lumo](../embodiments/lumo-29dof.md):
 

@@ -10,7 +10,7 @@ last_verified: 2026-12-07
 supersedes: []
 superseded_by: null
 repo_refs:
-  dynamix_loop_nexus: "a607131"
+  ark_nexus: "a607131"
 sources:
   - "../sources/org-baseline-2026-12-07.md"
 related_adrs: []
@@ -24,12 +24,12 @@ relations:
 
 # Project: Simulation and Deployment (RL Deploy)
 
-## Role in DynamiX Loop
+## Role in DynamiX Ark
 
-**Simulation and Deployment** is DynamiX Loop's **immediate priority** workstream ([roadmap/README.md](../../../roadmap/README.md#roadmap)), anchored by **RL Deploy** (`../dobot-ws/rl_deploy`, overrideable via `DXL_RL_DEPLOY`) as **Stage 3** of the motion-control pipeline. It owns ONNX policy loading, simulation validation, runtime diagnostics, and the `sim-to-sim -> separately approved hardware validation -> real-to-sim` loop.
+**Simulation and Deployment** is DynamiX Ark's **immediate priority** workstream ([roadmap/README.md](../../../roadmap/README.md#roadmap)), anchored by **RL Deploy** (`../dobot-ws/rl_deploy`, overrideable via `ARK_RL_DEPLOY`) as **Stage 3** of the motion-control pipeline. It owns ONNX policy loading, simulation validation, runtime diagnostics, and the `sim-to-sim -> separately approved hardware validation -> real-to-sim` loop.
 
 > [!NOTE] Workspace Availability
-> `../dobot-ws/rl_deploy` was not attached/present in this workspace at the `2026-12-07` baseline capture. Claims here reflect DLN governance docs ([docs/pipeline.md](../../pipeline.md), [GLOSSARY.md](../../../GLOSSARY.md), [docs/runs/TEMPLATE.md](../../runs/TEMPLATE.md)) and upstream [MimicPortal](mimic-portal.md) export code; inspect `rl_deploy` directly via `sync-repo` once attached.
+> `../dobot-ws/rl_deploy` was not attached/present in this workspace at the `2026-12-07` baseline capture. Claims here reflect Ark Nexus governance docs ([docs/pipeline.md](../../pipeline.md), [GLOSSARY.md](../../../GLOSSARY.md), [docs/runs/TEMPLATE.md](../../runs/TEMPLATE.md)) and upstream [MimicPortal](mimic-portal.md) export code; inspect `rl_deploy` directly via `sync-repo` once attached.
 
 ## Validation Gates & Separation of Checks
 

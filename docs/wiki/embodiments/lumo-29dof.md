@@ -23,7 +23,7 @@ relations:
 
 # Embodiment: Dobot Lumo (29-DoF Fixed-Head & Dex3-1 Variants)
 
-**Dobot Lumo** is the primary humanoid robot platform targeted by the DynamiX Loop motion-control stack. Its canonical MuJoCo descriptions live in [Menagerie Lite](../projects/menagerie-lite.md) (`menagerie_lite/lumo/`).
+**Dobot Lumo** is the primary humanoid robot platform targeted by the DynamiX Ark motion-control stack. Its canonical MuJoCo descriptions live in [Menagerie Lite](../projects/menagerie-lite.md) (`menagerie_lite/lumo/`).
 
 ## Model Variants & Provenance
 
