@@ -630,21 +630,23 @@ def validate_wiki(wiki_root: Path, check_repos: bool = False) -> tuple[LintResul
     )
     obsidian_dir = wiki_root / ".obsidian"
     if obsidian_dir.is_dir():
+        defaults_dir = obsidian_dir / "defaults"
         for fname in tracked_obsidian_jsons:
-            jf = obsidian_dir / fname
-            if not jf.is_file():
-                continue
-            try:
-                parsed = json.loads(jf.read_text(encoding="utf-8"))
-            except Exception as exc:
-                result.errors.append(f".obsidian/{fname}: invalid JSON: {exc}")
-                continue
-            if fname == "bookmarks.json" and isinstance(parsed, dict):
-                for item in parsed.get("items") or []:
-                    if isinstance(item, dict) and item.get("type") == "file":
-                        bpath = item.get("path")
-                        if not isinstance(bpath, str) or not (wiki_root / bpath).exists():
-                            result.errors.append(f".obsidian/bookmarks.json: missing target {bpath!r}")
+            for base_dir, label_prefix in ((obsidian_dir, ".obsidian"), (defaults_dir, ".obsidian/defaults")):
+                jf = base_dir / fname
+                if not jf.is_file():
+                    continue
+                try:
+                    parsed = json.loads(jf.read_text(encoding="utf-8"))
+                except Exception as exc:
+                    result.errors.append(f"{label_prefix}/{fname}: invalid JSON: {exc}")
+                    continue
+                if base_dir == obsidian_dir and fname == "bookmarks.json" and isinstance(parsed, dict):
+                    for item in parsed.get("items") or []:
+                        if isinstance(item, dict) and item.get("type") == "file":
+                            bpath = item.get("path")
+                            if not isinstance(bpath, str) or not (wiki_root / bpath).exists():
+                                result.errors.append(f".obsidian/bookmarks.json: missing target {bpath!r}")
 
     for canvas_file in sorted(wiki_root.rglob("*.canvas")):
         if is_under(canvas_file, local_dropzone):

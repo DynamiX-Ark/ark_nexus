@@ -14,10 +14,15 @@ In Andrej Karpathy's LLM Wiki workflow, **you rarely write or organize wiki page
 
 ## Step 1 Readability: Turn-Key Obsidian Vault Setup
 
-`docs/wiki/` ships with preconfigured shared Obsidian 1.12 settings ([app.json](.obsidian/app.json), [core-plugins.json](.obsidian/core-plugins.json), [types.json](.obsidian/types.json), [bookmarks.json](.obsidian/bookmarks.json), [graph.json](.obsidian/graph.json), [appearance.json](.obsidian/appearance.json), and [dln-wiki.css](.obsidian/snippets/dln-wiki.css)) while gitignoring personal workspace/cache state:
+`docs/wiki/` ships with shared Obsidian 1.12 defaults ([app.json](.obsidian/defaults/app.json), [core-plugins.json](.obsidian/defaults/core-plugins.json), [appearance.json](.obsidian/defaults/appearance.json), [graph.json](.obsidian/defaults/graph.json)) plus tracked [types.json](.obsidian/types.json), [bookmarks.json](.obsidian/bookmarks.json), and [dln-wiki.css](.obsidian/snippets/dln-wiki.css). Because Obsidian frequently rewrites `app.json`, `appearance.json`, `core-plugins.json`, and `graph.json` while browsing, those live copies are gitignored so `git status` stays clean.
 
-1. Open **Obsidian** -> **Open folder as vault** -> select `dynamix_loop_nexus/docs/wiki`.
-2. **Preconfigured automatically (zero plugins required)**:
+1. Initialize your local vault config once per machine (pass `--force` anytime to reset to team defaults):
+   ```bash
+   ./scripts/init-obsidian-vault.sh
+   ```
+2. Open **Obsidian** -> **Open folder as vault** -> select `dynamix_loop_nexus/docs/wiki`.
+   - *(If Obsidian auto-reformats tracked [dashboard.base](dashboard.base) or `.canvas` files while browsing, run `git restore docs/wiki/dashboard.base docs/wiki/*.canvas` before `git pull`.)*
+3. **Preconfigured automatically (zero plugins required)**:
    - **Bookmarks sidebar**: Pinned shortcuts to `overview.md`, `index.md`, `GUIDE.md`, [Humanoid Control Know-How](concepts/humanoid-control-know-how.md), `dashboard.base`, `architecture.canvas`, [Humanoid Control Map](humanoid-control-know-how.canvas), and `log.md`.
    - **Native Bases Dashboard ([dashboard.base](dashboard.base))**: Live sortable tables and card galleries over YAML frontmatter (`All Wiki Pages`, `Know-How Guide`, `By Evidence Tier`, `Core Stack Cards`, `Triage & Stale Watch`).
    - **Interactive Stack & Learning Maps ([architecture.canvas](architecture.canvas), [humanoid-control-know-how.canvas](humanoid-control-know-how.canvas))**: Visual JSON Canvases wiring `Motion Studio -> MimicPortal -> RL Deploy`, `Menagerie Lite -> Lumo / G1`, and the 6-pillar Humanoid Control Know-How progression.
@@ -25,7 +30,7 @@ In Andrej Karpathy's LLM Wiki workflow, **you rarely write or organize wiki page
    - **Typed YAML Properties (`types.json`)**: Frontmatter metadata (`type`, `status`, `confidence`, `evidence_tier`, `created`/`updated`/`last_verified` dates, `sources`) renders as typed property pills.
    - **7-color Graph View**: Open Graph View (`Ctrl+G` / `Cmd+G`) to see `projects/`, `embodiments/`, `concepts/`, `comparisons/`, `datasets/`, `handoffs/`, and `sources/` color-coded with directional arrows.
    - **Local attachment folder (`raw/.local/assets`)**: Downloaded images stay gitignored inside `docs/wiki/raw/.local/assets`.
-3. **Recommended optional community plugin**:
+4. **Recommended optional community plugin**:
    - **Obsidian Web Clipper** (browser extension): Save web articles as clean Markdown directly into `docs/wiki/raw/articles/`.
 
 ---
