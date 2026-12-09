@@ -32,6 +32,14 @@ DynamiX Loop targets whole-body humanoid motion control, interaction, and embodi
 2. **Broader Organization Tracks**:
    - Synthesized in [Humanoid Research Tracks](projects/humanoid-research-tracks.md): Motion Generation (`Kimodo`, `MotionBricks`, `PredActor`), Skill Primitives & Composition (`UFO`, `GPC`, `SMP`), Perception & Interaction (`P-BFM`, `I-BFM`), Representation & World Models (`INTACT-JEPA`, `SADL`), and Task Intelligence.
 
+## Humanoid Control Know-How (Six-Pillar Handbook)
+
+For first-principles theory, classical-to-BFM algorithm tradeoffs, and DLN's own measured engineering recipes (`J_arm` PD derivation, `SHAC/BPTT` 126-ablation recipes, ONNX parity), start at:
+
+- [Humanoid Control Know-How (Hub)](concepts/humanoid-control-know-how.md) — Six-pillar guide and two DLN onboarding paths.
+- [Humanoid Control Architectures & Paradigms (Decision Atlas)](comparisons/humanoid-control-architectures-and-paradigms.md) — System roadmaps and controller comparison matrices.
+- [Humanoid Control Map (Obsidian Canvas)](humanoid-control-know-how.canvas) — Visual progression from Lumo actuator physics to BPTT, BFMs, and Sim2Real deployment.
+
 ## Open Cross-Repo Bottlenecks
 
 - **[Motion Studio -> Mimic Portal](handoffs/motion-studio-to-mimic-portal.md)**: Standardize canonical retargeted export fields (`root_pos`, `wxyz` root orientation, MJCF joint order, source FPS, and Dex3-1 / fixed-head handling).

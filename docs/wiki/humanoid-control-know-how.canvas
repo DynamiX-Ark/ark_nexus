@@ -1,0 +1,279 @@
+{
+  "nodes": [
+    {
+      "id": "grp-hub",
+      "type": "group",
+      "label": "Flagship Know-How Hub & Decision Atlas",
+      "x": 420,
+      "y": -440,
+      "width": 1060,
+      "height": 220,
+      "color": "5"
+    },
+    {
+      "id": "grp-pillars",
+      "type": "group",
+      "label": "Six-Pillar Humanoid Motion Control Stack (From Actuators to Deployment)",
+      "x": -40,
+      "y": -140,
+      "width": 2360,
+      "height": 250,
+      "color": "6"
+    },
+    {
+      "id": "grp-dln-grounding",
+      "type": "group",
+      "label": "DynamiX Loop Verified Code, Embodiments & Benchmarks",
+      "x": -40,
+      "y": 190,
+      "width": 2360,
+      "height": 240,
+      "color": "4"
+    },
+    {
+      "id": "node-hub",
+      "type": "file",
+      "file": "concepts/humanoid-control-know-how.md",
+      "x": 460,
+      "y": -385,
+      "width": 440,
+      "height": 140
+    },
+    {
+      "id": "node-atlas",
+      "type": "file",
+      "file": "comparisons/humanoid-control-architectures-and-paradigms.md",
+      "x": 960,
+      "y": -385,
+      "width": 480,
+      "height": 140
+    },
+    {
+      "id": "node-p1",
+      "type": "file",
+      "file": "concepts/embodiment-dynamics-and-actuator-modeling.md",
+      "x": 0,
+      "y": -75,
+      "width": 350,
+      "height": 150
+    },
+    {
+      "id": "node-p2",
+      "type": "file",
+      "file": "concepts/model-based-humanoid-control.md",
+      "x": 390,
+      "y": -75,
+      "width": 350,
+      "height": 150
+    },
+    {
+      "id": "node-p3",
+      "type": "file",
+      "file": "concepts/motion-retargeting-methods.md",
+      "x": 780,
+      "y": -75,
+      "width": 350,
+      "height": 150
+    },
+    {
+      "id": "node-p4",
+      "type": "file",
+      "file": "concepts/rl-locomotion-and-imitation.md",
+      "x": 1170,
+      "y": -75,
+      "width": 350,
+      "height": 150
+    },
+    {
+      "id": "node-p5",
+      "type": "file",
+      "file": "concepts/world-models-bptt-and-bfm.md",
+      "x": 1560,
+      "y": -75,
+      "width": 360,
+      "height": 150
+    },
+    {
+      "id": "node-p6",
+      "type": "file",
+      "file": "concepts/sim2real-and-deployment-engineering.md",
+      "x": 1960,
+      "y": -75,
+      "width": 330,
+      "height": 150
+    },
+    {
+      "id": "node-lumo",
+      "type": "file",
+      "file": "embodiments/lumo-29dof.md",
+      "x": 0,
+      "y": 245,
+      "width": 350,
+      "height": 150
+    },
+    {
+      "id": "node-motion-studio",
+      "type": "file",
+      "file": "projects/motion-studio.md",
+      "x": 780,
+      "y": 245,
+      "width": 350,
+      "height": 150
+    },
+    {
+      "id": "node-mimic-portal",
+      "type": "file",
+      "file": "projects/mimic-portal.md",
+      "x": 1170,
+      "y": 245,
+      "width": 350,
+      "height": 150
+    },
+    {
+      "id": "node-supermimic-cmp",
+      "type": "file",
+      "file": "comparisons/supermimic-vs-partymimic-vs-dobotmimic.md",
+      "x": 1560,
+      "y": 245,
+      "width": 360,
+      "height": 150
+    },
+    {
+      "id": "node-handoff-deploy",
+      "type": "file",
+      "file": "handoffs/mimic-portal-to-rl-deploy.md",
+      "x": 1960,
+      "y": 245,
+      "width": 330,
+      "height": 150
+    },
+    {
+      "id": "node-tracks",
+      "type": "file",
+      "file": "projects/humanoid-research-tracks.md",
+      "x": 390,
+      "y": 245,
+      "width": 350,
+      "height": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "kh-e1",
+      "fromNode": "node-hub",
+      "fromSide": "right",
+      "toNode": "node-atlas",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "tradeoff atlas"
+    },
+    {
+      "id": "kh-e2",
+      "fromNode": "node-hub",
+      "fromSide": "bottom",
+      "toNode": "node-p1",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "first principles"
+    },
+    {
+      "id": "kh-e3",
+      "fromNode": "node-p1",
+      "fromSide": "right",
+      "toNode": "node-p2",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "dynamics -> OCP"
+    },
+    {
+      "id": "kh-e4",
+      "fromNode": "node-p2",
+      "fromSide": "right",
+      "toNode": "node-p3",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "kinematics & TO"
+    },
+    {
+      "id": "kh-e5",
+      "fromNode": "node-p3",
+      "fromSide": "right",
+      "toNode": "node-p4",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "smooth clips"
+    },
+    {
+      "id": "kh-e6",
+      "fromNode": "node-p4",
+      "fromSide": "right",
+      "toNode": "node-p5",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "scale & BPTT"
+    },
+    {
+      "id": "kh-e7",
+      "fromNode": "node-p5",
+      "fromSide": "right",
+      "toNode": "node-p6",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "ONNX + lag DR"
+    },
+    {
+      "id": "kh-e8",
+      "fromNode": "node-p1",
+      "fromSide": "bottom",
+      "toNode": "node-lumo",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "J_arm & PD"
+    },
+    {
+      "id": "kh-e9",
+      "fromNode": "node-p3",
+      "fromSide": "bottom",
+      "toNode": "node-motion-studio",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "UMR / PyRoki / hhtools"
+    },
+    {
+      "id": "kh-e10",
+      "fromNode": "node-p5",
+      "fromSide": "bottom",
+      "toNode": "node-mimic-portal",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "SHAC / BPTT"
+    },
+    {
+      "id": "kh-e11",
+      "fromNode": "node-p5",
+      "fromSide": "bottom",
+      "toNode": "node-supermimic-cmp",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "137 models / 126 ablations"
+    },
+    {
+      "id": "kh-e12",
+      "fromNode": "node-p6",
+      "fromSide": "bottom",
+      "toNode": "node-handoff-deploy",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "3-gate parity"
+    },
+    {
+      "id": "kh-e13",
+      "fromNode": "node-tracks",
+      "fromSide": "top",
+      "toNode": "node-p5",
+      "toSide": "bottom",
+      "toEnd": "arrow",
+      "label": "UFO / P-BFM / I-BFM"
+    }
+  ]
+}

@@ -32,6 +32,18 @@
     },
     {
       "type": "file",
+      "ctime": 1796627600006,
+      "path": "concepts/humanoid-control-know-how.md",
+      "title": "Humanoid Control Know-How (Hub)"
+    },
+    {
+      "type": "file",
+      "ctime": 1796627600007,
+      "path": "humanoid-control-know-how.canvas",
+      "title": "Humanoid Control Map (Canvas)"
+    },
+    {
+      "type": "file",
       "ctime": 1796627600005,
       "path": "log.md",
       "title": "Operation Log"

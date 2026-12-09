@@ -18,9 +18,9 @@ In Andrej Karpathy's LLM Wiki workflow, **you rarely write or organize wiki page
 
 1. Open **Obsidian** -> **Open folder as vault** -> select `dynamix_loop_nexus/docs/wiki`.
 2. **Preconfigured automatically (zero plugins required)**:
-   - **Bookmarks sidebar**: Pinned shortcuts to `overview.md`, `index.md`, `GUIDE.md`, `dashboard.base`, `architecture.canvas`, and `log.md`.
-   - **Native Bases Dashboard ([dashboard.base](dashboard.base))**: Live sortable tables and card galleries over YAML frontmatter (`All Wiki Pages`, `By Evidence Tier`, `Core Stack Cards`, `Triage & Stale Watch`).
-   - **Interactive Stack Map ([architecture.canvas](architecture.canvas))**: Visual JSON Canvas wiring `Motion Studio -> MimicPortal -> RL Deploy`, `Menagerie Lite -> Lumo / G1`, methods, datasets, and benchmarks.
+   - **Bookmarks sidebar**: Pinned shortcuts to `overview.md`, `index.md`, `GUIDE.md`, [Humanoid Control Know-How](concepts/humanoid-control-know-how.md), `dashboard.base`, `architecture.canvas`, [Humanoid Control Map](humanoid-control-know-how.canvas), and `log.md`.
+   - **Native Bases Dashboard ([dashboard.base](dashboard.base))**: Live sortable tables and card galleries over YAML frontmatter (`All Wiki Pages`, `Know-How Guide`, `By Evidence Tier`, `Core Stack Cards`, `Triage & Stale Watch`).
+   - **Interactive Stack & Learning Maps ([architecture.canvas](architecture.canvas), [humanoid-control-know-how.canvas](humanoid-control-know-how.canvas))**: Visual JSON Canvases wiring `Motion Studio -> MimicPortal -> RL Deploy`, `Menagerie Lite -> Lumo / G1`, and the 6-pillar Humanoid Control Know-How progression.
    - **Standard relative Markdown links (`useMarkdownLinks: true`)**: Links created or edited in Obsidian stay compatible with GitHub, Antigravity, VS Code, and `wiki_lint.py`.
    - **Typed YAML Properties (`types.json`)**: Frontmatter metadata (`type`, `status`, `confidence`, `evidence_tier`, `created`/`updated`/`last_verified` dates, `sources`) renders as typed property pills.
    - **7-color Graph View**: Open Graph View (`Ctrl+G` / `Cmd+G`) to see `projects/`, `embodiments/`, `concepts/`, `comparisons/`, `datasets/`, `handoffs/`, and `sources/` color-coded with directional arrows.

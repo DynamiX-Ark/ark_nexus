@@ -7,6 +7,7 @@ Content-oriented catalog of the DynamiX Loop organization knowledge base. **Agen
 - [Everyday Prompts & Obsidian Guide](GUIDE.md) — Practical quickstart, 5 daily prompts, and preconfigured Obsidian vault guide.
 - [Wiki Dashboard (Obsidian Base)](dashboard.base) — Native Obsidian 1.12 Bases views over YAML frontmatter (`All Wiki Pages`, `By Evidence Tier`, `Core Stack Cards`, `Triage & Stale Watch`).
 - [Humanoid Stack Map (Obsidian Canvas)](architecture.canvas) — Interactive visual map of pipeline stages, handoffs, embodiments, methods, and benchmarks.
+- [Humanoid Control Map (Obsidian Canvas)](humanoid-control-know-how.canvas) — Interactive 6-pillar learning & engineering map from actuator dynamics to BPTT, BFMs, and Sim2Real deployment.
 - [Centroid Overview](overview.md) — Organization-wide architectural synthesis across all 9 DynamiX Loop humanoid tracks.
 - [Wiki Schema](SCHEMA.md) — Compiler contract, 5-tier consolidation lifecycle, humanoid grounding rules, and privacy guard.
 - [Operation Log](log.md) — Chronological append-only ledger of `bootstrap`, `ingest`, `sync-repo`, `crystallize`, `query`, `lint`, and `promote` operations.
@@ -27,10 +28,17 @@ Content-oriented catalog of the DynamiX Loop organization knowledge base. **Agen
 
 ## Concepts (`concepts/`)
 
-- [Concept: Humanoid Motion Retargeting Methods (UMR, PyRoki & hhtools)](concepts/motion-retargeting-methods.md) — `[concept | code-inspected | high]` Surface correspondence (`UMR`), kinematic optimization (`PyRoki`), `hhtools` modes, fixed-head/Dex3-1 caveats, and 8-paper Zotero map.
+- [Humanoid Control Know-How (DynamiX Loop Guide)](concepts/humanoid-control-know-how.md) — `[concept | code-inspected | high]` Six-pillar flagship handbook, `Modeling + Solving` first principles, humanoid difficulty matrix, and two DLN onboarding paths.
+- [Pillar 1: Embodiment Dynamics & Actuator Modeling](concepts/embodiment-dynamics-and-actuator-modeling.md) — `[concept | code-inspected | high]` Floating-base physics, two-stage reflected inertia (`J_arm`), `mj_fullM` verification, BeyondMimic `10 Hz` PD gains, and Lumo derivation.
+- [Pillar 2: Model-Based Humanoid Control & Estimation Intuition](concepts/model-based-humanoid-control.md) — `[concept | literature-claim | high]` `OCP` (`DDP/iLQR` vs `NLP/SQP/QP`), `LIP+ZMP`, `SLIP+VMC`, `WBD+WBC`, `SRBD+MPC`, `CD+NMPC` (`A_G(q)`), `Foot Odom + IMU` KF, and surviving intuition.
+- [Pillar 3: Humanoid Motion Retargeting & Corpus Curation](concepts/motion-retargeting-methods.md) — `[concept | code-inspected | high]` Canonical `SMPL/H/X` pipeline, `PHC/GMR/OmniRetarget` tradeoffs, active DLN `UMR`/`PyRoki`/`hhtools` studies, and `154k -> 11.2k` jump filtering.
+- [Pillar 4: Model-Free RL Locomotion & Imitation](concepts/rl-locomotion-and-imitation.md) — `[concept | literature-claim | high]` `PPO-Clip`, `Teacher-Student/DAgger`, `DreamWaQ`, `PIE`, `Attention Foothold`, `DeepMimic`, and `AMP` (`±0.9` vs `±0.2` diagnostic & mode collapse).
+- [Pillar 5: Differentiable World Models (BPTT) & Behavior Foundation Models](concepts/world-models-bptt-and-bfm.md) — `[concept | sim-validated | high]` `SuperMimic`/`DobotMimic` `SHAC/BPTT` recipes (`126` ablations), `Multi-Teacher BFM`, `SONIC` scaling, `FB/BFM-Zero`, and `UFO`.
+- [Pillar 6: Sim2Real, Latency & Deployment Parity Engineering](concepts/sim2real-and-deployment-engineering.md) — `[concept | code-inspected | high]` Integrator/contact gaps, `--act_lag 1,4` DR, raw-input `DeployBlink`/`DeploySparse5` ONNX contracts, and DLN's 3-gate parity ladder.
 
 ## Comparisons (`comparisons/`)
 
+- [Comparison: Humanoid Control Architectures & Paradigms (Decision Atlas)](comparisons/humanoid-control-architectures-and-paradigms.md) — `[comparison | literature-claim | high]` Five system roadmaps (including DLN's decoupled stack), `LIP -> WBD` fidelity ladder, 9-paradigm BFM/BPTT matrix, and `IL vs BFM vs LLM` scaling.
 - [Comparison: SuperMimic vs. PartyMimic vs. DobotMimic (Dobot Lumo)](comparisons/supermimic-vs-partymimic-vs-dobotmimic.md) — `[comparison | sim-validated | high]` 110-clip held-out benchmark (`64.4 mm` link RMSE), 10 ablation categories, somersault specialists, and `100-1,000 N` push recovery.
 
 ## Datasets (`datasets/`)
@@ -45,3 +53,4 @@ Content-oriented catalog of the DynamiX Loop organization knowledge base. **Agen
 ## Source Cards (`sources/`)
 
 - [Source: DynamiX Loop Organization Baseline (2026-12-07)](sources/org-baseline-2026-12-07.md) — `[source | code-inspected | high]` Initial baseline compilation from `dynamix_loop_nexus@a607131`, `menagerie_lite@1ff2506`, `motion_studio@83fbe0f`, and `mimic_portal@5dfda1d`.
+- [Source: RoboParty Lab Humanoid Motion Control Know-How (2026)](sources/roboparty-motion-control-know-how-2026.md) — `[source | literature-claim | high]` Factual card for RoboParty's 6-chapter / 70-section Party OS know-how doc (`G1` `SONIC` scaling, `AMP` `±0.9` diagnostic, `DreamWaQ`/`PIE` notes).

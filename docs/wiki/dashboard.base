@@ -35,6 +35,21 @@ views:
       - last_verified
       - updated
   - type: table
+    name: "Know-How Guide"
+    filters:
+      or:
+        - 'type == "concept"'
+        - 'type == "comparison"'
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - evidence_tier
+      - confidence
+      - status
+      - last_verified
+  - type: table
     name: "By Evidence Tier"
     groupBy:
       property: evidence_tier
