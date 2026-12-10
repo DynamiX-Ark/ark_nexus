@@ -8,9 +8,13 @@
     "created": "date",
     "updated": "date",
     "last_verified": "date",
+    "verified_at": "date",
+    "maturity": "text",
     "supersedes": "multitext",
     "superseded_by": "text",
     "sources": "multitext",
+    "sources_read": "multitext",
+    "sources_inaccessible": "multitext",
     "related_adrs": "multitext"
   }
 }

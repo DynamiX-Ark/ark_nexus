@@ -19,3 +19,10 @@ Chronological, append-only ledger of wiki operations. Use `grep "^## \[" docs/wi
 
 - **Skill / Mode**: `sync-repo` across `ark_nexus` (formerly `dynamix_loop_nexus`), `menagerie_lite`, `mimic_portal`, `motion_studio`.
 - **Summary**: Renamed organization branding to **DynamiX Ark** (`DynamiX-Ark`) and home repository to **Ark Nexus** (`ark_nexus`), migrated skill `.agents/skills/ark-wiki`, updated `wiki_lint.py` (`ark_nexus` repo key, `ARK_*` env vars with `DXL_*` fallback), and updated docs, wiki pages, and site assets while preserving historical 2026-12-07 raw/baseline receipts.
+
+## [2026-12-10] lint | Multi-Agent Wiki Audit & Schema Prep (/swarm, /boost)
+
+- **Scope**: Audited `docs/wiki/` (`21` compiled pages, `dashboard.base`, `*.canvas`, `.obsidian/types.json`, `wiki_lint.py`) and prepared multi-agent invariants for `/swarm` and `/boost`.
+- **Files updated**: Added `.agents/rules/wiki-schema.md` (`trigger: glob`, `globs: "docs/wiki/**"`); linked it from `AGENTS.md`; added Evidence & Maturity Guardrails (`verified_at`, `sources_read`, `sources_inaccessible`, optional `maturity`), Ground Truth vs. Original Synthesis (`outputs/` boundary), Multi-Agent File Ownership (`@indexer`/Coordinator exclusivity on hubs/canvases/`dashboard.base`), and Party OS 3-System -> 5-Direction Roadmap taxonomy mapping to `docs/wiki/SCHEMA.md`; registered the new flat metadata keys in `docs/wiki/.obsidian/types.json`.
+- **Convention note**: No file was added to `docs/wiki/handoffs/` because `handoffs/` is reserved for cross-repo robotics pipeline boundary specs (`type: handoff`) displayed in `dashboard.base`'s `Core Stack Cards` view; existing local changes in `dashboard.base` and `*.canvas` were preserved untouched.
+- **Verification**: `wiki_lint.py --check-repos --unprocessed` passed with `0` errors (`21` compiled pages, `0` unprocessed raw files), and all `dashboard.base` queried keys remain intact across all compiled pages.

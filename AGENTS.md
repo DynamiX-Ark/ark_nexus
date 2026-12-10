@@ -25,3 +25,7 @@ Canonical five-role triage label vocabulary (`needs-triage`, `needs-info`, `read
 ### Domain docs
 
 Single-context layout (`GLOSSARY.md` + `docs/adr/`), plus `docs/runs/` for simulation validation records. See `docs/agents/domain.md`.
+
+### Wiki schema rule
+
+Glob-scoped schema, frontmatter, evidence, and multi-agent ownership invariants for `docs/wiki/**`. See `.agents/rules/wiki-schema.md` and `docs/wiki/SCHEMA.md`.

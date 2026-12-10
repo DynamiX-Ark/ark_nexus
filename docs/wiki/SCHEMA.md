@@ -79,6 +79,54 @@ relations:                    # typed knowledge-graph edges to other docs/wiki/ 
 - `repo_refs` keys must be drawn from `menagerie_lite`, `motion_studio`, `mimic_portal`, `rl_deploy`, `ark_nexus`.
 - `relations` keys may be any subset of `applies_to`, `depends_on`, `uses`, `validates`, `contradicts`, each listing relative `.md` paths inside `docs/wiki/`.
 
+### Evidence & Maturity Guardrails
+
+All **newly created and re-verified** compiled pages MUST also include flat verification provenance keys (optional on untouched legacy pages so existing pages remain valid until their next verification, and always formatted as flat scalars or flat string lists for `wiki_lint.py` parser compatibility):
+
+- `verified_at`: `YYYY-MM-DD`, kept synchronized with `last_verified` so [dashboard.base](dashboard.base) (`Verified`) stays accurate.
+- `sources_read`: flat YAML list of concrete files, commits, or URLs actually inspected during verification (kept distinct from `sources`, which `wiki_lint.py` resolves strictly as existing local relative `../raw/...` or `../sources/...` paths).
+- `sources_inaccessible`: flat YAML list of referenced artifacts that could not be inspected (e.g., unattached checkouts or unavailable URLs), or `[]` when none.
+- `maturity` *(optional)*: `shipped-repo | upstream-fork | third-party-dataset | hardware-target | roadmap-only`.
+
+Always distinguish artifact maturity explicitly and never present unverified plans or external references as integrated capability:
+
+| Maturity Class | Primary Location | Grounding Rule |
+| --- | --- | --- |
+| `shipped-repo` | `projects/` | Local checkout verified at a pinned `repo_refs` SHA (`code-inspected` / `sim-validated`). |
+| `upstream-fork` | `projects/`, `sources/` | Upstream or reference fork without local integration/parity proof; keep at `literature-claim` until reproduced locally. |
+| `third-party-dataset` | `datasets/` | External corpora; record version, license bounds, retargeting mode, and train/test splits separately from internal data. |
+| `hardware-target` | `embodiments/` | Physical robot/sensor specs and MJCF/URDF truth tables; simulation success is never `hardware-validated`. |
+| `roadmap-only` | `concepts/`, `projects/humanoid-research-tracks.md` | Reserved or planned directions (`roadmap/README.md`) with no active repo/benchmark; label explicitly as planned/reserved. |
+
+## Ground Truth vs. Original Synthesis
+
+Keep factual compiled knowledge strictly separate from original proposals or exploratory essays:
+
+- **Factual compiled pages** (`projects/`, `sources/`, `concepts/`, `datasets/`, `embodiments/`, plus evidence-grounded `comparisons/` and `handoffs/`): Record only verified repository facts, measured simulation/hardware numbers, and attributed literature claims. Every `sources/` card MUST remain strictly single-source (`sources:` -> `../raw/...`).
+- **Original proposals, essays, and reports** (`outputs/`): Confine original design proposals, synthesis essays, roadmaps, and `lint-YYYY-MM-DD.md` reports to `docs/wiki/outputs/` (excluded from [dashboard.base](dashboard.base)). Mark proposals explicitly as non-normative until validated via [docs/runs/](../runs/README.md) or promoted to [docs/adr/](../adr/README.md).
+
+## Multi-Agent Workflows & File Ownership
+
+When running parallel or multi-agent workflows (`/swarm`, `/boost`), enforce disjoint write ownership to prevent merge conflicts and stale indexes:
+
+- **Worker-writable (assigned atomic pages only)**: Parallel workers may write ONLY their assigned pages under `projects/`, `sources/`, `concepts/`, `comparisons/`, `datasets/`, `embodiments/`, new dated snapshots under `raw/{articles,papers,repos,sessions}/` (existing `raw/` files are immutable), or explicitly assigned `handoffs/` / `outputs/` files.
+- **Coordinator / `@indexer`-only (never edited by parallel workers)**: Shared navigation, ledger, and Obsidian view files—`index.md`, `overview.md`, `log.md`, `dashboard.base`, `*.canvas`, and `.obsidian/*`—may ONLY be edited by a single designated `@indexer` or Coordinator pass after worker outputs are verified.
+- **Handoff & verification flow**: Workers return created/updated paths, frontmatter summaries, `sources_read` / `sources_inaccessible`, and proposed `relations` to the `@indexer`/Coordinator, which updates shared hubs and runs `wiki_lint.py` as the final gate.
+
+## Architecture Taxonomy Mapping
+
+Map RoboParty's 3-system division plus shared infrastructure ([control loop diagram](../../roadmap/assets/dynamix-ark-control-loop-en.svg)) onto DynamiX Ark's 5-direction roadmap ([roadmap/README.md](../../roadmap/README.md)) using existing `overview.md`, `concepts/`, and `projects/` conventions:
+
+| Control Division | Roadmap Direction(s) | Scope & Named Modules | Wiki Placement |
+| --- | --- | --- | --- |
+| **Hardware Foundation** | Hardware baseline | Joint modules, Robot (`Lumo`, `G1`, `RP1`), SDK, `Menagerie Lite` | `embodiments/` + [projects/menagerie-lite.md](projects/menagerie-lite.md) |
+| **System 0** *(Physical Control)* | **Motion Control Infra** + **Interaction & Perception Infra** | Motion tracking & BFM (`MimicPortal`, `UFO`, `PredActor`), contact/force/terrain (`P-BFM`, Parkour/HSI, `I-BFM`, HOI), dexterous/adaptation extensions | `concepts/` 6-pillar handbook + `projects/` (`mimic-portal.md`, `humanoid-research-tracks.md`) |
+| **System 1** *(Reusable Skills — capability gap)* | **Whole-Body Manipulation Infra** | Representation & alignment (`INTACT-JEPA`, `SADL`), primitives & composition (`GPC`, `SMP`), `VLA/WAM` | [projects/humanoid-research-tracks.md](projects/humanoid-research-tracks.md) + `concepts/` *(tagged `roadmap-only` / `upstream-fork` until local code exists)* |
+| **System 2** *(Task Intelligence)* | **Agentic Humanoid** | Embodied memory, replanning (`PartyDojo`, EQA), spatial understanding (`VIStream`, VLN); uses `S2 -> S0` direct bypass while System 1 remains a gap | [projects/humanoid-research-tracks.md](projects/humanoid-research-tracks.md) + [datasets/humanoid-motion-and-manipulation-corpora.md](datasets/humanoid-motion-and-manipulation-corpora.md) |
+| **Party Infra / Shared Infrastructure** *(cross-cutting)* | **All layers** + **Agent RSI System** | Data & deployment (`generate`/Kimodo, `Motion Studio`, `Ego Humanoid`, `RL Deploy`, Know-How), `Real2Sim2Real`, and Agent Work (`Agent RSI System`: Plan -> Execute -> Verify) | Cross-layer synthesis in [overview.md](overview.md); pipeline repos in `projects/` & `handoffs/` |
+
+**Placement rule**: Record cross-layer architectural flow in [overview.md](overview.md), reusable theory and engineering methods in `concepts/`, and dedicated `projects/<slug>.md` pages only once a track has an active codebase or local benchmark.
+
 ## Humanoid Physical Grounding Rules
 
 1. **Always pin embodiment & model variants**: Explicitly name the XML/URDF path and variant (`lumo/lumo.xml` vs `lumo/lumo_mjlab.xml` vs `lumo/lumo_with_hands.xml` vs `lumo/urdf/lumo.urdf`), DoF count, and `nq`/`nv`/`nu`/`nbody`/`ngeom` where known.
