@@ -29,6 +29,7 @@ sources_read:
   - "docs/wiki/projects/vistream.md"
   - "docs/wiki/projects/ufo-bfm.md"
   - "docs/wiki/projects/party-mimic.md"
+  - "docs/wiki/sources/paper-rp1-white-paper.md"
 sources_inaccessible:
   - "https://api.github.com/repos/Roboparty/INTACT-JEPA/compare/zju3dv:main...Roboparty:main (HTTP 404: no common ancestor)"
   - "https://lab.roboparty.com/en/projects/gpc (404)"
@@ -56,7 +57,7 @@ relations:
 
 # System 1: Reusable Skills (Whole-Body Manipulation Infra — Capability Gap)
 
-**System 1** is the middle layer in Party OS and DynamiX Ark ([overview map](../overview/party-os-map.md)), mapped directly to **Direction 3: Whole-Body Manipulation Infra** ([roadmap/README.md](../../../roadmap/README.md)). Its target role is to bridge low-level [System 0: Physical Control](../systems/system-0-physical-control.md) and high-level [System 2: Task Intelligence](../systems/system-2-task-intelligence.md) with unified skill representations, goal-conditioned world models, composable motor primitives, and whole-body Vision-Language-Action / World-Action Models (`VLA / WAM`).
+**System 1** is the middle layer in Party OS and DynamiX Ark ([overview map](party-os-map.md)), mapped directly to **Direction 3: Whole-Body Manipulation Infra** ([roadmap/README.md](../../../roadmap/README.md)). Its target role is to bridge low-level [System 0: Physical Control](system-0-physical-control.md) and high-level [System 2: Task Intelligence](system-2-task-intelligence.md) with unified skill representations, goal-conditioned world models, composable motor primitives, and whole-body Vision-Language-Action / World-Action Models (`VLA / WAM`).
 
 > [!WARNING] Capability Gap & Mixed Maturity (`roadmap-only` on Humanoids vs. `upstream-fork` World-Model Code)
 > System 1 carries `maturity: roadmap-only` at the humanoid system level because **no integrated humanoid System 1 skill layer exists today**:

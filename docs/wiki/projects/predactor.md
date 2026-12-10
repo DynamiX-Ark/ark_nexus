@@ -25,6 +25,7 @@ repo_refs: {}
 sources:
   - "../sources/party-os-predactor.md"
   - "../sources/party-os-catalog-2026.md"
+  - "../sources/paper-predactor.md"
 related_adrs: []
 relations:
   applies_to:
@@ -45,6 +46,8 @@ relations:
 > **Release status (`maturity: upstream-fork`)**: Public code is released under the **MIT License** at `MasterYip/PredActor` (`master@ffabd76`, mirrored `0/0` by `Roboparty/PredActor`), covering browser MuJoCo evaluation, IsaacLab collection, MotionCLIP dyeing, BC training, and experimental C++ deployment (`PredActor/diffusion_deploy/`), with checkpoints/motions hosted on Hugging Face (`MasterYip/PredActor_Artifacts`); **DAgger (`[ ]`) remains unreleased**. All claims and metrics below are compiled from project documentation and `arXiv:2609.24840v3` (`evidence_tier: literature-claim`); none have been locally reproduced or validated in DynamiX Ark.
 
 ## Role in Party OS & DynamiX Ark
+
+- **Paper Receipt**: [Source Paper: PredActor (arXiv:2609.24840v3)](../sources/paper-predactor.md).
 
 - **Provenance & Ownership**: Developed by Lei Ye, Haibo Gao, Yitang Li, Peng Xu, Zetong Jing, Junhan Sun, Fanrong Dong, Ziqi Han, Xue Wang, Jianhua Sun, Cewu Lu, Hao Zhao, and Liang Ding across Harbin Institute of Technology, Shanghai Innovation Institute, RoboParty Lab, Tsinghua University, Shanghai Jiao Tong University, HexLab, and SFTR. `Roboparty/PredActor` (`6` stars) is a `fork=True` identical (`ahead=0, behind=0`) mirror of `MasterYip/PredActor` (`121` stars).
 - **Party OS System & Track**: Categorized under **System 0** (*Physical Control*) -> **Motion Control Infra** (*Action-level diffusion policy*) in `Roboparty/Party_OS` (`e89f186`) and `lab.roboparty.com`.

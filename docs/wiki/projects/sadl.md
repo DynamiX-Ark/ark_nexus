@@ -27,6 +27,7 @@ repo_refs: {}
 sources:
   - "../sources/party-os-sadl.md"
   - "../sources/party-os-catalog-2026.md"
+  - "../sources/paper-sadl.md"
 related_adrs: []
 relations:
   applies_to:
@@ -47,6 +48,8 @@ relations:
 ---
 
 ## Provenance, Taxonomy & Relationship to DynamiX Ark
+
+- **Paper Receipt**: [Source Paper: SADL (arXiv:2611.21596v1)](../sources/paper-sadl.md).
 
 - **Authors & Institutions**: Junhan Sun (Zhejiang University CAD&CG), Yigui Feng, Mingzhe Liu, Haoyan Xu, Lei Ye, Ziqi Han (RoboParty Lab), Hanru Bai, Yanzhao Zhang (Alibaba Group), Hao Zhao (RoboParty Lab; Tsinghua AIR, corresponding), and Guofeng Zhang (Zhejiang University CAD&CG; InSpatio, corresponding) (`arXiv:2611.21596v1`, `2026-11-16`).
 - **Repository Ownership & Lineage**:

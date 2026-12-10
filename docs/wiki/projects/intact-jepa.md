@@ -28,6 +28,7 @@ repo_refs: {}
 sources:
   - "../sources/party-os-intact-jepa.md"
   - "../sources/party-os-catalog-2026.md"
+  - "../sources/paper-intact-jepa.md"
 related_adrs: []
 relations:
   applies_to:
@@ -48,6 +49,8 @@ relations:
 ---
 
 ## Provenance, Taxonomy & Relationship to DynamiX Ark
+
+- **Paper Receipt**: [Source Paper: INTACT (arXiv:2607.26056v2)](../sources/paper-intact-jepa.md).
 
 - **Authors & Institutions**: Junhan Sun (Zhejiang University CAD&CG; RoboParty Lab), Hao Zhao (Tsinghua AIR; RoboParty Lab, corresponding), Guofeng Zhang (Zhejiang University CAD&CG; InSpatio; RoboParty Lab, corresponding), and 17 co-authors on `arXiv:2607.26056v2` (`2026-12-03`; `v1` `2026-07-28`).
 - **Repository Ownership & Lineage**:

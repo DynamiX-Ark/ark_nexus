@@ -27,6 +27,7 @@ repo_refs: {}
 sources:
   - "../sources/party-os-p-bfm.md"
   - "../sources/party-os-catalog-2026.md"
+  - "../sources/paper-p-bfm.md"
 related_adrs: []
 relations:
   applies_to:
@@ -48,6 +49,8 @@ relations:
 > **Release status (`maturity: upstream-fork`)**: First-party RoboParty repository `Roboparty/P-BFM` (`main@6bbee90`, `145` stars, **CC BY-NC 4.0** noncommercial license) ships training, inference (`tracking`, `goal`, `reward`), terrain evaluation, and ONNX export code for Unitree G1 (`29`-DoF) and RoboParty RP1 (`24`-DoF). **Pretrained checkpoints are NOT released for local CLI inference/export**—running local inference requires training your own model from scratch (`8` GPUs, `192M` steps), though a fixed ~200 MB WebAssembly/ONNX G1 checkpoint is hosted in-browser at `roboparty.github.io/P-BFM/interactive/`. A real-robot joint-command controller is also excluded. All claims and metrics below are compiled from documentation and `arXiv:2610.15833v1` (`evidence_tier: literature-claim`).
 
 ## Role in Party OS & DynamiX Ark
+
+- **Paper Receipt**: [Source Paper: P-BFM (arXiv:2610.15833v1)](../sources/paper-p-bfm.md).
 
 - **Provenance & Ownership**: Authored by Xue Wang, Yitang Li, Yiming Zhang, Siqin Wang, Junhan Sun, Zhihao Liu, Yaojie Shen, Jingbo Yuan, Hao Zhao, and Qingdu Li (University of Shanghai for Science and Technology, RoboPartyLab, Tsinghua, Zhejiang, HIT). Built on `Roboparty/UFO`, retaining **CC BY-NC 4.0** noncommercial terms; RP1 24-DoF assets originate from `zerojuhao/roboparty_train@ed0b933` (`SOURCE_LICENSE`).
 - **Party OS System & Track**: Categorized under **System 0** (*Physical Control*) -> **Interaction & Perception Infra** (*Perceptive BFM*) in `Roboparty/Party_OS` (`e89f186`) and `lab.roboparty.com`.

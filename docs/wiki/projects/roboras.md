@@ -23,6 +23,7 @@ repo_refs: {}
 sources:
   - "../sources/party-os-roboras.md"
   - "../sources/party-os-catalog-2026.md"
+  - "../sources/paper-roboras.md"
 related_adrs: []
 relations:
   applies_to:
@@ -44,6 +45,8 @@ relations:
 ---
 
 ## 1. Provenance, Party OS Placement & DynamiX Ark Relationship
+
+- **Paper Receipt**: [Source Paper: RoboRAS (arXiv:2612.12589v1)](../sources/paper-roboras.md).
 
 - **Repository & Ownership**: First-party `Roboparty/RoboRAS` (`fork=false`, `2`★, pushed `2026-12-10`), companion code for `arXiv:2612.12589` (Zengxiang Huang*, Zhexiong Wang*, ..., Haifeng Zhang†, Qiaozhi Wang†).
 - **License**: **RoboRAS Non-Commercial Research License** — free for non-commercial academic, educational, and research use; commercial products, services, paid consulting, or for-profit internal deployment require prior written permission.

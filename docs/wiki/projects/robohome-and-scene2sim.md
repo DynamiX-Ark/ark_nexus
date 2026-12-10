@@ -28,6 +28,7 @@ repo_refs: {}
 sources:
   - "../sources/party-os-robohome-and-scene2sim.md"
   - "../sources/party-os-catalog-2026.md"
+  - "../sources/paper-robohome.md"
 related_adrs: []
 relations:
   applies_to:
@@ -48,6 +49,8 @@ relations:
 ---
 
 ## 1. Provenance, Party OS Placement & DynamiX Ark Relationship
+
+- **Paper Receipt**: [Source Paper: RoboHome (arXiv:2611.37700v1)](../sources/paper-robohome.md).
 
 | Component | Repository & Provenance | Stars / License | Party OS System & Portal Status | Relationship to DynamiX Ark |
 | --- | --- | --- | --- | --- |

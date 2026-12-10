@@ -28,6 +28,8 @@ repo_refs: {}
 sources:
   - "../sources/party-os-ufo-bfm.md"
   - "../sources/party-os-catalog-2026.md"
+  - "../sources/paper-ufo.md"
+  - "../sources/paper-tech.md"
 related_adrs: []
 relations:
   applies_to:
@@ -47,6 +49,8 @@ relations:
 > **Maturity**: `upstream-fork` (**first-party RoboParty open-source repo shipped** at `Roboparty/UFO`, `fork=False`, **CC BY-NC 4.0** non-commercial license). **TeCH** (`Temporal Distance Modeling via Contrastive Representation Learning for Humanoid Whole-Body Control`) is shipped inside `Roboparty/UFO` (`--agent tech`), while `roboparty.com/articles/tech` and `TECH.pdf` serve as its standalone technical report/preview. All metrics and claims here are compiled strictly from RoboParty documentation, project pages, and PDF reports (`evidence_tier: literature-claim`; no source code inspected).
 
 ## Provenance, Party OS Placement & Relation to DynamiX Ark
+
+- **Paper Receipts**: [Source Paper: UFO (UFO.pdf)](../sources/paper-ufo.md) and [Source Paper: TeCH (TECH.pdf)](../sources/paper-tech.md).
 
 - **Ownership & License**: First-party RoboParty repository (`Roboparty/UFO`, `fork=False`) licensed under **CC BY-NC 4.0**; bundled RPO models and meshes retain **CERN-OHL-W-2.0**. Compiled from [UFO & TeCH Source Card](../sources/party-os-ufo-bfm.md) and [Party OS Catalog](../sources/party-os-catalog-2026.md).
 - **Cross-Source Status**: `Party_OS` (`Motion Control Infra -> Unsupervised learning`) and `lab.roboparty.com` (`System0`, dated `2026-07-14`) fold `TeCH` inside `UFO` (no `/projects/tech` route), whereas `roboparty.com/documents/party-os?doc=introduction` lists `TeCH` as a separate `Paper (preview), demos` row linked to `/articles/tech` (`TECH.pdf`). Additionally, `roboparty.com?doc=ufo` still describes the legacy `humanoidverse/` layout and `MJLab 1.4.0`, whereas `UFO/main` (`2026-10-15`) refactored to `ufo/` (`mjlab 1.6.0` / `MuJoCo 3.11.0`).

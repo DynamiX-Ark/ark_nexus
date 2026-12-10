@@ -30,6 +30,7 @@ sources_read:
   - "docs/wiki/projects/party-mimic.md"
   - "docs/wiki/projects/robohome-and-scene2sim.md"
   - "docs/wiki/projects/roboparty-hardware-platforms.md"
+  - "docs/wiki/sources/paper-hitter-to-player.md"
 sources_inaccessible:
   - "https://lab.roboparty.com/en/projects/partydojo (404)"
   - "https://lab.roboparty.com/en/projects/vistream (404)"
@@ -42,8 +43,8 @@ relations:
     - "../embodiments/unitree-g1-and-rp1.md"
   depends_on:
     - "../projects/humanoid-research-tracks.md"
-    - "../systems/system-0-physical-control.md"
-    - "../systems/system-1-reusable-skills.md"
+    - "../concepts/system-0-physical-control.md"
+    - "../concepts/system-1-reusable-skills.md"
   uses:
     - "../projects/vistream.md"
     - "../projects/roboparty-agent-infra.md"
@@ -54,7 +55,7 @@ relations:
 
 # System 2: Task Intelligence (Agentic Humanoid — Bypass & Spatial Foundations)
 
-**System 2** is the top deliberative layer in Party OS and DynamiX Ark ([overview map](../overview/party-os-map.md)), mapped directly to **Direction 4: Agentic Humanoid** ([roadmap/README.md](../../../roadmap/README.md)). It encompasses **Embodied Memory**, **Replanning** (multi-task decomposition, polling, EQA & task planning), and **Spatial Understanding** (scene semantics, navigation, and `Agent VLN`).
+**System 2** is the top deliberative layer in Party OS and DynamiX Ark ([overview map](party-os-map.md)), mapped directly to **Direction 4: Agentic Humanoid** ([roadmap/README.md](../../../roadmap/README.md)). It encompasses **Embodied Memory**, **Replanning** (multi-task decomposition, polling, EQA & task planning), and **Spatial Understanding** (scene semantics, navigation, and `Agent VLN`).
 
 > [!WARNING] Maturity Mix (`roadmap-only` Vision + Limited `upstream-fork` Spatial/Operator Tooling)
 > System 2 carries `maturity: roadmap-only` overall because autonomous **Agentic Humanoid** memory, task decomposition, `EQA`, `Agent VLN`, and `PartyDojo` remain **unshipped** in both RoboParty and DynamiX Ark (`roadmap/README.md`: *"longer-term directions, with no implementation commitments yet"*). The only shipped code touchpoints are:
@@ -79,7 +80,7 @@ relations:
 
 ## 2. How System 2 Currently Operates (`S2 -> S0` Direct Bypass)
 
-Because [System 1: Reusable Skills](../systems/system-1-reusable-skills.md) is an active capability gap on humanoids, every observed System 2–to–execution pattern in Party OS bypasses System 1 and targets [System 0: Physical Control](../systems/system-0-physical-control.md) directly:
+Because [System 1: Reusable Skills](system-1-reusable-skills.md) is an active capability gap on humanoids, every observed System 2–to–execution pattern in Party OS bypasses System 1 and targets [System 0: Physical Control](system-0-physical-control.md) directly:
 
 1. **VLM -> `sparse5` Whole-Body Tracker (`PartyMimic` / `MimicPortal`)**:
    - [PartyMimic](../projects/party-mimic.md) reports closed-loop simulation runs (`14/20` box pick-and-place episodes, `17/20` single-shot localization) where `Qwen3.6-27B` / `Qwen3.6-35B-A3B` VLM planners send 6-keypoint targets over `50 Hz` `sparse5` ZMQ directly into the System 0 BPTT tracker (matching [MimicPortal](../projects/mimic-portal.md)'s `DeploySparse5` ONNX interface).

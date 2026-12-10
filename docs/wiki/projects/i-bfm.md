@@ -27,6 +27,7 @@ repo_refs: {}
 sources:
   - "../sources/party-os-i-bfm.md"
   - "../sources/party-os-catalog-2026.md"
+  - "../sources/paper-i-bfm.md"
 related_adrs: []
 relations:
   applies_to:
@@ -48,6 +49,8 @@ relations:
 > **Release status (`maturity: upstream-fork`)**: First-party RoboParty repository `Roboparty/I-BFM-Code` (`main@4f19b33`, `89` stars, **CC BY-NC 4.0** noncommercial license) ships G1 H200 training code (`MJLab 1.4.0` / `MuJoCo 3.8`), the `166.560M`-step G1 checkpoint (Git LFS), interactive Carry/Push/Kick MuJoCo controllers, a G1 Carry Box real-robot deploy package (`deploy/g1_carry_box_166m/`), and RP1 training configs (`ibfm/docs/RP1_TRAINING.md`), with `210 GiB` replay shards on Hugging Face (`HanSj77/I-BFM-166560M-replay-buffer`). Real-robot deploy for Push/Kick/RP1 and RP1 caches/checkpoints are **not** included. All claims and metrics below are compiled from documentation and `arXiv:2610.06129v1` (`evidence_tier: literature-claim`).
 
 ## Role in Party OS & DynamiX Ark
+
+- **Paper Receipt**: [Source Paper: I-BFM (arXiv:2610.06129v1)](../sources/paper-i-bfm.md).
 
 - **Provenance & Ownership**: Authored by Ziqi Han, Yitang Li, Junhan Sun, Fanrong Dong, Yaojie Shen, Lei Ye, Zetong Jing, Yongqi Zhang, Yiming Zhang, Xue Wang, and Hao Zhao (Tongji, Tsinghua, Zhejiang, HIT, ShanghaiTech, and RoboParty Lab). `Roboparty/I-BFM-Code` (`fork=False`) builds on **`LeCAR-Lab/BFM-Zero`** (`arXiv:2511.04131`, `humanoidverse`), with `deploy/g1_carry_box_166m/` derived from `Roboparty/UFO`. Retains upstream **CC BY-NC 4.0** noncommercial license.
 - **Party OS System & Track**: Categorized under **System 0** (*Physical Control*) -> **Interaction & Perception Infra** (*Interaction BFM*) in `Roboparty/Party_OS` (`e89f186`) and `lab.roboparty.com`.

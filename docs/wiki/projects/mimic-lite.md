@@ -30,6 +30,7 @@ repo_refs: {}
 sources:
   - "../sources/party-os-mimic-lite.md"
   - "../sources/party-os-catalog-2026.md"
+  - "../sources/paper-mimic-lite.md"
 related_adrs: []
 relations:
   applies_to:
@@ -49,6 +50,8 @@ relations:
 > **Maturity**: `upstream-fork` (**code shipped across a RoboParty landing meta-repo + 4 external author repositories**, `Roboparty/MimicLite` `fork=False` GPL-3.0-or-later, pinning/linking `EGalahad/mimic-lite`, `Agent-3154/active-adaptation`, `EGalahad/sim2real`, and `EGalahad/any4hdmi`, plus `mimic-lite.pdf` and Google Drive checkpoint bundles). All metrics and behaviors on this page are compiled strictly from documentation, project pages, and `mimic-lite.pdf` (`evidence_tier: literature-claim`; no source code inspected).
 
 ## Provenance, Meta-Repo Structure & Relation to DynamiX Ark
+
+- **Paper Receipt**: [Source Paper: MimicLite (mimic-lite.pdf)](../sources/paper-mimic-lite.md).
 
 - **4-Repo Split & Submodule Drift**: Compiled from [MimicLite Source Card](../sources/party-os-mimic-lite.md) and [Party OS Catalog](../sources/party-os-catalog-2026.md). `Roboparty/MimicLite` (`GPL-3.0-or-later`) acts as an umbrella entry point whose `.gitmodules` points via SSH (`git@github.com:...`) to three external repositories while the user guide documents four component repos:
   1. `EGalahad/mimic-lite`: Tracking tasks, rewards, `PPO` / `PPO-ROA` / `SAC` learning code, playback, and ONNX+YAML export (note `EGalahad/mimic-lite` README states `active-adaptation` no longer embeds `mimic-lite` as a submodule, instructing independent cloning under `active-adaptation/projects/mimic-lite`).
