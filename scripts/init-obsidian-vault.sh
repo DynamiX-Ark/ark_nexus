@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Initialize local Obsidian vault configuration from tracked defaults without overwriting
-# existing machine-local UI state unless --force is passed.
+# Initialize local Obsidian vault configuration and root view files (.base / .canvas)
+# from tracked defaults without overwriting existing machine-local UI state unless --force is passed.
 FORCE=0
 for arg in "$@"; do
   case "$arg" in
@@ -11,8 +11,9 @@ for arg in "$@"; do
       ;;
     --help|-h)
       echo "Usage: $0 [--force]"
-      echo "  Install docs/wiki/.obsidian/defaults/*.json into docs/wiki/.obsidian/ if missing."
-      echo "  Pass --force to overwrite existing local Obsidian UI config files."
+      echo "  Install docs/wiki/.obsidian/defaults/*.json into docs/wiki/.obsidian/ and"
+      echo "  docs/wiki/.obsidian/defaults/*.{base,canvas} into docs/wiki/ if missing."
+      echo "  Pass --force to overwrite existing local Obsidian UI config or view files."
       exit 0
       ;;
     *)
@@ -23,7 +24,8 @@ for arg in "$@"; do
 done
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OBSIDIAN_DIR="$ROOT_DIR/docs/wiki/.obsidian"
+WIKI_DIR="$ROOT_DIR/docs/wiki"
+OBSIDIAN_DIR="$WIKI_DIR/.obsidian"
 DEFAULTS_DIR="$OBSIDIAN_DIR/defaults"
 
 if [[ ! -d "$DEFAULTS_DIR" ]]; then
@@ -35,18 +37,31 @@ mkdir -p "$OBSIDIAN_DIR"
 
 installed=0
 skipped=0
-for src in "$DEFAULTS_DIR"/*.json; do
-  [[ -e "$src" ]] || continue
-  name="$(basename "$src")"
-  dst="$OBSIDIAN_DIR/$name"
+
+install_default() {
+  local src="$1"
+  local dst="$2"
+  local label="$3"
   if [[ -f "$dst" && "$FORCE" -eq 0 ]]; then
-    echo "skip: $name (already exists; pass --force to reset)"
+    echo "skip: $label (already exists; pass --force to reset)"
     skipped=$((skipped + 1))
   else
     cp "$src" "$dst"
-    echo "install: $name"
+    echo "install: $label"
     installed=$((installed + 1))
   fi
+}
+
+for src in "$DEFAULTS_DIR"/*.json; do
+  [[ -e "$src" ]] || continue
+  name="$(basename "$src")"
+  install_default "$src" "$OBSIDIAN_DIR/$name" ".obsidian/$name"
 done
 
-echo "Done: $installed installed, $skipped skipped ($OBSIDIAN_DIR)"
+for src in "$DEFAULTS_DIR"/*.base "$DEFAULTS_DIR"/*.canvas; do
+  [[ -e "$src" ]] || continue
+  name="$(basename "$src")"
+  install_default "$src" "$WIKI_DIR/$name" "$name"
+done
+
+echo "Done: $installed installed, $skipped skipped ($WIKI_DIR)"

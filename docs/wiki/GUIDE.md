@@ -14,14 +14,13 @@ In Andrej Karpathy's LLM Wiki workflow, **you rarely write or organize wiki page
 
 ## Step 1 Readability: Turn-Key Obsidian Vault Setup
 
-`docs/wiki/` ships with shared Obsidian 1.12 defaults ([app.json](.obsidian/defaults/app.json), [core-plugins.json](.obsidian/defaults/core-plugins.json), [appearance.json](.obsidian/defaults/appearance.json), [graph.json](.obsidian/defaults/graph.json)) plus tracked [types.json](.obsidian/types.json), [bookmarks.json](.obsidian/bookmarks.json), and [ark-wiki.css](.obsidian/snippets/ark-wiki.css). Because Obsidian frequently rewrites `app.json`, `appearance.json`, `core-plugins.json`, and `graph.json` while browsing, those live copies are gitignored so `git status` stays clean.
+`docs/wiki/` ships with shared Obsidian 1.12 defaults ([app.json](.obsidian/defaults/app.json), [core-plugins.json](.obsidian/defaults/core-plugins.json), [appearance.json](.obsidian/defaults/appearance.json), [graph.json](.obsidian/defaults/graph.json), [dashboard.base](.obsidian/defaults/dashboard.base), [architecture.canvas](.obsidian/defaults/architecture.canvas), and [humanoid-control-know-how.canvas](.obsidian/defaults/humanoid-control-know-how.canvas)) plus tracked [types.json](.obsidian/types.json), [bookmarks.json](.obsidian/bookmarks.json), and [ark-wiki.css](.obsidian/snippets/ark-wiki.css). Because Obsidian frequently rewrites `.obsidian/*.json`, `dashboard.base`, and `*.canvas` while browsing, those live working copies are gitignored so `git status` stays clean.
 
-1. Initialize your local vault config once per machine (pass `--force` anytime to reset to team defaults):
+1. Initialize your local vault config and root view files once per machine (pass `--force` anytime to reset to team defaults):
    ```bash
    ./scripts/init-obsidian-vault.sh
    ```
 2. Open **Obsidian** -> **Open folder as vault** -> select `ark_nexus/docs/wiki`.
-   - *(If Obsidian auto-reformats tracked [dashboard.base](dashboard.base) or `.canvas` files while browsing, run `git restore docs/wiki/dashboard.base docs/wiki/*.canvas` before `git pull`.)*
 3. **Preconfigured automatically (zero plugins required)**:
    - **Bookmarks sidebar**: Pinned shortcuts to `overview.md`, `index.md`, `GUIDE.md`, [Humanoid Control Know-How](concepts/humanoid-control-know-how.md), `dashboard.base`, `architecture.canvas`, [Humanoid Control Map](humanoid-control-know-how.canvas), and `log.md`.
    - **Native Bases Dashboard ([dashboard.base](dashboard.base))**: Live sortable tables and card galleries over YAML frontmatter (`All Wiki Pages`, `Know-How Guide`, `By Evidence Tier`, `Core Stack Cards`, `Triage & Stale Watch`).

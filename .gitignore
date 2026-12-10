@@ -40,6 +40,8 @@ node_modules/
 docs/wiki/raw/.local/
 docs/wiki/raw/**/*.pdf
 docs/wiki/outputs/*.pdf
+docs/wiki/dashboard.base
+docs/wiki/*.canvas
 docs/wiki/.obsidian/*
 !docs/wiki/.obsidian/bookmarks.json
 !docs/wiki/.obsidian/types.json
@@ -49,6 +51,9 @@ docs/wiki/.obsidian/defaults/*
 !docs/wiki/.obsidian/defaults/appearance.json
 !docs/wiki/.obsidian/defaults/core-plugins.json
 !docs/wiki/.obsidian/defaults/graph.json
+!docs/wiki/.obsidian/defaults/dashboard.base
+!docs/wiki/.obsidian/defaults/architecture.canvas
+!docs/wiki/.obsidian/defaults/humanoid-control-know-how.canvas
 !docs/wiki/.obsidian/snippets/
 docs/wiki/.obsidian/snippets/*
 !docs/wiki/.obsidian/snippets/ark-wiki.css

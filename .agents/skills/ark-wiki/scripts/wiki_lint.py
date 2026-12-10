@@ -395,6 +395,15 @@ def is_under(path: Path, parent: Path) -> bool:
 def validate_wiki(wiki_root: Path, check_repos: bool = False) -> tuple[LintResult, dict[Path, dict], dict[Path, set[Path]], dict[Path, list[tuple[str, Path]]]]:
     result = LintResult()
     repo_root = wiki_root.parent.parent if wiki_root.name == "wiki" and wiki_root.parent.name == "docs" else wiki_root.parent
+    resolved_wiki_root = wiki_root.resolve()
+
+    def obsidian_default_fallback(target: Path) -> bool:
+        """Allow root .base/.canvas links to resolve to tracked .obsidian/defaults/ on fresh clones."""
+        return (
+            target.parent == resolved_wiki_root
+            and target.suffix in {".base", ".canvas"}
+            and (wiki_root / ".obsidian" / "defaults" / target.name).is_file()
+        )
 
     # 1. Required control files
     required_controls = [
@@ -580,7 +589,7 @@ def validate_wiki(wiki_root: Path, check_repos: bool = False) -> tuple[LintResul
             path_part, _, anchor = raw_target.partition("#")
             path_part = unquote(path_part)
             target_path = (md_file.parent / path_part).resolve()
-            if not target_path.exists():
+            if not target_path.exists() and not obsidian_default_fallback(target_path):
                 result.errors.append(f"{display_src}:{lineno}: broken relative link -> {raw_target}")
                 continue
             if anchor and target_path.suffix == ".md":
@@ -645,7 +654,11 @@ def validate_wiki(wiki_root: Path, check_repos: bool = False) -> tuple[LintResul
                     for item in parsed.get("items") or []:
                         if isinstance(item, dict) and item.get("type") == "file":
                             bpath = item.get("path")
-                            if not isinstance(bpath, str) or not (wiki_root / bpath).exists():
+                            if not isinstance(bpath, str):
+                                result.errors.append(f".obsidian/bookmarks.json: missing target {bpath!r}")
+                                continue
+                            b_target = (wiki_root / bpath).resolve()
+                            if not b_target.exists() and not obsidian_default_fallback(b_target):
                                 result.errors.append(f".obsidian/bookmarks.json: missing target {bpath!r}")
 
     for canvas_file in sorted(wiki_root.rglob("*.canvas")):
