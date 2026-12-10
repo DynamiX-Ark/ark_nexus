@@ -26,3 +26,20 @@ Chronological, append-only ledger of wiki operations. Use `grep "^## \[" docs/wi
 - **Files updated**: Added `.agents/rules/wiki-schema.md` (`trigger: glob`, `globs: "docs/wiki/**"`); linked it from `AGENTS.md`; added Evidence & Maturity Guardrails (`verified_at`, `sources_read`, `sources_inaccessible`, optional `maturity`), Ground Truth vs. Original Synthesis (`outputs/` boundary), Multi-Agent File Ownership (`@indexer`/Coordinator exclusivity on hubs/canvases/`dashboard.base`), and Party OS 3-System -> 5-Direction Roadmap taxonomy mapping to `docs/wiki/SCHEMA.md`; registered the new flat metadata keys in `docs/wiki/.obsidian/types.json`.
 - **Convention note**: No file was added to `docs/wiki/handoffs/` because `handoffs/` is reserved for cross-repo robotics pipeline boundary specs (`type: handoff`) displayed in `dashboard.base`'s `Core Stack Cards` view; existing local changes in `dashboard.base` and `*.canvas` were preserved untouched.
 - **Verification**: `wiki_lint.py --check-repos --unprocessed` passed with `0` errors (`21` compiled pages, `0` unprocessed raw files), and all `dashboard.base` queried keys remain intact across all compiled pages.
+
+## [2026-12-10] ingest | Party OS Wiki Section Compilation (/swarm)
+
+- **Skill / Mode**: Multi-agent `/swarm` compilation across `Roboparty/Party_OS@e89f186`, `roboparty.com/documents/party-os`, `lab.roboparty.com`, all `86` public `Roboparty/*` repos (`68` `fork=False`, `18` `fork=True`), external academic upstreams (`zju3dv/*`, `MasterYip/PredActor`, `EGalahad/*`, `Agent-3154/active-adaptation`, `CN-MingZheLiu/vistream`), and `ark_nexus@90bdc3a`.
+- **Raw receipts**: `docs/wiki/raw/repos/2026-12-10-party-os-catalog.md` plus `14` `docs/wiki/raw/articles/2026-12-10-party-os-*.md` receipts (`15` raw files total).
+- **Pages created**:
+  - `15` single-source cards under `docs/wiki/sources/` (`party-os-catalog-2026.md` + `14` `party-os-*.md` cards, all `evidence_tier: literature-claim`).
+  - `14` project pages under `docs/wiki/projects/` (`party-mimic.md`, `mimic-lite.md`, `ufo-bfm.md`, `predactor.md`, `i-bfm.md`, `p-bfm.md`, `intact-jepa.md`, `sadl.md`, `hhtools-and-retargeting.md`, `robohome-and-scene2sim.md`, `roboras.md`, `roboparty-hardware-platforms.md`, `roboparty-agent-infra.md`, `vistream.md`).
+  - `5` architecture/system synthesis pages: `docs/wiki/overview/party-os-map.md` and `docs/wiki/systems/{system-0-physical-control,system-1-reusable-skills,system-2-task-intelligence,party-infra}.md` mapping `S2 -> S1 -> S0 -> Hardware`, the active `S2 -> S0` bypass, and cross-cutting Party Infra onto DynamiX Ark's 5-direction roadmap.
+- **Hubs updated**: `docs/wiki/index.md`, `docs/wiki/overview.md`, and `docs/wiki/projects/humanoid-research-tracks.md` (preserving `dashboard.base`, `architecture.canvas`, and `humanoid-control-know-how.canvas` untouched).
+- **Key findings flagged**: System 1 remains a humanoid capability gap (`INTACT-JEPA`/`SADL` cover only 2D/fixed-arm tasks; `RP_VLA / SNAP-RL` is article-only; `GPC`/`SMP`/`VLA/WAM` are unshipped); `6` Ark Nexus names (`PartyDojo`, `MotionBricks`, `GPC`, `SMP`, `MimicAll`, `Kimodo`) do not appear in the 3 official Party OS sources; `Party_OS` lists `47` external datasets vs `48` in Ark Nexus (`+ HiPHI`) vs `12` in `hhtools`.
+
+## [2026-12-10] lint | Party OS Multi-Model Schema Verification
+
+- **Scope**: Cross-model read-only verification (`245+` live-source claims checked; `3` targeted bounce-backs resolved) followed by `@indexer` hub/ledger wiring and `wiki_lint.py --check-repos --unprocessed --report docs/wiki/outputs/lint-2026-12-10.md`.
+- **Lint & format checks**: `50` compiled pages, `0` errors, `34` pre-existing sibling commit-drift warnings (`menagerie_lite@e284e52`, `mimic_portal@0bd7148`, `motion_studio@d5ee0eb`, `ark_nexus@90bdc3a`), `0` unprocessed raw files, and `0` Obsidian wikilinks across compiled, system, overview, and hub pages.
+- **Report**: `docs/wiki/outputs/lint-2026-12-10.md`.

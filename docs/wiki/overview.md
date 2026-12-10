@@ -40,6 +40,15 @@ For first-principles theory, classical-to-BFM algorithm tradeoffs, and Ark Nexus
 - [Humanoid Control Architectures & Paradigms (Decision Atlas)](comparisons/humanoid-control-architectures-and-paradigms.md) — System roadmaps and controller comparison matrices.
 - [Humanoid Control Map (Obsidian Canvas)](humanoid-control-know-how.canvas) — Visual progression from Lumo actuator physics to BPTT, BFMs, and Sim2Real deployment.
 
+## Party OS Ecosystem & 3-System Taxonomy
+
+Alongside the local Ark Nexus pipeline, RoboParty's **Party OS** ecosystem ([Party OS Catalog Card](sources/party-os-catalog-2026.md)) is mapped onto DynamiX Ark's 5-direction roadmap in [Party OS Architectural Taxonomy & Roadmap Map](overview/party-os-map.md). Because **System 1** remains a capability gap on humanoids (`INTACT-JEPA` and `SADL` cover only 2D/tabletop and fixed-arm tasks, `RP_VLA / SNAP-RL` is article-only, and `GPC`/`SMP` are unshipped), current humanoid flows use a direct **`S2 -> S0` bypass**:
+
+- **[System 0: Physical Control](systems/system-0-physical-control.md)** — High-rate whole-body tracking, unsupervised BFMs, diffusion, terrain perception, and object interaction ([PartyMimic](sources/party-os-party-mimic.md), [MimicLite](sources/party-os-mimic-lite.md), [UFO & TeCH](sources/party-os-ufo-bfm.md), [PredActor](sources/party-os-predactor.md), [I-BFM](sources/party-os-i-bfm.md), [P-BFM](sources/party-os-p-bfm.md)).
+- **[System 1: Reusable Skills](systems/system-1-reusable-skills.md)** — Representation/alignment world models and unshipped humanoid `VLA / WAM` capability gap ([INTACT-JEPA](sources/party-os-intact-jepa.md), [SADL](sources/party-os-sadl.md)).
+- **[System 2: Task Intelligence](systems/system-2-task-intelligence.md)** — `roadmap-only` `Agentic Humanoid` planning/memory alongside spatial localization and operator scaffolding ([VIStream & RP1/VLA Papers](sources/party-os-vistream.md), [RoboParty Agent & RSI Infra](sources/party-os-roboparty-agent-infra.md)).
+- **[Party Infra](systems/party-infra.md)** — Cross-cutting `Real2Sim2Real`, retargeting, hardware/deploy grounding, `47`/`48`/`12` corpora discrepancy, Know-How, and `Agent RSI` ([hhtools, GMR & GVHMR](sources/party-os-hhtools-and-retargeting.md), [RoboHome & Scene2Sim](sources/party-os-robohome-and-scene2sim.md), [RoboRAS](sources/party-os-roboras.md), [RoboParty Hardware Platforms](sources/party-os-roboparty-hardware-platforms.md), [RoboParty Motion Control Know-How](sources/roboparty-motion-control-know-how-2026.md)).
+
 ## Open Cross-Repo Bottlenecks
 
 - **[Motion Studio -> Mimic Portal](handoffs/motion-studio-to-mimic-portal.md)**: Standardize canonical retargeted export fields (`root_pos`, `wxyz` root orientation, MJCF joint order, source FPS, and Dex3-1 / fixed-head handling).
