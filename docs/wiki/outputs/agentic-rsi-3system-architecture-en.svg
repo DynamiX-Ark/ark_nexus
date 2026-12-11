@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1375" width="2200" height="1375">
+<title>Three-System Humanoid Control Stack and Agentic RSI Meta-Loop</title>
+<defs>
+  <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <filter id="panel-shadow" x="-2%" y="-3%" width="104%" height="108%">
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.07"/>
+  </filter>
+  <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#F8FAFC"/>
+    <stop offset="100%" stop-color="#F1F5F9"/>
+  </linearGradient>
+  <linearGradient id="meta-halo" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#F5F3FF"/>
+    <stop offset="50%" stop-color="#FAF9FF"/>
+    <stop offset="100%" stop-color="#EEF2FF"/>
+  </linearGradient>
+  <linearGradient id="s1-frontier-grad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#FFFBEB"/>
+    <stop offset="100%" stop-color="#FEF3C7"/>
+  </linearGradient>
+  <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4F46E5"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0D9488"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#EA580C"/>
+  </marker>
+  <marker id="arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0284C7"/>
+  </marker>
+  <marker id="arr-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#059669"/>
+  </marker>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-slate-rev" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-violet-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6366F1"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="2200" height="1375" fill="url(#bg-grad)"/>
+<rect x="12" y="10" width="2176" height="1355" rx="18" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+<g id="header-band">
+<text x="36.0" y="45.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="24.5" font-weight="700" fill="#0F172A" text-anchor="start">Three-System Humanoid Control Stack &amp; Agentic RSI Meta-Loop</text>
+<text x="36.0" y="72.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="start">Vendor-agnostic reference architecture: deterministic weight-frozen runtime control (0.1–1,000 Hz) wrapped by governed multi-timescale self-improvement</text>
+<rect x="1216" y="18" width="952" height="70" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#card-shadow)"/>
+<line x1="1236" y1="41" x2="1270" y2="41" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<text x="1280.0" y="45.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E293B" text-anchor="start">Target Runtime Command (Downward)</text>
+<line x1="1546" y1="41" x2="1580" y2="41" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+<text x="1590.0" y="45.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E293B" text-anchor="start">Real-Time State &amp; Telemetry (Upward)</text>
+<line x1="1860" y1="41" x2="1894" y2="41" stroke="#EA580C" stroke-width="2.8" stroke-dasharray="6 4" marker-end="url(#arr-orange)"/>
+<text x="1904.0" y="45.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#9A3412" text-anchor="start">S2 → S0 Direct Bypass (Operational Path)</text>
+<rect x="1236" y="61" width="34" height="16" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="1280.0" y="73.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#92400E" text-anchor="start">System 1 Active Frontier / Capability Gap</text>
+<line x1="1546" y1="69" x2="1580" y2="69" stroke="#0284C7" stroke-width="2.5" marker-end="url(#arr-sky)"/>
+<text x="1590.0" y="73.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0369A1" text-anchor="start">Medium Flywheel (Hours–Days)</text>
+<rect x="1860" y="62" width="16" height="14" rx="4" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<polygon points="1887,61 1894,64 1894,71 1887,77 1880,71 1880,64" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+<text x="1904.0" y="73.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#3730A3" text-anchor="start">Outer RSI Meta-Loop &amp; Governance Gate</text>
+</g>
+<g id="outer-rsi-meta-loop">
+<rect x="32" y="100" width="2136" height="1208" rx="26" fill="url(#meta-halo)" stroke="#C7D2FE" stroke-width="2" filter="url(#panel-shadow)"/>
+<text x="116.0" y="124.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#3730A3" text-anchor="start" letter-spacing="0.4">OUTER AGENTIC RSI META-LOOP  ·  CLOSED MULTI-TIMESCALE IMPROVEMENT PLANE (DAYS–WEEKS  |  PLAN → EXECUTE → VERIFY → PROMOTE)</text>
+<path d="M 2084 190 L 2114 190 Q 2132 190 2132 208 L 2132 1258 Q 2132 1276 2114 1276 L 92 1276 Q 74 1276 74 1258 L 74 208 Q 74 190 92 190 L 112 190" fill="none" stroke="#4F46E5" stroke-width="3.2" marker-end="url(#arr-indigo)"/>
+<polygon points="-8.0,-6.0 8.0,0 -8.0,6.0 -3.6,0" fill="#4F46E5" transform="translate(2132.0,390.0) rotate(90)"/>
+<polygon points="-8.0,-6.0 8.0,0 -8.0,6.0 -3.6,0" fill="#4F46E5" transform="translate(2132.0,660.0) rotate(90)"/>
+<polygon points="-8.0,-6.0 8.0,0 -8.0,6.0 -3.6,0" fill="#4F46E5" transform="translate(2132.0,960.0) rotate(90)"/>
+<polygon points="-8.0,-6.0 8.0,0 -8.0,6.0 -3.6,0" fill="#4F46E5" transform="translate(1700.0,1276.0) rotate(180)"/>
+<polygon points="-8.0,-6.0 8.0,0 -8.0,6.0 -3.6,0" fill="#4F46E5" transform="translate(1300.0,1276.0) rotate(180)"/>
+<polygon points="-8.0,-6.0 8.0,0 -8.0,6.0 -3.6,0" fill="#4F46E5" transform="translate(900.0,1276.0) rotate(180)"/>
+<polygon points="-8.0,-6.0 8.0,0 -8.0,6.0 -3.6,0" fill="#4F46E5" transform="translate(500.0,1276.0) rotate(180)"/>
+<polygon points="-8.0,-6.0 8.0,0 -8.0,6.0 -3.6,0" fill="#4F46E5" transform="translate(74.0,960.0) rotate(-90)"/>
+<polygon points="-8.0,-6.0 8.0,0 -8.0,6.0 -3.6,0" fill="#4F46E5" transform="translate(74.0,660.0) rotate(-90)"/>
+<polygon points="-8.0,-6.0 8.0,0 -8.0,6.0 -3.6,0" fill="#4F46E5" transform="translate(74.0,390.0) rotate(-90)"/>
+<text x="53" y="730" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA" text-anchor="middle" letter-spacing="0.7" transform="rotate(-90 53 730)">MULTI-LAYER TELEMETRY, FAILURE ATTRIBUTION &amp; AUDIT FEEDBACK  ▶  PLAN</text>
+<text x="2150" y="730" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4338CA" text-anchor="middle" letter-spacing="0.7" transform="rotate(90 2150 730)">POST-DEPLOYMENT VERIFICATION &amp; REJECTION PRIORS  ▶  FEEDBACK</text>
+<rect x="818.5" y="1265.0" width="563.1" height="22.0" rx="11.0" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.2"/>
+<text x="1100.0" y="1279.7" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#312E81" text-anchor="middle">CLOSED-LOOP RETURN CONDUIT  ·  RUNTIME ANOMALY TRACES, PARITY METRICS &amp; FAILURE ATTRIBUTION</text>
+<rect x="116" y="138" width="450" height="104" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.8" filter="url(#card-shadow)"/>
+<rect x="116" y="138" width="450" height="5" rx="3" fill="#4F46E5"/>
+<rect x="130.0" y="152.0" width="76.6" height="22.0" rx="6.0" fill="#4F46E5" stroke="#4338CA" stroke-width="1.2"/>
+<text x="168.3" y="166.7" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">01 · PLAN</text>
+<rect x="443.6" y="152.0" width="108.3" height="22.0" rx="6.0" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/>
+<text x="497.8" y="166.3" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.5" font-weight="700" fill="#3730A3" text-anchor="middle">PROPOSER AGENTS</text>
+<text x="130.0" y="194.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">Failure Attribution &amp; Hypothesis Generation</text>
+<text x="130.0" y="211.3" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Analyze multi-layer failure histograms &amp; audit traces; propose curriculum,</text>
+<text x="130.0" y="225.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">reward, skill &amp; config hypotheses.</text>
+<line x1="566" y1="190" x2="611" y2="190" stroke="#4F46E5" stroke-width="3" marker-end="url(#arr-indigo)"/>
+<rect x="614" y="138" width="450" height="104" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.8" filter="url(#card-shadow)"/>
+<rect x="614" y="138" width="450" height="5" rx="3" fill="#4F46E5"/>
+<rect x="628.0" y="152.0" width="96.1" height="22.0" rx="6.0" fill="#4F46E5" stroke="#4338CA" stroke-width="1.2"/>
+<text x="676.1" y="166.7" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">02 · EXECUTE</text>
+<rect x="929.9" y="152.0" width="120.1" height="22.0" rx="6.0" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/>
+<text x="989.9" y="166.3" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.5" font-weight="700" fill="#3730A3" text-anchor="middle">SANDBOXED COMPUTE</text>
+<text x="628.0" y="194.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">Sandboxed Offline Training, Sim &amp; Evaluation</text>
+<text x="628.0" y="211.3" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Run reproducible retargeting, Real2Sim calibration, policy training &amp; skill</text>
+<text x="628.0" y="225.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">distillation under resource/license caps.</text>
+<line x1="1064" y1="190" x2="1109" y2="190" stroke="#4F46E5" stroke-width="3" marker-end="url(#arr-indigo)"/>
+<rect x="1112" y="138" width="450" height="104" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.8" filter="url(#card-shadow)"/>
+<rect x="1112" y="138" width="450" height="5" rx="3" fill="#4F46E5"/>
+<rect x="1126.0" y="152.0" width="89.6" height="22.0" rx="6.0" fill="#4F46E5" stroke="#4338CA" stroke-width="1.2"/>
+<text x="1170.8" y="166.7" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">03 · VERIFY</text>
+<rect x="1422.0" y="152.0" width="126.0" height="22.0" rx="6.0" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/>
+<text x="1485.0" y="166.3" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.5" font-weight="700" fill="#3730A3" text-anchor="middle">IMMUTABLE VERIFIER</text>
+<text x="1126.0" y="194.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">Independent Parity, Reproducibility &amp; Audits</text>
+<text x="1126.0" y="211.3" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Execute read-only sim-to-sim parity suites, representation-collapse audits</text>
+<text x="1126.0" y="225.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">&amp; deterministic metric verification.</text>
+<line x1="1562" y1="190" x2="1607" y2="190" stroke="#4F46E5" stroke-width="3" marker-end="url(#arr-indigo)"/>
+<rect x="1610" y="138" width="474" height="104" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.8" filter="url(#card-shadow)"/>
+<rect x="1610" y="138" width="474" height="5" rx="3" fill="#4F46E5"/>
+<rect x="1624.0" y="152.0" width="96.1" height="22.0" rx="6.0" fill="#4F46E5" stroke="#4338CA" stroke-width="1.2"/>
+<text x="1672.1" y="166.7" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">04 · PROMOTE</text>
+<rect x="1973.4" y="152.0" width="96.6" height="22.0" rx="6.0" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/>
+<text x="2021.7" y="166.3" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.5" font-weight="700" fill="#3730A3" text-anchor="middle">GATED RELEASE</text>
+<text x="1624.0" y="194.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="start">Signed Artifacts &amp; Normative Contracts</text>
+<text x="1624.0" y="211.3" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Package verified weights, checksums, provenance manifests &amp; interface contracts</text>
+<text x="1624.0" y="225.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">for governance authorization.</text>
+<line x1="1866" y1="242" x2="1866" y2="282" stroke="#059669" stroke-width="3" marker-end="url(#arr-emerald)"/>
+<rect x="1890.4" y="254.0" width="115.2" height="20.0" rx="11.0" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+<text x="1948.0" y="267.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">Candidate Release</text>
+<path d="M 1337 242 L 1337 264 L 316 264 L 316 282" fill="none" stroke="#6366F1" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arr-violet-dash)"/>
+<line x1="839" y1="242" x2="839" y2="264" stroke="#6366F1" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="839" cy="264" r="3.5" fill="#6366F1"/>
+<rect x="877.2" y="254.0" width="421.6" height="20.0" rx="11.0" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2"/>
+<text x="1088.0" y="267.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#3730A3" text-anchor="middle">Out-of-Loop Harnesses: Sandboxed Sim, Retargeting &amp; Sealed Verification</text>
+</g>
+<g id="shared-infrastructure">
+<rect x="116" y="286" width="400" height="762" rx="16" fill="#F8FAFC" stroke="#64748B" stroke-width="2" filter="url(#panel-shadow)"/>
+<path d="M 116 302 Q 116 286 132 286 L 500 286 Q 516 286 516 302 L 516 348 L 116 348 Z" fill="#334155"/>
+<text x="134.0" y="314.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0.4">CROSS-CUTTING SHARED INFRASTRUCTURE</text>
+<text x="134.0" y="334.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#CBD5E1" text-anchor="start">Supporting all runtime systems &amp; offline improvement loops</text>
+<rect x="134" y="362" width="364" height="142" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="134" y="362" width="5" height="142" rx="2" fill="#475569"/>
+<text x="150.0" y="385.0" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.8" font-weight="700" fill="#64748B" text-anchor="start">01 · MOTION DATA PIPELINE</text>
+<text x="150.0" y="405.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Motion Capture, Generation &amp; Retargeting</text>
+<text x="150.0" y="424.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">Kinematic retargeting across embodiments, physical quality</text>
+<text x="150.0" y="439.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">filtering, synthetic motion priors &amp; canonical motion</text>
+<text x="150.0" y="454.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">corpora.</text>
+<rect x="134" y="520" width="364" height="148" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="134" y="520" width="5" height="148" rx="2" fill="#475569"/>
+<text x="150.0" y="543.0" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.8" font-weight="700" fill="#64748B" text-anchor="start">02 · SIMULATION &amp; SYS-ID</text>
+<text x="150.0" y="563.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Physics Simulation &amp; Real2Sim2Real</text>
+<text x="150.0" y="580.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Calibration</text>
+<text x="150.0" y="599.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">Multi-contact rigid-body physics, 3D scene reconstruction,</text>
+<text x="150.0" y="614.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">decoupled system identification &amp; domain randomization.</text>
+<rect x="134" y="684" width="364" height="154" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="134" y="684" width="5" height="154" rx="2" fill="#475569"/>
+<text x="150.0" y="707.0" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.8" font-weight="700" fill="#64748B" text-anchor="start">03 · DEPLOYMENT &amp; PARITY</text>
+<text x="150.0" y="727.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Deployment Runtime &amp; Sim-to-Sim Parity</text>
+<text x="150.0" y="744.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Verification</text>
+<text x="150.0" y="763.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">Deterministic policy execution runtime,</text>
+<text x="150.0" y="778.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">observation/actuator contract checks &amp; perturbation</text>
+<text x="150.0" y="793.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">evaluation harnesses.</text>
+<rect x="134" y="854" width="364" height="172" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="134" y="854" width="5" height="172" rx="2" fill="#475569"/>
+<text x="150.0" y="877.0" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.8" font-weight="700" fill="#64748B" text-anchor="start">04 · BENCHMARKS &amp; TELEMETRY</text>
+<text x="150.0" y="897.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Embodied Benchmarks, Telemetry &amp; Engineering</text>
+<text x="150.0" y="914.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">Know-How</text>
+<text x="150.0" y="933.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">Lossless flight-recorder telemetry, structured cross-layer</text>
+<text x="150.0" y="948.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">failure-attribution schemas, standardized benchmarks &amp;</text>
+<text x="150.0" y="963.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569" text-anchor="start">diagnostics.</text>
+<line x1="550" y1="417" x2="550" y2="953" stroke="#475569" stroke-width="2.4"/>
+<line x1="520" y1="417" x2="580" y2="417" stroke="#475569" stroke-width="2" marker-start="url(#arr-slate-rev)" marker-end="url(#arr-slate)"/>
+<circle cx="550" cy="417" r="3.5" fill="#475569"/>
+<line x1="520" y1="585" x2="580" y2="585" stroke="#475569" stroke-width="2" marker-start="url(#arr-slate-rev)" marker-end="url(#arr-slate)"/>
+<circle cx="550" cy="585" r="3.5" fill="#475569"/>
+<line x1="520" y1="770" x2="580" y2="770" stroke="#475569" stroke-width="2" marker-start="url(#arr-slate-rev)" marker-end="url(#arr-slate)"/>
+<circle cx="550" cy="770" r="3.5" fill="#475569"/>
+<line x1="520" y1="953" x2="580" y2="953" stroke="#475569" stroke-width="2" marker-start="url(#arr-slate-rev)" marker-end="url(#arr-slate)"/>
+<circle cx="550" cy="953" r="3.5" fill="#475569"/>
+<rect x="538" y="616" width="24" height="124" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+<text x="554" y="678" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle" letter-spacing="0.5" transform="rotate(-90 554 678)">SHARED INFRA BUS</text>
+</g>
+<g id="core-runtime-plane">
+<rect x="584" y="286" width="928" height="762" rx="16" fill="#F1F5F9" stroke="#334155" stroke-width="2.2" filter="url(#panel-shadow)"/>
+<path d="M 584 302 Q 584 286 600 286 L 1496 286 Q 1512 286 1512 302 L 1512 344 L 584 344 Z" fill="#0F172A"/>
+<text x="604.0" y="320.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0.4">CORE RUNTIME PLANE  ·  3-SYSTEM DIVISION + HARDWARE FOUNDATION</text>
+<rect x="1271.4" y="303.0" width="224.6" height="24.0" rx="6.0" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+<text x="1383.7" y="318.5" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="10" font-weight="700" fill="#E2E8F0" text-anchor="middle">WEIGHT-FROZEN REAL-TIME EXECUTION</text>
+<rect x="688" y="356" width="808" height="122" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" filter="url(#card-shadow)"/>
+<text x="704.0" y="381.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A" text-anchor="start">SYSTEM 2 — TASK INTELLIGENCE</text>
+<rect x="1390.4" y="364.0" width="91.6" height="22.0" rx="6.0" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.2"/>
+<text x="1436.2" y="378.7" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">~0.1 – 2 Hz</text>
+<rect x="702" y="396" width="252" height="72" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+<text x="712.0" y="412.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="start">Embodied Memory &amp; Episodic State</text>
+<text x="712.0" y="428.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">Persistent task context, object states &amp;</text>
+<text x="712.0" y="441.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">interaction history</text>
+<rect x="966" y="396" width="252" height="72" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+<text x="976.0" y="412.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="start">Long-Horizon Planning, Decomposition</text>
+<text x="976.0" y="426.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="start">&amp; Replanning</text>
+<text x="976.0" y="442.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">Subgoal synthesis, semantic reasoning &amp;</text>
+<text x="976.0" y="455.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">recovery</text>
+<rect x="1230" y="396" width="252" height="72" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+<text x="1240.0" y="412.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="start">Spatial Scene Understanding &amp;</text>
+<text x="1240.0" y="426.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A" text-anchor="start">Navigation</text>
+<text x="1240.0" y="442.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">VLN / Metric Localization &amp; traversability</text>
+<text x="1240.0" y="455.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">awareness</text>
+<line x1="815" y1="478" x2="815" y2="518" stroke="#2563EB" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<rect x="860.3" y="489.0" width="149.4" height="22.0" rx="11.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+<text x="935.0" y="503.7" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Task Intent &amp; Subgoals</text>
+<line x1="1140" y1="522" x2="1140" y2="482" stroke="#0D9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+<rect x="1189.2" y="489.0" width="231.7" height="22.0" rx="11.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+<text x="1305.0" y="503.7" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="middle">Skill Outcomes &amp; Failure Attribution</text>
+<rect x="688" y="522" width="808" height="126" rx="12" fill="url(#s1-frontier-grad)" stroke="#D97706" stroke-width="2.6" stroke-dasharray="9 5" filter="url(#card-shadow)"/>
+<text x="704.0" y="547.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#92400E" text-anchor="start">SYSTEM 1 — REUSABLE SKILLS &amp; REPRESENTATION LEARNING</text>
+<rect x="1400.8" y="530.0" width="81.2" height="22.0" rx="6.0" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="1441.4" y="544.6" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="10.2" font-weight="700" fill="#B45309" text-anchor="middle">10 – 50 Hz</text>
+<rect x="1194.2" y="530.0" width="198.5" height="22.0" rx="6.0" fill="#D97706" stroke="#B45309" stroke-width="1.2"/>
+<text x="1293.5" y="544.2" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">ACTIVE FRONTIER · CAPABILITY GAP</text>
+<rect x="702" y="562" width="252" height="74" rx="8" fill="#FFFFFF" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="712.0" y="578.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#78350F" text-anchor="start">Multimodal Representation &amp;</text>
+<text x="712.0" y="592.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#78350F" text-anchor="start">Alignment</text>
+<text x="712.0" y="608.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#57534E" text-anchor="start">Fusing vision, depth, proprioception &amp;</text>
+<text x="712.0" y="621.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#57534E" text-anchor="start">contact embeddings</text>
+<rect x="966" y="562" width="252" height="74" rx="8" fill="#FFFFFF" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="976.0" y="578.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#78350F" text-anchor="start">Latent World-Action Models &amp;</text>
+<text x="976.0" y="592.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#78350F" text-anchor="start">Dynamics Prediction</text>
+<text x="976.0" y="608.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#57534E" text-anchor="start">Anti-collapse latent operators &amp; horizon</text>
+<text x="976.0" y="621.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#57534E" text-anchor="start">rollouts</text>
+<rect x="1230" y="562" width="252" height="74" rx="8" fill="#FFFFFF" stroke="#FBBF24" stroke-width="1.5"/>
+<text x="1240.0" y="578.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#78350F" text-anchor="start">Composable Skill Primitives &amp;</text>
+<text x="1240.0" y="592.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#78350F" text-anchor="start">Visuomotor Policies</text>
+<text x="1240.0" y="608.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#57534E" text-anchor="start">Generalist VLA / WAM producing S0 command</text>
+<text x="1240.0" y="621.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#57534E" text-anchor="start">chunks</text>
+<line x1="775" y1="648" x2="775" y2="688" stroke="#2563EB" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<rect x="822.2" y="659.0" width="231.7" height="22.0" rx="11.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+<text x="938.0" y="673.7" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Skill Commands / Latents / Keypoints</text>
+<line x1="1155" y1="692" x2="1155" y2="652" stroke="#0D9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+<rect x="1204.4" y="659.0" width="161.1" height="22.0" rx="11.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+<text x="1285.0" y="673.7" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="middle">Tracking &amp; Contact State</text>
+<rect x="688" y="692" width="808" height="156" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" filter="url(#card-shadow)"/>
+<text x="704.0" y="717.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#115E59" text-anchor="start">SYSTEM 0 — PHYSICAL CONTROL INFRASTRUCTURE</text>
+<rect x="1390.4" y="700.0" width="91.6" height="22.0" rx="6.0" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1.2"/>
+<text x="1436.2" y="714.7" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="middle">50 – 500 Hz</text>
+<rect x="702" y="732" width="384" height="48" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+<text x="714.0" y="751.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#115E59" text-anchor="start">Whole-Body Stabilization &amp; Motion Tracking</text>
+<text x="714.0" y="769.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#475569" text-anchor="start">Balance recovery, trajectory tracking &amp; impedance compliance</text>
+<rect x="1098" y="732" width="384" height="48" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+<text x="1110.0" y="751.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#115E59" text-anchor="start">Behavioral Foundation Models (BFMs) &amp; Action Generation</text>
+<text x="1110.0" y="769.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#475569" text-anchor="start">Zero-shot / latent-conditioned whole-body motor generation</text>
+<rect x="702" y="786" width="384" height="48" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+<text x="714.0" y="805.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#115E59" text-anchor="start">Perceptive Terrain Adaptation &amp; Contact / Force Interaction</text>
+<text x="714.0" y="823.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#475569" text-anchor="start">Depth/elevation locomotion, push recovery &amp; load estimation</text>
+<rect x="1098" y="786" width="384" height="48" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+<text x="1110.0" y="805.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#115E59" text-anchor="start">Deterministic Safety Watchdogs &amp; Runtime Fallback</text>
+<text x="1110.0" y="823.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#475569" text-anchor="start">Torque/velocity bounds, deadline monitors &amp; zero-vel / E-stop FSM</text>
+<line x1="815" y1="848" x2="815" y2="888" stroke="#2563EB" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+<rect x="855.3" y="859.0" width="149.4" height="22.0" rx="11.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+<text x="930.0" y="873.7" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">Joint / Torque Targets</text>
+<line x1="1125" y1="892" x2="1125" y2="852" stroke="#0D9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+<rect x="1179.1" y="859.0" width="225.8" height="22.0" rx="11.0" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+<text x="1292.0" y="873.7" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E" text-anchor="middle">Proprioception, Contact &amp; Telemetry</text>
+<rect x="688" y="892" width="808" height="122" rx="12" fill="#E2E8F0" stroke="#475569" stroke-width="2" filter="url(#card-shadow)"/>
+<text x="704.0" y="917.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="start">HARDWARE FOUNDATION</text>
+<rect x="1370.9" y="900.0" width="111.1" height="22.0" rx="6.0" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="1426.4" y="914.7" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">200 – 1,000 Hz</text>
+<rect x="702" y="932" width="252" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="712.0" y="947.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">Actuators, Humanoid Body &amp; Dexterous</text>
+<text x="712.0" y="961.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">End-Effectors</text>
+<text x="712.0" y="976.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">Joint servos, torque limits, transmissions &amp;</text>
+<text x="712.0" y="989.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">multi-finger hands</text>
+<rect x="966" y="932" width="252" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="976.0" y="947.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">Onboard Perception, IMU &amp; Edge</text>
+<text x="976.0" y="961.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">Compute</text>
+<text x="976.0" y="976.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">Stereo/depth cameras, inertial state &amp;</text>
+<text x="976.0" y="989.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">real-time fieldbus</text>
+<rect x="1230" y="932" width="252" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1240.0" y="947.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">Canonical Physics Description (MJCF</text>
+<text x="1240.0" y="961.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">/ URDF) &amp; Low-Level SDK</text>
+<text x="1240.0" y="976.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">Verified kinematic/inertial trees, joint</text>
+<text x="1240.0" y="989.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#475569" text-anchor="start">ordering &amp; motor HAL</text>
+<path d="M 688 417 L 648 417 Q 638 417 638 427 L 638 760 Q 638 770 648 770 L 684 770" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-dasharray="8 5" marker-end="url(#arr-orange)"/>
+<rect x="593" y="542" width="90" height="86" rx="9" fill="#FFF7ED" stroke="#EA580C" stroke-width="2" filter="url(#card-shadow)"/>
+<text x="638.0" y="559.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C" text-anchor="middle">S2 → S0</text>
+<text x="638.0" y="574.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C" text-anchor="middle">DIRECT</text>
+<text x="638.0" y="588.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C" text-anchor="middle">BYPASS</text>
+<text x="638.0" y="603.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C" text-anchor="middle">Current path</text>
+<text x="638.0" y="617.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C" text-anchor="middle">while S1 matures</text>
+</g>
+<g id="governance-safety-gate">
+<line x1="1648" y1="417" x2="1500" y2="417" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+<rect x="1531.8" y="389.0" width="96.4" height="20.0" rx="11.0" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+<text x="1580.0" y="402.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">Gated Planners</text>
+<line x1="1648" y1="585" x2="1500" y2="585" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+<rect x="1529.0" y="557.0" width="102.0" height="20.0" rx="11.0" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+<text x="1580.0" y="570.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">Verified Skills</text>
+<line x1="1648" y1="770" x2="1500" y2="770" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+<rect x="1529.0" y="742.0" width="102.0" height="20.0" rx="11.0" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+<text x="1580.0" y="755.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">Signed Policies</text>
+<line x1="1648" y1="953" x2="1500" y2="953" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+<rect x="1529.0" y="925.0" width="102.0" height="20.0" rx="11.0" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+<text x="1580.0" y="938.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">Human-Leased HW</text>
+<rect x="1648" y="286" width="436" height="762" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2.5" filter="url(#panel-shadow)"/>
+<path d="M 1648 302 Q 1648 286 1664 286 L 2068 286 Q 2084 286 2084 302 L 2084 366 L 1648 366 Z" fill="#065F46"/>
+<path d="M 1682 303 L 1698 309 L 1698 326 Q 1698 339 1682 347 Q 1666 339 1666 326 L 1666 309 Z" fill="#10B981" stroke="#A7F3D0" stroke-width="1.8"/>
+<polyline points="1675,324 1680,330 1690,318" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1712.0" y="315.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start" letter-spacing="0.4">GOVERNANCE &amp; SAFETY GATE</text>
+<text x="1712.0" y="336.0" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="10.5" font-weight="700" fill="#A7F3D0" text-anchor="start">VALUES  ·  AUTHORIZATION  ·  OVERSIGHT</text>
+<text x="1712.0" y="353.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#D1FAE5" text-anchor="start">Mandatory Promotion &amp; Deployment Boundary</text>
+<rect x="1666" y="380" width="400" height="124" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="1666" y="380" width="5" height="124" rx="2" fill="#059669"/>
+<rect x="1682.0" y="392.0" width="53.3" height="19.0" rx="6.0" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.2"/>
+<text x="1708.7" y="404.8" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.5" font-weight="700" fill="#065F46" text-anchor="middle">VALUES</text>
+<text x="1752.0" y="405.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#064E3B" text-anchor="start">Immutable Verifier Separation</text>
+<text x="1682.0" y="429.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">Disjoint proposer vs. verifier trust domains; proposers have zero</text>
+<text x="1682.0" y="445.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">write access to sealed held-out suites, comparison tolerances, or</text>
+<text x="1682.0" y="460.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">conjunctive non-compensatory pass gates.</text>
+<rect x="1666" y="520" width="400" height="184" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="1666" y="520" width="5" height="184" rx="2" fill="#059669"/>
+<rect x="1682.0" y="532.0" width="94.6" height="19.0" rx="6.0" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.2"/>
+<text x="1729.3" y="544.8" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.5" font-weight="700" fill="#065F46" text-anchor="middle">AUTHORIZATION</text>
+<text x="1790.0" y="545.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#064E3B" text-anchor="start">Capability-Tiered Authorization</text>
+<rect x="1682" y="562" width="170" height="44" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.4"/>
+<text x="1767.0" y="578.0" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">TIER 0 · AUTO</text>
+<text x="1767.0" y="596.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">Read &amp; Audit</text>
+<rect x="1880" y="562" width="170" height="44" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.4"/>
+<text x="1965.0" y="578.0" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">TIER 1 · BOUNDED</text>
+<text x="1965.0" y="596.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">Sandboxed Sim</text>
+<rect x="1682" y="624" width="170" height="44" rx="8" fill="#FEFCE8" stroke="#FDE047" stroke-width="1.4"/>
+<text x="1767.0" y="640.0" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9" font-weight="700" fill="#854D0E" text-anchor="middle">TIER 2 · VERIFIER</text>
+<text x="1767.0" y="658.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">Parity Gate</text>
+<rect x="1880" y="624" width="170" height="44" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4"/>
+<text x="1965.0" y="640.0" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9" font-weight="700" fill="#9F1239" text-anchor="middle">TIER 3 · LEASED</text>
+<text x="1965.0" y="658.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">Human-Leased HW</text>
+<line x1="1852" y1="584" x2="1877" y2="584" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+<path d="M 1965 606 L 1965 615 L 1767 615 L 1767 621" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+<line x1="1852" y1="646" x2="1877" y2="646" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-emerald)"/>
+<text x="1682.0" y="690.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#9F1239" text-anchor="start">Zero autonomous hardware runs; time-bounded human lease.</text>
+<rect x="1666" y="720" width="400" height="144" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="1666" y="720" width="5" height="144" rx="2" fill="#059669"/>
+<rect x="1682.0" y="732.0" width="124.0" height="19.0" rx="6.0" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.2"/>
+<text x="1744.0" y="744.8" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.5" font-weight="700" fill="#065F46" text-anchor="middle">OVERSIGHT · SAFETY</text>
+<text x="1682.0" y="770.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#064E3B" text-anchor="start">Deterministic Safety Envelopes &amp; Rollback</text>
+<text x="1682.0" y="791.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">Firmware/runtime torque, velocity &amp; thermal clamps, fieldbus &amp;</text>
+<text x="1682.0" y="807.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">inference-deadline watchdogs, multi-path E-stop fallbacks &amp;</text>
+<text x="1682.0" y="822.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">signed-artifact rollback.</text>
+<rect x="1666" y="880" width="400" height="144" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5" filter="url(#card-shadow)"/>
+<rect x="1666" y="880" width="5" height="144" rx="2" fill="#059669"/>
+<rect x="1682.0" y="892.0" width="147.6" height="19.0" rx="6.0" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.2"/>
+<text x="1755.8" y="904.8" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.5" font-weight="700" fill="#065F46" text-anchor="middle">OVERSIGHT · PROVENANCE</text>
+<text x="1682.0" y="930.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#064E3B" text-anchor="start">License &amp; Provenance Firewall</text>
+<text x="1682.0" y="951.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">Mandatory SBOM provenance tags &amp; automated license-zone firewalls</text>
+<text x="1682.0" y="967.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">blocking copyleft, non-commercial, or unverified artifacts from</text>
+<text x="1682.0" y="982.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#334155" text-anchor="start">production pipelines.</text>
+</g>
+<g id="medium-flywheel">
+<line x1="316" y1="1048" x2="316" y2="1080" stroke="#475569" stroke-width="2.4" marker-end="url(#arr-slate)"/>
+<path d="M 800 1014 L 800 1058 Q 800 1066 792 1066 L 562 1066 Q 554 1066 554 1074 L 554 1116" fill="none" stroke="#0284C7" stroke-width="2.6" marker-end="url(#arr-sky)"/>
+<rect x="116" y="1084" width="1968" height="160" rx="16" fill="#F0F9FF" stroke="#0284C7" stroke-width="2" filter="url(#panel-shadow)"/>
+<line x1="554" y1="1084" x2="554" y2="1116" stroke="#0284C7" stroke-width="2.6" marker-end="url(#arr-sky)"/>
+<rect x="576.0" y="1055.5" width="219.9" height="21.0" rx="11.0" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.2"/>
+<text x="686.0" y="1069.6" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0369A1" text-anchor="middle">Runtime Telemetry &amp; Anomaly Capture</text>
+<line x1="1866" y1="1120" x2="1866" y2="1052" stroke="#059669" stroke-width="2.8" marker-end="url(#arr-emerald)"/>
+<rect x="1894.0" y="1055.5" width="140.0" height="21.0" rx="11.0" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+<text x="1964.0" y="1069.6" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#065F46" text-anchor="middle">Parity-Passed Bundles</text>
+<text x="136.0" y="1107.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0369A1" text-anchor="start" letter-spacing="0.4">MEDIUM FLYWHEEL  ·  REAL2SIM2REAL &amp; SKILL DISTILLATION</text>
+<rect x="590.0" y="1093.0" width="377.3" height="19.0" rx="6.0" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.2"/>
+<text x="778.6" y="1105.8" font-family="Menlo, &#x27;Courier New&#x27;, monospace" font-size="9.5" font-weight="700" fill="#0369A1" text-anchor="middle">HOURS–DAYS  |  CLOSED OFFLINE CALIBRATION &amp; DISTILLATION LOOP</text>
+<rect x="136" y="1120" width="440" height="86" rx="10" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.6" filter="url(#card-shadow)"/>
+<rect x="136" y="1120" width="440" height="4" rx="2" fill="#0284C7"/>
+<text x="150.0" y="1146.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0C4A6E" text-anchor="start">1. Telemetry &amp; Failure Capture</text>
+<text x="150.0" y="1165.3" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Flight-recorder anomaly logs, contact &amp; tracking residuals, and automated</text>
+<text x="150.0" y="1179.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">failure clustering.</text>
+<line x1="576" y1="1163" x2="617" y2="1163" stroke="#0284C7" stroke-width="2.6" marker-end="url(#arr-sky)"/>
+<rect x="620" y="1120" width="440" height="86" rx="10" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.6" filter="url(#card-shadow)"/>
+<rect x="620" y="1120" width="440" height="4" rx="2" fill="#0284C7"/>
+<text x="634.0" y="1146.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0C4A6E" text-anchor="start">2. Real2Sim Calibration &amp; Data Augmentation</text>
+<text x="634.0" y="1165.3" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Command-decoupled system identification, domain randomization bounds &amp;</text>
+<text x="634.0" y="1179.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">retargeted motion augmentation.</text>
+<line x1="1060" y1="1163" x2="1101" y2="1163" stroke="#0284C7" stroke-width="2.6" marker-end="url(#arr-sky)"/>
+<rect x="1104" y="1120" width="440" height="86" rx="10" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.6" filter="url(#card-shadow)"/>
+<rect x="1104" y="1120" width="440" height="4" rx="2" fill="#0284C7"/>
+<text x="1118.0" y="1146.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0C4A6E" text-anchor="start">3. Policy Retraining &amp; S1 Skill Distillation</text>
+<text x="1118.0" y="1165.3" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">S0 control retraining &amp; offline dynamics-aligned S1 skill / latent</text>
+<text x="1118.0" y="1179.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">world-model distillation.</text>
+<line x1="1544" y1="1163" x2="1585" y2="1163" stroke="#0284C7" stroke-width="2.6" marker-end="url(#arr-sky)"/>
+<rect x="1588" y="1120" width="476" height="86" rx="10" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.6" filter="url(#card-shadow)"/>
+<rect x="1588" y="1120" width="476" height="4" rx="2" fill="#0284C7"/>
+<text x="1602.0" y="1146.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0C4A6E" text-anchor="start">4. Mandatory Sim-to-Sim Parity Gate</text>
+<text x="1602.0" y="1165.3" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Deployment-runtime equivalence, actuation-lag perturbation &amp; push-recovery</text>
+<text x="1602.0" y="1179.8" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">verification suites.</text>
+<path d="M 1826 1206 L 1826 1218 Q 1826 1226 1818 1226 L 364 1226 Q 356 1226 356 1218 L 356 1210" fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-sky)"/>
+<rect x="966.2" y="1216.5" width="249.6" height="19.0" rx="11.0" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.2"/>
+<text x="1091.0" y="1229.5" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0369A1" text-anchor="middle">Iterative Recalibration &amp; Curriculum Loop</text>
+<line x1="356" y1="1244" x2="356" y2="1272" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arr-indigo)"/>
+<line x1="1740" y1="1244" x2="1740" y2="1272" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arr-indigo)"/>
+</g>
+<g id="footer-note">
+<rect x="32" y="1320" width="2136" height="42" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="32" y="1320" width="7" height="42" rx="3" fill="#4F46E5"/>
+<text x="52.0" y="1345.0" font-family="&#x27;Helvetica Neue&#x27;, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E293B" text-anchor="start">CONCEPTUAL NOTE  |  Capability roadmaps track sequential maturity milestones (Physical Control → Interaction &amp; Perception → Reusable Skills → Task Intelligence → Agentic RSI), whereas this diagram maps the real-time Three-System Runtime Stack wrapped by a closed-loop Agentic RSI meta-system.</text>
+</g>
+</svg>

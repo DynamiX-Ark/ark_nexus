@@ -61,3 +61,9 @@ Chronological, append-only ledger of wiki operations. Use `grep "^## \[" docs/wi
 - **Scope**: Re-verified all `75` compiled pages across all `7` canonical directories (`projects/`, `embodiments/`, `concepts/`, `comparisons/`, `datasets/`, `handoffs/`, `sources/`), `dashboard.base` compatibility, privacy/wikilink hygiene, and `wiki_lint.py --check-repos --unprocessed --report docs/wiki/outputs/lint-2026-12-10.md`.
 - **Results**: `75` compiled pages, `0` errors, `34` pre-existing sibling commit-drift warnings (`menagerie_lite@e284e52`, `mimic_portal@0bd7148`, `motion_studio@d5ee0eb`, `ark_nexus@7ea5499`), `0` unprocessed raw files, `0` stray double-bracket wikilinks outside `SCHEMA.md`, and `0` machine-local home path leaks.
 - **Report**: `docs/wiki/outputs/lint-2026-12-10.md`.
+
+## [2026-12-10] query | Non-Normative Agentic RSI System Architecture Proposal
+
+- **Skill / Mode**: `query` (wiki-first architectural synthesis; zero factual compiled pages modified).
+- **Output**: `docs/wiki/outputs/2026-12-10-agentic-rsi-system-proposal.md` (marked strictly non-normative and excluded from `dashboard.base`).
+- **Scope**: Integrates Party OS's 3-system runtime stack (`S0`, `S1` capability gap, `S2`, `Party Infra`) and DynamiX Ark's `Menagerie Lite -> Motion Studio -> MimicPortal -> RL Deploy` pipeline into a 3-timescale Agentic RSI meta-loop with Direction 5 governance engineering (`Values · Authorization · Oversight`), 7-axis adversarial red-team critique, and a Phase 0–3 roadmap targeting Dobot Lumo alongside Unitree G1 and RP1.
